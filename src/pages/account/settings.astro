@@ -34,18 +34,48 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       </div>
 
       <form id="profile-form" hidden>
-        <div class="profile-preview">
-          <img
-            id="profile-avatar"
-            class="profile-avatar"
-            src="/characters/Jaku.svg"
-            alt="プロフィール画像"
-          />
-          <div class="profile-identity">
-            <strong id="profile-preview-name">ユーザー</strong>
-              <span>アカウント情報</span>
+       <div class="profile-preview">
+  <img
+    id="profile-avatar"
+    class="profile-avatar"
+    src="/characters/Jaku.svg"
+    alt="プロフィール画像"
+  />
+
+        <div class="profile-identity">
+          <strong id="profile-preview-name">ユーザー</strong>
+          <span>アカウント情報</span>
+
+          <div class="avatar-actions">
+            <button
+              id="change-avatar-button"
+              type="button"
+              class="avatar-button"
+            >
+              画像を変更
+            </button>
+
+            <button
+              id="reset-avatar-button"
+              type="button"
+              class="avatar-button"
+            >
+              初期画像に戻す
+            </button>
           </div>
+
+          <input
+            id="avatar-file-input"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            hidden
+          />
+
+          <small class="avatar-help">
+            JPEG・PNG・WebP形式、5MB以内
+          </small>
         </div>
+      </div>
 
         <div class="form-field">
           <label for="username">ユーザー名</label>
@@ -268,6 +298,17 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     const emailInput = document.querySelector("#email");
     const avatar = document.querySelector("#profile-avatar");
     const previewName = document.querySelector("#profile-preview-name");
+    const avatarFileInput = document.querySelector("#avatar-file-input");
+    const changeAvatarButton = document.querySelector("#change-avatar-button");
+    const resetAvatarButton = document.querySelector("#reset-avatar-button");
+
+    const MAX_AVATAR_SIZE = 5 * 1024 * 1024;
+
+    const ALLOWED_AVATAR_TYPES = [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ];
     const message = document.querySelector("#settings-message");
     const saveButton = document.querySelector("#save-profile");
     const publicProfileLink = document.querySelector("#public-profile-link");
@@ -458,7 +499,179 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         saveButton.textContent = "変更を保存";
       }
     });
-    
+    // 画像選択ボタン
+changeAvatarButton.addEventListener("click", () => {
+  avatarFileInput.click();
+});
+
+// 画像を選択したとき
+avatarFileInput.addEventListener("change", async () => {
+  const file = avatarFileInput.files?.[0];
+
+  if (!file || !currentUser) return;
+
+  // ファイル形式の確認
+  if (!ALLOWED_AVATAR_TYPES.includes(file.type)) {
+    showMessage("JPEG・PNG・WebP形式の画像を選択してください。", "error");
+    avatarFileInput.value = "";
+    return;
+  }
+
+  // ファイルサイズの確認
+  if (file.size > MAX_AVATAR_SIZE) {
+    showMessage("画像は5MB以内にしてください。", "error");
+    avatarFileInput.value = "";
+    return;
+  }
+
+  // プレビュー表示
+  const previewUrl = URL.createObjectURL(file);
+  avatar.src = previewUrl;
+
+  // 拡張子を決定
+  const extensions = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp"
+  };
+
+  const extension = extensions[file.type];
+
+  // ユーザーIDごとの保存先
+  const filePath =
+    `${currentUser.id}/${crypto.randomUUID()}.${extension}`;
+
+  changeAvatarButton.disabled = true;
+  resetAvatarButton.disabled = true;
+  changeAvatarButton.textContent = "アップロード中...";
+
+  try {
+    // Supabase Storageに画像をアップロード
+    const { error: uploadError } = await supabase.storage
+      .from("avatars")
+      .upload(filePath, file, {
+        cacheControl: "3600",
+        contentType: file.type,
+        upsert: false
+      });
+
+    if (uploadError) throw uploadError;
+
+    // 公開URLを取得
+    const { data: publicData } = supabase.storage
+      .from("avatars")
+      .getPublicUrl(filePath);
+
+    const publicUrl = publicData.publicUrl;
+
+    // Supabase Authのプロフィール情報を更新
+    const { data, error: authError } = await supabase.auth.updateUser({
+      data: {
+        avatar_url: publicUrl
+      }
+    });
+
+    if (authError) throw authError;
+
+    // profilesテーブルも更新
+    const { error: profileError } = await supabase
+      .from("profiles")
+      .upsert({
+        id: currentUser.id,
+        username: usernameInput.value.trim(),
+        bio: bioInput.value.trim(),
+        avatar_url: publicUrl,
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: "id"
+      });
+
+    if (profileError) throw profileError;
+
+    // 最新のユーザー情報を保存
+    currentUser = data.user;
+
+    avatar.src = publicUrl;
+
+    showMessage("プロフィール画像を更新しました。");
+
+  } catch (error) {
+    console.error("Avatar upload error:", error);
+
+    showMessage(
+      "画像のアップロードに失敗しました。設定や通信状況を確認してください。",
+      "error"
+    );
+
+  } finally {
+    URL.revokeObjectURL(previewUrl);
+
+    avatarFileInput.value = "";
+    changeAvatarButton.disabled = false;
+    resetAvatarButton.disabled = false;
+    changeAvatarButton.textContent = "画像を変更";
+  }
+});
+
+
+// 初期画像に戻す
+resetAvatarButton.addEventListener("click", async () => {
+  if (!currentUser) return;
+
+  const confirmed = confirm(
+    "プロフィール画像を初期画像に戻しますか？"
+  );
+
+  if (!confirmed) return;
+
+  changeAvatarButton.disabled = true;
+  resetAvatarButton.disabled = true;
+
+  try {
+    // Authの画像情報をリセット
+    const { data, error: authError } = await supabase.auth.updateUser({
+      data: {
+        avatar_url: null,
+        picture: null
+      }
+    });
+
+    if (authError) throw authError;
+
+    // profilesテーブルもリセット
+    const { error: profileError } = await supabase
+      .from("profiles")
+      .upsert({
+        id: currentUser.id,
+        username: usernameInput.value.trim(),
+        bio: bioInput.value.trim(),
+        avatar_url: null,
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: "id"
+      });
+
+    if (profileError) throw profileError;
+
+    currentUser = data.user;
+
+    avatar.src = "/characters/Jaku.svg";
+
+    showMessage("プロフィール画像を初期画像に戻しました。");
+
+  } catch (error) {
+    console.error("Avatar reset error:", error);
+
+    showMessage(
+      "画像のリセットに失敗しました。",
+      "error"
+    );
+
+  } finally {
+    changeAvatarButton.disabled = false;
+    resetAvatarButton.disabled = false;
+  }
+});
     // パスワード設定・変更
 passwordForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -1075,6 +1288,39 @@ profileCopyButton.addEventListener("click", async () => {
 
 #account-delete-card[hidden] {
   display: none !important;
+}
+.avatar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.avatar-button {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.avatar-button:hover {
+  background: var(--border);
+}
+
+.avatar-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.avatar-help {
+  display: block;
+  margin-top: 8px;
+  color: #888;
+  font-size: 12px;
 }
 
     @media (prefers-reduced-motion: reduce) {

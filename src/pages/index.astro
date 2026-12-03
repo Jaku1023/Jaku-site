@@ -2,16 +2,52 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/index.css";
 import news from "../data/news.json";
+import blogPosts from "../data/blog.json";
+import dailyPosts from "../data/blogs.json";
 
+// お知らせ
 const sortedNews = [...news].sort((a, b) =>
   b.date.localeCompare(a.date)
 );
 
 const latestNews = sortedNews.slice(0, 3);
+
+// ブログ記事の並び替え
+const sortPosts = (posts) =>
+  [...posts].sort((a, b) =>
+    b.date.localeCompare(a.date)
+  );
+
+// 開発ブログ：最新3件
+const developmentPosts = sortPosts(
+  blogPosts.filter(post =>
+    post.category !== "日常" &&
+    post.category !== "学校生活"
+  )
+).slice(0, 3);
+
+// 日常ブログ：最新3件
+const dailyBlogPosts = sortPosts(
+  dailyPosts
+).slice(0, 3);
+
+// 使用技術
+const technologies = [
+  "Astro",
+  "JavaScript",
+  "HTML / CSS",
+  "React",
+  "Supabase",
+  "Vercel",
+  "Pagefind",
+  "Resend"
+];
 ---
+
 
 <BaseLayout title="Jakuのサイト">
 
+  <!-- HERO -->
   <section class="hero">
     <div class="logo-circle">
       <img src="/characters/Jaku.svg" alt="Jaku">
@@ -37,78 +73,331 @@ const latestNews = sortedNews.slice(0, 3);
   </section>
 
 
-<section class="cards home-cards">
-  <a href="/blog" class="card home-card">
-    <div class="home-card-content">
-      <h3>開発ブログ</h3>
-      <p>技術記事を掲載しています。</p>
-    </div>
-    <span class="home-card-link">記事を読む <span aria-hidden="true">↗</span></span>
-  </a>
-  <a href="/blog" class="card home-card">
-    <div class="home-card-content">
-      <h3>日常ブログ</h3>
-      <p>日常の出来事などを掲載しています。</p>
-    </div>
-    <span class="home-card-link">記事を読む <span aria-hidden="true">↗</span></span>
-  </a>
+  <!-- CONTENTS -->
+  <section class="cards home-cards">
 
-  <a href="/farce" class="card home-card">
-    <div class="home-card-content">
-      <h3>茶番</h3>
-      <p>Jakuたちの日常（？）を描いた茶番シリーズ。</p>
-    </div>
-    <span class="home-card-link">茶番を見る <span aria-hidden="true">↗</span></span>
-  </a>
+    <a href="/blog" class="card home-card">
+      <div class="home-card-content">
+        <h3>開発ブログ</h3>
+        <p>Web開発やサイト制作の記録を掲載しています。</p>
+      </div>
+      <span class="home-card-link">
+        記事を読む <span aria-hidden="true">↗</span>
+      </span>
+    </a>
 
-  <a href="/characters" class="card home-card">
-    <div class="home-card-content">
-      <h3>キャラクター</h3>
-      <p>僕以外にもたくさんのキャラたちがいます！</p>
+    <a href="/blogs" class="card home-card">
+      <div class="home-card-content">
+        <h3>日常ブログ</h3>
+        <p>学校生活や日常の出来事などを紹介しています。</p>
+      </div>
+      <span class="home-card-link">
+        記事を読む <span aria-hidden="true">↗</span>
+      </span>
+    </a>
+
+    <a href="/farce" class="card home-card">
+      <div class="home-card-content">
+        <h3>茶番</h3>
+        <p>Jakuたちの日常（？）を描いた茶番シリーズ。</p>
+      </div>
+      <span class="home-card-link">
+        茶番を見る <span aria-hidden="true">↗</span>
+      </span>
+    </a>
+
+    <a href="/characters" class="card home-card">
+      <div class="home-card-content">
+        <h3>キャラクター</h3>
+        <p>Jaku以外にも個性豊かなキャラクターたちがいます！</p>
+      </div>
+      <span class="home-card-link">
+        キャラクターを見る <span aria-hidden="true">↗</span>
+      </span>
+    </a>
+
+  </section>
+
+
+  <!-- ABOUT JAKU -->
+  <section class="home-section about-section">
+
+    <div class="section-heading">
+      <p class="section-eyebrow">ABOUT ME</p>
+      <h2>Jakuについて</h2>
+      <p>このサイトを運営しているJakuについて紹介します。</p>
     </div>
-    <span class="home-card-link">キャラクターを見る <span aria-hidden="true">↗</span></span>
-  </a>
-</section>
+
+    <div class="about-content">
+
+      <div class="about-profile">
+        <img
+          src="/characters/Jaku.svg"
+          alt="Jaku"
+          class="about-avatar"
+        >
+
+        <div>
+          <h3>Jaku</h3>
+          <p class="about-role">Student / Web Developer</p>
+        </div>
+      </div>
+
+      <div class="about-description">
+        <p>
+          はじめまして、Jakuです！
+        </p>
+
+        <p>
+          趣味でサイトを作っている者です！
+          HTML、CSS、JavaScriptなどを使いながら、
+          自分だけのWebサイトやコンテンツを制作しています。
+        </p>
+
+        <p>
+          新しい技術に触れたり、実際にコードを書いて試したりしながら、
+          少しずつ知識や技術を身につけています。
+        </p>
+
+        <p>
+          このサイトでは、開発の記録だけでなく、
+          日常の出来事やキャラクターの茶番なども発信しています。
+        </p>
+      </div>
+
+      <a href="/about" class="home-section-link">
+        もっと詳しく知る ↗
+      </a>
+
+    </div>
+  </section>
 
 
  
-<section class="updates">
-  <h2>最新の更新</h2>
+<!-- LATEST ARTICLES -->
+<section class="home-section articles-section">
 
-  <div class="update-list">
-    {latestNews.map((item) => (
-      <article class="update-item">
-        <time class="date" datetime={item.date}>
-          {item.date}
-        </time>
-
-        {item.title && <h3>{item.title}</h3>}
-
-        {item.version && <h3>{item.version}</h3>}
-
-        {item.description && <p>{item.description}</p>}
-
-        {item.details && (
-          <ul>
-            {item.details.map((detail) => (
-              <li>{detail}</li>
-            ))}
-          </ul>
-        )}
-
-        {item.note && <h4>{item.note}</h4>}
-      </article>
-    ))}
+  <div class="section-heading">
+    <p class="section-eyebrow">LATEST ARTICLES</p>
+    <h2>最近の投稿</h2>
+    <p>最近公開したブログ記事を紹介します。</p>
   </div>
 
-  <a class="updates-more" href="/news/">
-    MORE <span aria-hidden="true">→</span>
-  </a>
+  <!-- タブ -->
+  <div class="article-tabs">
+    <button
+      class="article-tab active"
+      data-tab="development"
+      aria-selected="true"
+    >
+      開発ブログ
+    </button>
+
+    <button
+      class="article-tab"
+      data-tab="daily"
+      aria-selected="false"
+    >
+      日常ブログ
+    </button>
+  </div>
+
+  <!-- 開発ブログ -->
+  <div class="article-list" data-panel="development">
+
+    {developmentPosts.map((post) => (
+      <a
+        href={`/blog/${post.slug}/`}
+        class="article-item"
+      >
+        <div class="article-meta">
+          <time datetime={post.date}>{post.date}</time>
+
+          {post.category && (
+            <span class="article-category">
+              {post.category}
+            </span>
+          )}
+        </div>
+
+        <div class="article-content">
+          <h3>{post.title}</h3>
+          <p>{post.description}</p>
+        </div>
+
+        <span class="article-arrow">↗</span>
+      </a>
+    ))}
+
+    {developmentPosts.length === 0 && (
+      <p>まだ記事がありません。</p>
+    )}
+
+  </div>
+
+  <!-- 日常ブログ -->
+  <div
+    class="article-list"
+    data-panel="daily"
+    hidden
+  >
+
+    {dailyBlogPosts.map((post) => (
+      <a
+        href={`/blogs/${post.slug}/`}
+        class="article-item"
+      >
+        <div class="article-meta">
+          <time datetime={post.date}>{post.date}</time>
+
+          {post.category && (
+            <span class="article-category">
+              {post.category}
+            </span>
+          )}
+        </div>
+
+        <div class="article-content">
+          <h3>{post.title}</h3>
+          <p>{post.description}</p>
+        </div>
+
+        <span class="article-arrow">↗</span>
+      </a>
+    ))}
+
+    {dailyBlogPosts.length === 0 && (
+      <p>まだ記事がありません。</p>
+    )}
+
+  </div>
+
+  <div class="article-more">
+    <a href="/blog" data-more="development">
+      開発ブログをもっと見る →
+    </a>
+
+    <a href="/blogs" data-more="daily" hidden>
+      日常ブログをもっと見る →
+    </a>
+  </div>
+
 </section>
 
+  <!-- NEWS -->
+  <section class="updates">
 
-  <!-- 歴代のサイト -->
+    <h2>最新の更新</h2>
+
+    <div class="update-list">
+
+      {latestNews.map((item) => (
+        <article class="update-item">
+
+          <time class="date" datetime={item.date}>
+            {item.date}
+          </time>
+
+          {item.title && <h3>{item.title}</h3>}
+
+          {item.version && (
+            <span class="update-version">
+              {item.version}
+            </span>
+          )}
+
+          {item.description && (
+            <p>{item.description}</p>
+          )}
+
+          {item.details && (
+            <ul>
+              {item.details.map((detail) => (
+                <li>{detail}</li>
+              ))}
+            </ul>
+          )}
+
+          {item.note && <h4>{item.note}</h4>}
+
+        </article>
+      ))}
+
+    </div>
+
+    <a class="updates-more" href="/news/">
+      MORE <span aria-hidden="true">→</span>
+    </a>
+
+  </section>
+
+
+  <!-- DEVELOPMENT -->
+  <section class="home-section development-section">
+
+    <div class="section-heading">
+      <p class="section-eyebrow">DEVELOPMENT</p>
+      <h2>開発について</h2>
+      <p>このサイトを支えている技術や開発環境を紹介します。</p>
+    </div>
+
+    <div class="development-description">
+      <p>
+        Jaku-siteは、Astroを中心に構築している個人Webサイトです。
+      </p>
+
+      <p>
+        表示速度や使いやすさを意識しながら、
+        認証機能やデータベース、検索機能なども取り入れています。
+      </p>
+    </div>
+
+    <div class="technology-list">
+      {technologies.map((technology) => (
+        <span class="technology-tag">
+          {technology}
+        </span>
+      ))}
+    </div>
+
+    <a href="/blog" class="home-section-link">
+      開発記録を読む ↗
+    </a>
+
+  </section>
+
+
+  <!-- CHARACTERS -->
+  <section class="home-section characters-section">
+
+    <div class="section-heading">
+      <p class="section-eyebrow">MY CHARACTERS</p>
+      <h2>キャラクターたち</h2>
+      <p>このサイトに登場する個性豊かなキャラクターたち。</p>
+    </div>
+
+    <div class="characters-description">
+      <p>
+        Jakuのサイトには、Jakuだけでなく、
+        ココツやウサなどのキャラクターも登場します。
+      </p>
+
+      <p>
+        茶番シリーズなどを通して、
+        それぞれのキャラクターの個性や掛け合いを楽しめます。
+      </p>
+    </div>
+
+    <a href="/characters" class="home-section-link">
+      キャラクター一覧を見る ↗
+    </a>
+
+  </section>
+
+
+  <!-- WEBSITE HISTORY -->
   <section class="site-history">
+
     <div class="history-heading">
       <p class="history-eyebrow">MY WEBSITE HISTORY</p>
       <h2>歴代のサイト</h2>
@@ -124,10 +413,11 @@ const latestNews = sortedNews.slice(0, 3);
         rel="noopener noreferrer"
       >
         <span class="history-number">01</span>
+
         <div class="history-content">
           <span class="history-label">FIRST SITE</span>
-          <h3>一代目(初代）公式サイト</h3>
-          <p>初めてGithubやコーディングを使って作ったサイト。</p>
+          <h3>一代目（初代）公式サイト</h3>
+          <p>初めてGitHubやコーディングを使って作ったサイト。</p>
           <span class="history-link">サイトを見る ↗</span>
         </div>
       </a>
@@ -139,6 +429,7 @@ const latestNews = sortedNews.slice(0, 3);
         rel="noopener noreferrer"
       >
         <span class="history-number">02</span>
+
         <div class="history-content">
           <span class="history-label">SECOND SITE</span>
           <h3>二代目公式サイト</h3>
@@ -154,6 +445,7 @@ const latestNews = sortedNews.slice(0, 3);
         rel="noopener noreferrer"
       >
         <span class="history-number">03</span>
+
         <div class="history-content">
           <span class="history-label">GOOGLE SITES</span>
           <h3>Googleサイト版公式サイト</h3>
@@ -163,5 +455,85 @@ const latestNews = sortedNews.slice(0, 3);
       </a>
 
     </div>
+
   </section>
+
+
+  <!-- LINKS -->
+  <section class="home-section links-section">
+
+    <div class="section-heading">
+      <p class="section-eyebrow">ELSEWHERE</p>
+      <h2>活動場所・リンク</h2>
+      <p>Jakuの活動や関連ページはこちらから。</p>
+    </div>
+
+    <div class="links-description">
+      <p>
+        このサイト以外にも、開発活動や情報発信を行っています。
+      </p>
+    </div>
+
+    <div class="home-link-list">
+
+      <a
+        href="https://github.com/saijaku1/Jaku-site"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>
+          <strong>GitHub</strong>
+          <small>サイトのソースコード</small>
+        </span>
+        <span aria-hidden="true">↗</span>
+      </a>
+
+      <a href="/links">
+        <span>
+          <strong>リンク集</strong>
+          <small>その他の関連リンク</small>
+        </span>
+        <span aria-hidden="true">↗</span>
+      </a>
+
+      <a href="/about">
+        <span>
+          <strong>About</strong>
+          <small>Jakuについて</small>
+        </span>
+        <span aria-hidden="true">↗</span>
+      </a>
+
+    </div>
+
+  </section>
+<script>
+  const tabs = document.querySelectorAll(".article-tab");
+  const panels = document.querySelectorAll("[data-panel]");
+  const moreLinks = document.querySelectorAll("[data-more]");
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const selected = tab.dataset.tab;
+
+      // タブの状態を変更
+      tabs.forEach((item) => {
+        const isActive = item === tab;
+
+        item.classList.toggle("active", isActive);
+        item.setAttribute("aria-selected", String(isActive));
+      });
+
+      // 記事一覧を切り替え
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.panel !== selected;
+      });
+
+      // MOREリンクを切り替え
+      moreLinks.forEach((link) => {
+        link.hidden = link.dataset.more !== selected;
+      });
+    });
+  });
+</script>
 </BaseLayout>

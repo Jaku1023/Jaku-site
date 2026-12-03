@@ -2,6 +2,7 @@
 const { title = "Jakuのサイト", description = "Jakuの個人サイト" } = Astro.props;
 import SiteSearch from "../components/SiteSearch";
 import "../styles/global.css";
+import "../styles/sidebar.css";
 ---
 
 <html lang="ja">
@@ -114,13 +115,12 @@ import "../styles/global.css";
             >
               🌙
             </button>
-
             <button
-              id="menu-toggle"
-              class="menu-toggle"
+              id="sidebar-open"
+              class="sidebar-open-button"
               type="button"
               aria-label="メニューを開く"
-              aria-controls="site-nav"
+              aria-controls="mobile-sidebar"
               aria-expanded="false"
             >
               <span></span>
@@ -130,7 +130,123 @@ import "../styles/global.css";
           </div>
       </div>
     </header>
+<!-- Sidebar Overlay -->
+<div
+  id="sidebar-overlay"
+  class="sidebar-overlay"
+  aria-hidden="true"
+></div>
 
+<!-- Mobile Sidebar -->
+<aside
+  id="mobile-sidebar"
+  class="mobile-sidebar"
+  aria-label="モバイルメニュー"
+  aria-hidden="true"
+  inert
+>
+  <!-- Sidebar Header -->
+  <div class="sidebar-header sidebar-section">
+    <a href="/" class="sidebar-logo">
+      Jakuのサイト<span>.</span>
+    </a>
+
+    <button
+      type="button"
+      id="sidebar-close"
+      class="sidebar-close"
+      aria-label="メニューを閉じる"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Account -->
+  <section class="sidebar-account sidebar-section">
+    <a
+      href="/login/"
+      id="sidebar-account-link"
+      class="sidebar-account-link"
+    >
+      <img
+        id="sidebar-account-avatar"
+        src="/characters/Jaku.svg"
+        alt=""
+      />
+
+      <span class="sidebar-account-info">
+        <strong id="sidebar-account-name">ログイン</strong>
+        <small id="sidebar-account-status">ログイン・新規登録</small>
+      </span>
+
+      <span class="sidebar-account-arrow">›</span>
+    </a>
+
+    <a
+      href="/account/settings/"
+      id="sidebar-account-settings"
+      class="sidebar-account-settings"
+      hidden
+    >
+      アカウント設定
+    </a>
+
+    <button
+      type="button"
+      id="sidebar-account-logout"
+      class="sidebar-account-logout"
+      hidden
+    >
+      ログアウト
+    </button>
+  </section>
+
+  <!-- Navigation -->
+  <nav
+    class="sidebar-navigation sidebar-section"
+    aria-label="モバイルナビゲーション"
+  >
+    <p class="sidebar-heading">MENU</p>
+
+    <a href="/">
+      <span>ホーム</span>
+    </a>
+
+    <a href="/blog/">
+      <span>開発ブログ</span>
+    </a>
+
+    <a href="/blogs/">
+      <span>日常ブログ</span>
+    </a>
+
+    <a href="/farce/">
+      <span>茶番</span>
+    </a>
+
+    <a href="/characters/">
+      <span>キャラクター</span>
+    </a>
+
+    <a href="/links/">
+      <span>リンク</span>
+    </a>
+
+    <a href="/about/">
+      <span>Jakuについて</span>
+    </a>
+  </nav>
+
+  <!-- Sidebar Footer -->
+  <div class="sidebar-footer sidebar-section">
+    <a href="/search/" class="sidebar-search-link">
+      サイト内検索
+    </a>
+
+    <p>Code, Stories & Characters.</p>
+  </div>
+</aside>
     <main>
       <slot />
     </main>
@@ -270,9 +386,9 @@ import "../styles/global.css";
 
 　　<script>
       import "../scripts/theme.js";
-      import "../scripts/menu.js";
       import "../scripts/smooth-scroll.js";
       import "../scripts/header-auth.js";
+      import "../scripts/sidebar.js";
 　　</script>
   </body>
 </html>

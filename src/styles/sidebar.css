@@ -1,0 +1,397 @@
+/* ========================================
+   Mobile Sidebar
+======================================== */
+
+/* PCではサイドバーとハンバーガーを非表示 */
+.mobile-sidebar,
+.sidebar-overlay,
+.sidebar-open-button {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  #site-nav {
+    display: none;
+  }
+
+  .sidebar-open-button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .sidebar-open-button span {
+    display: block;
+    width: 19px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--text);
+  }
+}
+
+  /* 背景オーバーレイ */
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s ease;
+  }
+
+  /* サイドバー本体 */
+  .mobile-sidebar {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1001;
+    width: min(88vw, 390px);
+    height: 100vh;
+    height: 100dvh;
+    padding: 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    background: var(--bg);
+    color: var(--text);
+    border-left: 1px solid var(--border);
+    box-shadow: -12px 0 40px rgba(0, 0, 0, 0.12);
+
+    transform: translateX(100%);
+    visibility: hidden;
+    transition:
+  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+  visibility 0.55s ease;
+  }
+
+  /* メニュー展開時 */
+  body.sidebar-open .mobile-sidebar {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  body.sidebar-open .sidebar-overlay {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* 各セクション */
+  .sidebar-section {
+    width: 100%;
+  }
+
+  /* サイドバー上部 */
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-logo {
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 750;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+
+  .sidebar-logo span {
+    color: var(--accent);
+  }
+
+  /* 閉じるボタン */
+  .sidebar-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .sidebar-close span {
+    position: absolute;
+    width: 17px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--text);
+  }
+
+  .sidebar-close span:first-child {
+    transform: rotate(45deg);
+  }
+
+  .sidebar-close span:last-child {
+    transform: rotate(-45deg);
+  }
+
+  /* アカウント */
+  .sidebar-account {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-account-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .sidebar-account-link:hover {
+    background: var(--border);
+  }
+
+  .sidebar-account-link img {
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .sidebar-account-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .sidebar-account-info strong {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sidebar-account-info small {
+    color: var(--text);
+    opacity: 0.6;
+    font-size: 12px;
+  }
+
+  .sidebar-account-arrow {
+    color: var(--text);
+    opacity: 0.5;
+    font-size: 24px;
+  }
+
+  .sidebar-account-settings,
+  .sidebar-account-logout {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .sidebar-account-settings[hidden],
+  .sidebar-account-logout[hidden] {
+    display: none;
+  }
+
+  /* ナビゲーション */
+  .sidebar-navigation {
+    padding: 24px 0;
+  }
+
+  .sidebar-heading {
+    margin: 0 0 12px;
+    color: var(--text);
+    opacity: 0.45;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+  }
+
+  .sidebar-navigation a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 12px;
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 550;
+    text-decoration: none;
+    transition:
+      background 0.2s ease,
+      padding-left 0.2s ease;
+  }
+
+  .sidebar-navigation a:hover {
+    padding-left: 17px;
+    background: var(--border);
+  }
+
+  /* サイドバー下部 */
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .sidebar-search-link {
+    display: block;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 14px;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .sidebar-search-link:hover {
+    background: var(--border);
+  }
+
+  .sidebar-footer p {
+    margin: 18px 0 0;
+    color: var(--text);
+    opacity: 0.4;
+    font-size: 11px;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+
+  /* キーボード操作時のフォーカス */
+  .mobile-sidebar a:focus-visible,
+  .mobile-sidebar button:focus-visible,
+  .menu-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* メニュー展開中のスクロール防止 */
+  body.sidebar-open {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+}
+
+/* アニメーション軽減設定 */
+@media (prefers-reduced-motion: reduce) {
+  .mobile-sidebar,
+  .sidebar-overlay,
+  .menu-toggle,
+  .menu-toggle span,
+  .sidebar-navigation a,
+  .sidebar-account-link {
+    transition: none !important;
+  }
+  .sidebar-navigation a,
+.sidebar-account,
+.sidebar-footer > * {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+}
+}
+
+
+/* 初期状態：メニュー項目を隠す */
+.sidebar-navigation a,
+.sidebar-account,
+.sidebar-footer > * {
+  opacity: 0;
+  transform: translateY(-14px);
+}
+
+/* サイドバーが開いた後に順番に表示 */
+body.sidebar-open .sidebar-account {
+  animation: sidebar-item-in 0.45s ease forwards;
+  animation-delay: 0.35s;
+}
+
+body.sidebar-open .sidebar-navigation a {
+  animation: sidebar-item-in 0.45s ease forwards;
+}
+
+/* ナビゲーションを上から順番に表示 */
+body.sidebar-open .sidebar-navigation a:nth-of-type(1) {
+  animation-delay: 0.45s;
+}
+
+body.sidebar-open .sidebar-navigation a:nth-of-type(2) {
+  animation-delay: 0.53s;
+}
+
+body.sidebar-open .sidebar-navigation a:nth-of-type(3) {
+  animation-delay: 0.61s;
+}
+
+body.sidebar-open .sidebar-navigation a:nth-of-type(4) {
+  animation-delay: 0.69s;
+}
+
+body.sidebar-open .sidebar-navigation a:nth-of-type(5) {
+  animation-delay: 0.77s;
+}
+
+body.sidebar-open .sidebar-navigation a:nth-of-type(6) {
+  animation-delay: 0.85s;
+}
+
+body.sidebar-open .sidebar-navigation a:nth-of-type(7) {
+  animation-delay: 0.93s;
+}
+
+body.sidebar-open .sidebar-footer > * {
+  animation: sidebar-item-in 0.45s ease forwards;
+  animation-delay: 1.05s;
+}
+
+/* 表示アニメーション */
+@keyframes sidebar-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

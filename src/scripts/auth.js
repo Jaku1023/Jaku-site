@@ -23,7 +23,140 @@ const forgotPasswordButton = document.querySelector("#forgot-password");
 const accountInfo = document.querySelector("#account-info");
 const userEmail = document.querySelector("#user-email");
 const logoutButton = document.querySelector("#logout-button");
+// ========================================
+// Cloudflare Turnstile
+// ========================================
 
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+
+const loginTurnstileContainer = document.querySelector("#login-turnstile");
+
+const signupTurnstileContainer = document.querySelector("#signup-turnstile");
+
+let turnstileApiPromise = null;
+
+let loginTurnstileWidgetId = null;
+let signupTurnstileWidgetId = null;
+
+let loginCaptchaToken = null;
+let signupCaptchaToken = null;
+
+// Turnstile APIを読み込む
+function loadTurnstileApi() {
+  if (window.turnstile) {
+    return Promise.resolve();
+  }
+
+  if (turnstileApiPromise) {
+    return turnstileApiPromise;
+  }
+
+  turnstileApiPromise = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+
+    script.src =
+      "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+
+    script.async = true;
+    script.defer = true;
+
+    script.onload = () => {
+      if (window.turnstile) {
+        resolve();
+      } else {
+        reject(new Error("Turnstile APIを読み込めませんでした。"));
+      }
+    };
+
+    script.onerror = () => {
+      reject(new Error("Turnstile APIの読み込みに失敗しました。"));
+    };
+
+    document.head.appendChild(script);
+  });
+
+  return turnstileApiPromise;
+}
+
+// ウィジェットを表示する
+async function renderTurnstile(container, mode) {
+  if (!container || !turnstileSiteKey) {
+    throw new Error("Turnstileの設定を確認してください。");
+  }
+
+  await loadTurnstileApi();
+
+  if (mode === "login" && loginTurnstileWidgetId !== null) return;
+  if (mode === "signup" && signupTurnstileWidgetId !== null) return;
+
+  const widgetId = window.turnstile.render(container, {
+    sitekey: turnstileSiteKey,
+    theme: "auto",
+
+    callback: (token) => {
+      if (mode === "login") {
+        loginCaptchaToken = token;
+      } else {
+        signupCaptchaToken = token;
+      }
+    },
+
+    "expired-callback": () => {
+      if (mode === "login") {
+        loginCaptchaToken = null;
+      } else {
+        signupCaptchaToken = null;
+      }
+    },
+
+    "error-callback": () => {
+      if (mode === "login") {
+        loginCaptchaToken = null;
+      } else {
+        signupCaptchaToken = null;
+      }
+    },
+  });
+
+  if (mode === "login") {
+    loginTurnstileWidgetId = widgetId;
+  } else {
+    signupTurnstileWidgetId = widgetId;
+  }
+}
+
+// ウィジェットをリセットする
+function resetTurnstile(mode) {
+  if (!window.turnstile) return;
+
+  if (mode === "login") {
+    loginCaptchaToken = null;
+
+    if (loginTurnstileWidgetId !== null) {
+      window.turnstile.reset(loginTurnstileWidgetId);
+    }
+  } else {
+    signupCaptchaToken = null;
+
+    if (signupTurnstileWidgetId !== null) {
+      window.turnstile.reset(signupTurnstileWidgetId);
+    }
+  }
+}
+// ========================================
+// CAPTCHAトークン取得
+// ========================================
+
+function getCaptchaToken(mode) {
+  const token = mode === "login" ? loginCaptchaToken : signupCaptchaToken;
+
+  if (!token) {
+    setStatus("セキュリティチェックを完了してください。");
+    return null;
+  }
+
+  return token;
+}
 // ========================================
 // ローディング処理
 // ========================================
@@ -78,6 +211,16 @@ function setFormMode(mode) {
   signupForm.hidden = mode !== "signup";
 
   setStatus("");
+
+  const container =
+    mode === "login" ? loginTurnstileContainer : signupTurnstileContainer;
+
+  renderTurnstile(container, mode).catch((error) => {
+    console.error("[Turnstile]", error);
+    setStatus(
+      "セキュリティチェックを読み込めませんでした。ページを再読み込みしてください。",
+    );
+  });
 }
 
 // ========================================
@@ -157,9 +300,15 @@ loginForm?.addEventListener("submit", async (event) => {
   showAuthLoading("ログインしています...");
 
   try {
+    const captchaToken = getCaptchaToken("login");
+
+    if (!captchaToken) return;
     const { error } = await supabase.auth.signInWithPassword({
       email,
       password,
+      options: {
+        captchaToken,
+      },
     });
 
     if (error) throw error;
@@ -173,7 +322,7 @@ loginForm?.addEventListener("submit", async (event) => {
     );
   } finally {
     submitButton.disabled = false;
-
+    resetTurnstile("login");
     hideAuthLoading();
   }
 });
@@ -206,13 +355,17 @@ signupForm?.addEventListener("submit", async (event) => {
   setStatus("アカウントを登録しています...");
 
   showAuthLoading("アカウントを作成しています...");
-
   try {
+    const captchaToken = getCaptchaToken("signup");
+
+    if (!captchaToken) return;
+
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
         emailRedirectTo: "https://jaku.runs-at.dev/auth/callback",
+        captchaToken,
       },
     });
 
@@ -233,6 +386,8 @@ signupForm?.addEventListener("submit", async (event) => {
     );
   } finally {
     submitButton.disabled = false;
+
+    resetTurnstile("signup");
 
     hideAuthLoading();
   }
@@ -342,6 +497,7 @@ supabase.auth.onAuthStateChange((_event, session) => {
   }
 });
 
+setFormMode("login");
 void checkLogin();
 
 // ========================================
