@@ -32,7 +32,11 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 const loginTurnstileContainer = document.querySelector("#login-turnstile");
 
 const signupTurnstileContainer = document.querySelector("#signup-turnstile");
-
+console.log("[Turnstile Debug]", {
+  siteKeyExists: Boolean(turnstileSiteKey),
+  loginContainerExists: Boolean(loginTurnstileContainer),
+  signupContainerExists: Boolean(signupTurnstileContainer),
+});
 let turnstileApiPromise = null;
 
 let loginTurnstileWidgetId = null;
