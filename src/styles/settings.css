@@ -1,0 +1,431 @@
+.settings-page {
+  width: min(760px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 56px 0 88px;
+}
+
+.settings-heading {
+  margin-bottom: 32px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 30px;
+  color: var(--text);
+  opacity: 0.7;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.back-link:hover {
+  opacity: 1;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.settings-heading h1 {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 40px);
+  letter-spacing: -0.04em;
+}
+
+.settings-description {
+  margin: 12px 0 0;
+  color: var(--text);
+  opacity: 0.7;
+  line-height: 1.8;
+}
+
+.settings-card {
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--bg);
+  box-shadow: 0 12px 36px rgb(0 0 0 / 5%);
+}
+
+.card-heading {
+  margin-bottom: 26px;
+}
+
+.card-heading h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.card-heading p {
+  margin: 8px 0 0;
+  color: var(--text);
+  opacity: 0.7;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.profile-preview {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 30px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  object-fit: cover;
+  background: var(--bg);
+}
+
+.profile-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.profile-identity strong {
+  overflow-wrap: anywhere;
+  font-size: 17px;
+}
+
+.profile-identity span {
+  font-size: 13px;
+  opacity: 0.65;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 24px;
+}
+
+.form-field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.form-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.form-field input:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.form-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 120px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.7;
+  resize: vertical;
+  outline: none;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.form-field textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.field-help {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  opacity: 0.65;
+}
+
+.settings-message {
+  margin: 4px 0 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.settings-message[data-type="success"] {
+  background: color-mix(in srgb, var(--accent) 9%, var(--bg));
+}
+
+.settings-message[data-type="error"] {
+  border-color: #d93025;
+  color: #d93025;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.primary-button:hover {
+  opacity: 0.88;
+}
+
+.primary-button:active {
+  transform: scale(0.98);
+}
+
+.primary-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.notice {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.notice[hidden],
+#profile-form[hidden] {
+  display: none !important;
+}
+.account-links-card {
+  margin-top: 20px;
+}
+
+.account-feature-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.account-feature-link:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.account-feature-link > span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.feature-description {
+  font-size: 13px;
+  line-height: 1.7;
+  opacity: 0.7;
+}
+.profile-copy-button {
+  width: 100%;
+  margin-top: 12px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.security-card {
+  margin-top: 20px;
+}
+
+.security-card h3 {
+  margin: 0 0 18px;
+  font-size: 16px;
+}
+
+.security-card form {
+  margin-top: 20px;
+}
+
+.security-divider {
+  height: 1px;
+  margin: 30px 0;
+  background: var(--border);
+}
+
+#security-card[hidden] {
+  display: none !important;
+}
+
+.security-card button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+/* アカウント削除 */
+.account-delete-card {
+  margin-top: 20px;
+  border-color: #d93025;
+}
+
+.delete-warning {
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, #d93025 35%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, #d93025 6%, var(--bg));
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.delete-warning strong {
+  color: #d93025;
+}
+
+.delete-warning ul {
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+
+.delete-description {
+  margin: 20px 0;
+  font-size: 14px;
+  line-height: 1.8;
+  opacity: 0.8;
+}
+
+.delete-account-button {
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 1px solid #d93025;
+  border-radius: 12px;
+  background: #d93025;
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 160ms ease;
+}
+
+.delete-account-button:hover {
+  opacity: 0.85;
+}
+
+.delete-account-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#account-delete-card[hidden] {
+  display: none !important;
+}
+.avatar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.avatar-button {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    opacity 0.2s;
+}
+
+.avatar-button:hover {
+  background: var(--border);
+}
+
+.avatar-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.avatar-help {
+  display: block;
+  margin-top: 8px;
+  color: #888;
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-feature-link {
+    transition: none;
+  }
+}
+@media (max-width: 600px) {
+  .settings-page {
+    padding-top: 36px;
+  }
+
+  .settings-card {
+    border-radius: 18px;
+  }
+
+  .form-actions,
+  .form-actions .primary-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-field input,
+  .form-field input,
+  .form-field textarea,
+  .primary-button {
+    transition: none;
+  }
+}
