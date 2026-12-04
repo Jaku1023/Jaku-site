@@ -1,158 +1,423 @@
+
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/about.css";
 ---
 
-<BaseLayout title="About" description="JakuのプロフィールとWeb制作の歩み">
-  <div class="about-page">
+<BaseLayout
+  title="About"
+  description="Jakuの好きなことや日常、これまでの歩みを紹介します。"
+>
+  <main class="about-page">
+
+    <!-- Section Navigation -->
+    <nav class="about-sidebar" aria-label="Aboutページ内ナビゲーション">
+      <p class="sidebar-heading">ON THIS PAGE</p>
+
+      <a href="#who-i-am" class="sidebar-link is-active">
+        <span>01</span>
+        <span>Jakuについて</span>
+      </a>
+
+      <a href="#daily-life" class="sidebar-link">
+        <span>02</span>
+        <span>普段の生活</span>
+      </a>
+
+      <a href="#hobbies" class="sidebar-link">
+        <span>03</span>
+        <span>好きなこと</span>
+      </a>
+
+      <a href="#favorites" class="sidebar-link">
+        <span>04</span>
+        <span>好きなもの</span>
+      </a>
+
+      <a href="#faq" class="sidebar-link">
+        <span>05</span>
+        <span>Q&A</span>
+      </a>
+
+      <a href="#website" class="sidebar-link">
+        <span>06</span>
+        <span>このサイトについて</span>
+      </a>
+
+      <a href="#tools" class="sidebar-link">
+        <span>07</span>
+        <span>使用技術</span>
+      </a>
+
+      <a href="#story" class="sidebar-link">
+        <span>08</span>
+        <span>これまでの歩み</span>
+      </a>
+      <a href="#close" class="sidebar-link">
+        <span>09</span>
+        <span>これからも</span>
+      </a>
+    </nav>
 
     <!-- Hero -->
     <section class="about-hero">
-      <p class="eyebrow">ABOUT ME</p>
+      <div class="hero-inner" data-reveal>
+        <p class="eyebrow">ABOUT ME</p>
 
-      <h2>
-        はじめまして、<br />
-        <span>Jakuです。</span>
-      </h2>
+        <h1>
+          自由気ままに、<br />
+          <span>僕らしく。</span>
+        </h1>
 
-      <p class="hero-description">
-        Web制作とタイピングを楽しむ、高校1年生<br />
-        学びながら、自分だけの場所を作っています。
-      </p>
+        <p class="hero-description">
+          はじめまして、Jakuです。<br />
+          好きなことを楽しみながら、気ままに過ごしています。
+        </p>
 
-      <div class="hero-tags">
-        <span>Web Development</span>
-        <span>Creative</span>
-        <span>Learning</span>
-        <span>Typing</span>
+        <div class="hero-tags">
+          <span>Typing</span>
+          <span>Solo Travel</span>
+          <span>Anime</span>
+          <span>Web Development</span>
+        </div>
+
+        <a href="#who-i-am" class="hero-scroll">
+          <span>SCROLL TO EXPLORE</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+        </a>
       </div>
 
-      <div class="hero-decoration" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
     </section>
 
-    <!-- Profile -->
-    <section class="profile-section">
-      <div class="section-heading">
+    <!-- Introduction -->
+    <section class="about-section intro-section" id="who-i-am">
+      <div class="section-heading" data-reveal>
         <p class="eyebrow">WHO I AM</p>
-        <h2>Jakuについて。</h2>
-        <p>好きなことを楽しみながら、少しずつ成長しています。</p>
+        <h2>Jakuって、どんな人？</h2>
+        <p>ちょっとした性格から、普段の過ごし方まで。</p>
       </div>
 
-      <div class="profile-grid">
-
-        <article class="profile-card intro-card">
-          <span class="card-number">01 / PROFILE</span>
-          <h3>自分の手で、<br />作ることが好き。</h3>
-          <p>
-            こんにちは、Jakuです。
-            普段はタイピングやゲームをしたり
-            Web制作やプログラミングを学びながら、
-            自分の作品や日々の記録を発信しています。
+      <div class="intro-layout">
+        <article class="intro-main" data-reveal>
+          <span class="card-index">01 — PERSONALITY</span>
+          <p class="intro-big">
+            実は、かなりの<br />
+            <span>めんどくさがり。</span>
           </p>
           <p>
-            最近はAstroを使ったサイト制作に挑戦中。
-            ただ動くものを作るだけでなく、
-            デザインや使いやすさにもこだわっています。
+            自分では、結構めんどくさがりな性格だと思っています。
+            何事も自分のペースで、無理せず気楽に取り組みたいタイプです。
+          </p>
+          <p>
+            でも、好きなことには時間を忘れて夢中になることも。
+            興味を持ったことを、自分なりに楽しんでいます。
           </p>
         </article>
 
-        <article class="profile-card">
-          <span class="card-number">02 / INTERESTS</span>
-          <h3>好きなこと。</h3>
-          <div class="interest-list">
-            <div class="interest-item">
-              <span class="interest-icon">⌘</span>
-              <span>Web制作・プログラミング</span>
-            </div>
-            <div class="interest-item">
-              <span class="interest-icon">⌨</span>
-              <span>タイピング</span>
-            </div>
-            <div class="interest-item">
-              <span class="interest-icon">🎮</span>
-              <span>ゲーム・音ゲー（FNF）</span>
-            </div>
-            <div class="interest-item">
-              <span class="interest-icon">♫</span>
-              <span>アニメ・小説</span>
-            </div>
+        <article class="intro-side" data-reveal>
+          <span class="card-index">02 — MY STYLE</span>
+          <h3>大切にしていること。</h3>
+          <p class="side-quote">「自分のペースで、自由に。」</p>
+          <p>
+            誰かと同じである必要はないと思っています。
+            自分が面白いと思ったことを、自分の好きなように楽しむ。
+            そんな過ごし方が好きです。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Daily Life -->
+    <section class="about-section daily-section" id="daily-life">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">MY DAILY LIFE</p>
+        <h2>普段はこんなことをしています。</h2>
+        <p>特別なことばかりではない、いつもの日常。</p>
+      </div>
+
+      <div class="life-panel" data-reveal>
+        <div>
+          <p class="eyebrow">LIFE & ROUTINE</p>
+          <h2>学校も、バイトも、趣味も。</h2>
+        </div>
+
+        <div class="life-description">
+          <p>
+            普段は学校生活を送りながら、バイトをしたり、
+            パソコンで趣味を楽しんだりしています。
+          </p>
+          <p>
+            毎日ずっと同じことをしているわけではありません。
+            そのときの予定や気分に合わせて、いろいろなことを楽しんでいます。
+          </p>
+        </div>
+
+        <span class="life-decoration" aria-hidden="true">LIFE IS YOURS.</span>
+      </div>
+    </section>
+
+    <!-- Hobbies -->
+    <section class="about-section hobbies-section" id="hobbies">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">MY HOBBIES</p>
+        <h2>好きなこと。</h2>
+        <p>時間を忘れて楽しめる、自分の趣味。</p>
+      </div>
+
+      <div class="hobby-grid">
+
+        <article class="hobby-card hobby-typing" data-reveal>
+          <div class="hobby-visual typing-visual" aria-hidden="true">
+            <span class="visual-symbol">⌨</span>
+            <span class="visual-caption">TYPE / REPEAT</span>
+          </div>
+          <div class="hobby-body">
+            <span class="card-index">01 / TYPING</span>
+            <h3>タイピング</h3>
+            <p>
+              パソコンでタイピングを楽しんでいます。
+              ひたすら文字を打つ時間も、好きなことのひとつです。
+            </p>
           </div>
         </article>
 
-        <article class="profile-card">
-          <span class="card-number">03 / GOALS</span>
-          <h3>これからの目標。</h3>
-          <ul class="goal-list">
-            <li>バイトとWeb制作を両立する</li>
-            <li>サイトを継続して更新する</li>
-            <li>新しい技術を学ぶ</li>
-            <li>自分の作品を増やす</li>
-            <li>タイピングの速度を上げる</li>
-          </ul>
+        <article class="hobby-card hobby-travel" data-reveal>
+          <div class="hobby-visual travel-visual" aria-hidden="true">
+            <span class="visual-symbol">↗</span>
+            <span class="visual-caption">GO WHERE I WANT</span>
+          </div>
+          <div class="hobby-body">
+            <span class="card-index">02 / SOLO TRAVEL</span>
+            <h3>一人旅</h3>
+            <p>
+              電車に乗って、気になる場所へ出かけるのが好きです。
+              行き先を決めて出発するのも、その日の気分で動くのも好き。
+              自分のペースで自由に過ごせる時間を楽しんでいます。
+            </p>
+          </div>
         </article>
 
-        <article class="profile-card tech-card">
-          <span class="card-number">04 / WORKSPACE</span>
-          <h3>このサイトを作る技術。</h3>
-          <p>
-            HTML・CSS・JavaScriptを学びながら、
-            Astroを中心にサイトを制作しています。
-          </p>
-          <div class="tech-list">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-            <span>Astro</span>
-            <span>GitHub</span>
-            <span>Vercel</span>
-            <span>VS Code</span>
-            <span>React</span>
+        <article class="hobby-card hobby-creative" data-reveal>
+          <div class="hobby-visual creative-visual" aria-hidden="true">
+            <span class="visual-symbol">&lt;/&gt;</span>
+            <span class="visual-caption">MAKE SOMETHING</span>
+          </div>
+          <div class="hobby-body">
+            <span class="card-index">03 / WEB CREATION</span>
+            <h3>Web制作</h3>
+            <p>
+              Webサイトを作ることも趣味のひとつ。
+              デザインを考えたり、新しい機能を試したり、
+              自分のアイデアを形にすることを楽しんでいます。
+            </p>
           </div>
         </article>
 
       </div>
     </section>
 
-    <!-- About this site -->
-    <section class="site-section">
-      <p class="eyebrow">THIS WEBSITE</p>
-      <h2>ここは、Jakuの活動拠点。</h2>
-      <p>
-        ブログ、茶番など。
-        好きなことや作ったものを、この場所に少しずつ積み重ねています。
-      </p>
-      <p>
-        完成して終わりではなく、更新するたびに成長していく。
-        そんなサイトを目指しています。
-      </p>
-      <a class="text-link" href="/">サイトのトップへ <span>↗</span></a>
+    <!-- Favorites -->
+    <section class="about-section favorites-section" id="favorites">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">MY FAVORITES</p>
+        <h2>好きなもの、いろいろ。</h2>
+        <p>気になったものは、ジャンルを問わず楽しみます。</p>
+      </div>
+
+      <div class="favorites-grid">
+
+        <article class="favorite-card" data-reveal>
+          <span class="favorite-number">01</span>
+          <div class="favorite-icon">▶</div>
+          <p class="favorite-category">ANIME</p>
+          <h3>アニメ</h3>
+          <p>
+            アニメはかなり幅広く見ています。
+            季節ごとの新作もチェックしていて、
+            気になった作品はジャンルを問わず楽しみます。
+          </p>
+        </article>
+
+        <article class="favorite-card" data-reveal>
+          <span class="favorite-number">02</span>
+          <div class="favorite-icon">♪</div>
+          <p class="favorite-category">RHYTHM GAME</p>
+          <h3>音ゲー</h3>
+          <p>
+            リズムゲームも好きです。
+            Friday Night Funkin（FNF）など、
+            音楽に合わせて遊ぶゲームを楽しんでいます。
+          </p>
+        </article>
+
+        <article class="favorite-card" data-reveal>
+          <span class="favorite-number">03</span>
+          <div class="favorite-icon">▤</div>
+          <p class="favorite-category">NOVELS</p>
+          <h3>小説</h3>
+          <p>
+            小説を読むことも好きです。
+            物語の世界に入り込んで、
+            自分のペースで読み進める時間を楽しんでいます。
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="about-section faq-section" id="faq">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">A LITTLE MORE ABOUT ME</p>
+        <h2>Jakuについて、もう少し。</h2>
+        <p>よくありそうな質問をまとめてみました。</p>
+      </div>
+
+      <div class="faq-list">
+
+        <details class="faq-item" data-reveal>
+          <summary>
+            <span>休日は何をして過ごしていますか？</span>
+            <span class="faq-plus" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              パソコンでタイピングをしたり、アニメを見たり、
+              趣味のWeb制作をしたりしています。
+              気分によっては電車に乗って一人で出かけることもあります。
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item" data-reveal>
+          <summary>
+            <span>一人旅のどんなところが好きですか？</span>
+            <span class="faq-plus" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              自分で行き先を決めて、好きなタイミングで動けるところです。
+              電車に乗って気になる場所へ行き、
+              自分のペースで過ごせる自由さが気に入っています。
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item" data-reveal>
+          <summary>
+            <span>なぜ自分のWebサイトを作っているのですか？</span>
+            <span class="faq-plus" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Web制作が趣味だからです。
+              自分の好きなデザインや機能を試しながら、
+              Jakuという人間について知ってもらえる場所を作っています。
+              収益目的ではなく、純粋に楽しんで運営しています。
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item" data-reveal>
+          <summary>
+            <span>どんなアニメを見ますか？</span>
+            <span class="faq-plus" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              特定のジャンルだけに絞らず、幅広く見ています。
+              季節ごとの新作もチェックしていて、
+              気になった作品をいろいろ楽しんでいます。
+              ちなみに一番好きなアニメは
+              <b>きみが死ぬまで恋をしたい</b>です！
+            </p>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- Website -->
+    <section class="about-section website-section" id="website">
+      <div class="website-copy" data-reveal>
+        <p class="eyebrow">THIS WEBSITE</p>
+        <h2>このサイトは、<br /><span>ただの趣味。</span></h2>
+        <p>
+          このサイトは、Jakuという人間をもっと知ってもらうために作った、
+          個人的なWebサイトです。
+        </p>
+        <p>
+          Web制作は、あくまで自分の趣味のひとつ。
+          収益を目的にしているわけでも、仕事として運営しているわけでもありません。
+        </p>
+        <p>
+          好きなことを形にしたり、日々の出来事を記録したり、
+          新しいことに挑戦したり。
+          そんな自分の活動を、ひとつの場所にまとめています。
+        </p>
+        <a class="text-link" href="/">
+          サイトのトップへ <span>↗</span>
+        </a>
+      </div>
+
+      <div class="website-stamp" data-reveal aria-hidden="true">
+        <span>PERSONAL</span>
+        <strong>J.</strong>
+        <span>JUST FOR FUN</span>
+      </div>
+    </section>
+
+    <!-- Tech -->
+    <section class="about-section tech-section" id="tools">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">MY TOOLS</p>
+        <h2>サイトを作るときの道具。</h2>
+        <p>普段のWeb制作で使っている技術やツールです。</p>
+      </div>
+
+      <div class="tool-list" data-reveal>
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>Astro</span>
+        <span>React</span>
+        <span>Supabase</span>
+        <span>GitHub</span>
+        <span>Vercel</span>
+        <span>VS Code</span>
+      </div>
     </section>
 
     <!-- Timeline -->
-    <section class="story-section">
-      <div class="section-heading">
+    <section class="about-section story-section" id="story">
+      <div class="section-heading" data-reveal>
         <p class="eyebrow">MY STORY</p>
         <h2>ここまでの歩み。</h2>
         <p>小さな一歩から、今のWeb制作へ。</p>
       </div>
 
       <div class="timeline">
-        <article class="timeline-item">
+
+        <article class="timeline-item" data-reveal>
           <div class="timeline-year">2026</div>
           <div class="timeline-content">
             <span class="timeline-label">THIRD WEBSITE</span>
             <h3>3代目公式サイトを公開</h3>
             <p>
-              初代サイトと2代目の反省点をさらに活かし、
-              さらに機能と需要性を高めたサイトを制作。
+              初代サイトと2代目の反省点を活かし、
+              機能や使いやすさをさらに改善したサイトを制作。
               これからも、少しずつ更新していきます。
             </p>
           </div>
         </article>
-        <article class="timeline-item">
+
+        <article class="timeline-item" data-reveal>
           <div class="timeline-year">2025</div>
           <div class="timeline-content">
-            <span class="timeline-label">受託制作</span>
+            <span class="timeline-label">TYPING TEAM</span>
             <h3>ζyper公式サイト</h3>
             <p>
               タイピングチーム「ζyper」の公式サイトを制作。
@@ -162,7 +427,7 @@ import "../styles/about.css";
           </div>
         </article>
 
-        <article class="timeline-item">
+        <article class="timeline-item" data-reveal>
           <div class="timeline-year">2025</div>
           <div class="timeline-content">
             <span class="timeline-label">SECOND WEBSITE</span>
@@ -175,7 +440,7 @@ import "../styles/about.css";
           </div>
         </article>
 
-        <article class="timeline-item">
+        <article class="timeline-item" data-reveal>
           <div class="timeline-year">2024</div>
           <div class="timeline-content">
             <span class="timeline-label">FIRST WEBSITE</span>
@@ -188,7 +453,7 @@ import "../styles/about.css";
           </div>
         </article>
 
-        <article class="timeline-item">
+        <article class="timeline-item" data-reveal>
           <div class="timeline-year">2022</div>
           <div class="timeline-content">
             <span class="timeline-label">WEB DEVELOPMENT</span>
@@ -201,7 +466,7 @@ import "../styles/about.css";
           </div>
         </article>
 
-        <article class="timeline-item">
+        <article class="timeline-item" data-reveal>
           <div class="timeline-year">2020</div>
           <div class="timeline-content">
             <span class="timeline-label">THE BEGINNING</span>
@@ -218,17 +483,19 @@ import "../styles/about.css";
     </section>
 
     <!-- Closing -->
-    <section class="closing-section">
+    <section class="closing-section" data-reveal id="close">
       <p class="eyebrow">STILL IN PROGRESS</p>
-      <h2>これからも、少しずつ。</h2>
+      <h2>これからも、<br /><span>自由気ままに。</span></h2>
       <p>
-        このサイトも、自分自身も、まだ成長の途中。<br />
-        これからの更新も、ぜひ見守ってください。
+        好きなことを楽しんで、自分のペースで。<br />
+        そんなJakuの日常を、これからも発信していきます。
       </p>
-      <a class="closing-link" href="/blog">開発記録を読む <span>→</span></a>
+      <a class="closing-link" href="/blog">
+        開発記録を読む <span>→</span>
+      </a>
     </section>
 
-  </div>
+  </main>
 
   <script>
     import "../scripts/about.js";
