@@ -65,16 +65,26 @@ function readGitFile(commit, file) {
 }
 
 // JSONを配列として読み込む
+
 function parseJson(content, file) {
-  if (content === null) return [];
-
-  const data = JSON.parse(content);
-
-  if (!Array.isArray(data)) {
-    throw new Error(`${file} は配列形式のJSONである必要があります。`);
+  if (content === null || content.trim() === "") {
+    console.log(
+      `${file}: ファイルが存在しない、または空のため空配列として扱います。`,
+    );
+    return [];
   }
 
-  return data;
+  try {
+    const data = JSON.parse(content);
+
+    if (!Array.isArray(data)) {
+      throw new Error("配列形式のJSONではありません。");
+    }
+
+    return data;
+  } catch (error) {
+    throw new Error(`${file} のJSON読み込みに失敗しました: ${error.message}`);
+  }
 }
 
 // オブジェクトのキー順を統一して比較する
