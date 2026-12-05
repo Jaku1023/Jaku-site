@@ -28,7 +28,7 @@ jobs:
           node-version: 20
 
       - name: Create notifications
-        run: node scripts/create-notifications.js
+        run: node src/scripts/create-notifications.js
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
