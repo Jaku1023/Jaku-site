@@ -429,3 +429,77 @@
     transition: none;
   }
 }
+/* 今後追加予定 */
+.account-upcoming {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--card-secondary-bg, rgba(128, 128, 128, 0.06));
+}
+
+.account-upcoming-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.account-upcoming-heading strong {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.account-upcoming-heading span {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.account-upcoming-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.account-upcoming-item strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.account-upcoming-item p {
+  margin: 5px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.upcoming-badge {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: rgba(128, 128, 128, 0.12);
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+  .account-upcoming {
+    margin-top: 14px;
+    padding: 12px;
+  }
+
+  .account-upcoming-item strong {
+    font-size: 0.85rem;
+  }
+
+  .account-upcoming-item p {
+    font-size: 0.75rem;
+  }
+}
