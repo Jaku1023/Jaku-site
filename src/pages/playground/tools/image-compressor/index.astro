@@ -1,0 +1,328 @@
+
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import "../../../../styles/playground/image-compressor.css";
+---
+
+<BaseLayout
+  title="Jaku Image Compressor"
+  description="画像の圧縮やサイズ変更ができるブラウザ完結型の画像ツール。"
+>
+  <main class="image-compressor-page">
+    <header class="image-compressor-header">
+      <a href="/playground/tools/" class="image-compressor-back">
+        ← Toolsに戻る
+      </a>
+
+      <p class="image-compressor-eyebrow">IMAGE TOOL</p>
+      <h1>Image Compressor</h1>
+      <p class="image-compressor-description">
+        画像を軽く、きれいに。ブラウザだけで圧縮・サイズ変更。
+      </p>
+    </header>
+
+    <section class="image-compressor-workspace">
+
+      <!-- Upload -->
+      <div class="image-upload-section">
+        <label for="image-file" class="image-upload-dropzone">
+          <span class="image-upload-icon">↑</span>
+          <strong>画像を選択してください</strong>
+          <span>クリックしてファイルを選択</span>
+          <small>JPEG・PNG・WebP・GIF / 最大20MB</small>
+        </label>
+
+        <input
+          type="file"
+          id="image-file"
+          accept="image/jpeg,image/png,image/webp,image/gif"
+        />
+      </div>
+
+      <!-- Editor -->
+      <div id="image-editor" class="image-editor" hidden>
+
+        <div class="image-editor-topbar">
+          <div>
+            <p class="image-section-label">IMAGE INFORMATION</p>
+            <strong id="image-file-name">image.png</strong>
+          </div>
+
+          <button type="button" id="image-change">
+            別の画像を選択
+          </button>
+        </div>
+
+        <!-- Settings -->
+        <div class="image-settings-grid">
+
+          <section class="image-settings-card">
+            <div class="image-card-heading">
+              <p class="image-section-label">OUTPUT FORMAT</p>
+              <h2>出力形式</h2>
+            </div>
+
+            <select id="image-format">
+              <option value="image/webp">WebP</option>
+              <option value="image/jpeg">JPEG</option>
+              <option value="image/png">PNG</option>
+            </select>
+
+            <p class="image-setting-help">
+              WebPは一般的に、画質とファイルサイズのバランスに優れています。
+            </p>
+          </section>
+
+          <section class="image-settings-card">
+            <div class="image-card-heading">
+              <p class="image-section-label">QUALITY</p>
+              <h2>画質</h2>
+            </div>
+
+            <div class="image-range-heading">
+              <span>圧縮品質</span>
+              <strong id="image-quality-value">80%</strong>
+            </div>
+
+            <input
+              type="range"
+              id="image-quality"
+              min="10"
+              max="100"
+              step="5"
+              value="80"
+            />
+
+            <p id="image-quality-help" class="image-setting-help">
+              数値を下げるとファイルサイズが小さくなる傾向があります。
+            </p>
+          </section>
+
+          <section class="image-settings-card image-size-card">
+            <div class="image-card-heading">
+              <p class="image-section-label">IMAGE SIZE</p>
+              <h2>画像サイズ</h2>
+            </div>
+
+            <div class="image-dimension-row">
+              <label>
+                <span>幅 (px)</span>
+                <input
+                  type="number"
+                  id="image-width"
+                  min="1"
+                  max="8192"
+                  step="1"
+                />
+              </label>
+
+              <span class="image-dimension-x">×</span>
+
+              <label>
+                <span>高さ (px)</span>
+                <input
+                  type="number"
+                  id="image-height"
+                  min="1"
+                  max="8192"
+                  step="1"
+                />
+              </label>
+            </div>
+
+            <label class="image-ratio-control">
+              <input type="checkbox" id="image-ratio" checked />
+              <span>縦横比を維持する</span>
+            </label>
+
+            <p id="image-original-dimensions" class="image-setting-help">
+              元のサイズ：読み込み待ち
+            </p>
+          </section>
+        </div>
+
+        <!-- Actions -->
+        <div class="image-compressor-actions">
+          <button type="button" id="image-compress" class="image-primary-button">
+            圧縮する
+          </button>
+
+          <button type="button" id="image-download" disabled>
+            ダウンロード
+          </button>
+
+          <button type="button" id="image-reset">
+            リセット
+          </button>
+        </div>
+
+        <div id="image-message" class="image-message" role="status" aria-live="polite">
+          画像を選択してください。
+        </div>
+
+        <!-- Comparison -->
+        <section id="image-results" class="image-results" hidden>
+          <div class="image-results-heading">
+            <div>
+              <p class="image-section-label">COMPARISON</p>
+              <h2>圧縮結果</h2>
+            </div>
+          </div>
+
+          <div class="image-comparison-grid">
+
+            <article class="image-comparison-card">
+              <div class="image-comparison-heading">
+                <strong>ORIGINAL</strong>
+                <span id="image-original-size">-</span>
+              </div>
+
+              <div class="image-comparison-preview">
+                <img id="image-original-preview" alt="圧縮前の画像" />
+              </div>
+
+              <div class="image-comparison-info">
+                <span id="image-original-dimension-result">-</span>
+              </div>
+            </article>
+
+            <article class="image-comparison-card">
+              <div class="image-comparison-heading">
+                <strong>COMPRESSED</strong>
+                <span id="image-compressed-size">-</span>
+              </div>
+
+              <div class="image-comparison-preview">
+                <img id="image-compressed-preview" alt="圧縮後の画像" />
+              </div>
+
+              <div class="image-comparison-info">
+                <span id="image-compressed-dimension-result">-</span>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="image-compression-summary">
+            <div>
+              <span>元のサイズ</span>
+              <strong id="image-summary-original">-</strong>
+            </div>
+
+            <div>
+              <span>圧縮後</span>
+              <strong id="image-summary-compressed">-</strong>
+            </div>
+
+            <div>
+              <span>削減量</span>
+              <strong id="image-summary-saved">-</strong>
+            </div>
+
+            <div>
+              <span>削減率</span>
+              <strong id="image-summary-percent">-</strong>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <section class="image-compressor-information">
+      <h2>About this tool</h2>
+      <p>
+        Canvas APIを使ってブラウザ内で画像を圧縮・変換するツールです。
+        画像の画質やサイズを調整し、圧縮前と圧縮後の結果を比較できます。
+        画像データをJakuのサーバーにアップロードすることはありません。
+      </p>
+    </section>
+
+    <section class="image-compressor-faq">
+      <div class="image-faq-heading">
+        <p class="image-compressor-eyebrow">SUPPORT</p>
+        <h2>Frequently Asked Questions</h2>
+        <p>画像の圧縮について、よくある質問をまとめています。</p>
+      </div>
+
+      <div class="image-faq-list">
+        <details class="image-faq-item">
+          <summary>どの画像形式に対応していますか？</summary>
+          <div class="image-faq-answer">
+            <p>
+              JPEG・PNG・WebP・GIFの読み込みに対応しています。
+              出力形式はJPEG・PNG・WebPから選択できます。
+            </p>
+          </div>
+        </details>
+
+        <details class="image-faq-item">
+          <summary>画質を下げるとどうなりますか？</summary>
+          <div class="image-faq-answer">
+            <p>
+              JPEGやWebPでは、画質を下げることでファイルサイズが
+              小さくなる傾向があります。ただし、画質も低下します。
+              PNGでは品質スライダーは適用されません。
+            </p>
+          </div>
+        </details>
+
+        <details class="image-faq-item">
+          <summary>画像の縦横比は維持されますか？</summary>
+          <div class="image-faq-answer">
+            <p>
+              「縦横比を維持する」が有効な場合、幅または高さを変更すると、
+              もう一方の数値も元の比率に合わせて自動調整されます。
+            </p>
+          </div>
+        </details>
+
+        <details class="image-faq-item">
+          <summary>圧縮すると必ずファイルサイズが小さくなりますか？</summary>
+          <div class="image-faq-answer">
+            <p>
+              いいえ。画像の内容や元の形式によっては、
+              変換後のファイルサイズが大きくなる場合もあります。
+              圧縮結果のサイズを確認してから保存してください。
+            </p>
+          </div>
+        </details>
+
+        <details class="image-faq-item">
+          <summary>画像はサーバーにアップロードされますか？</summary>
+          <div class="image-faq-answer">
+            <p>
+              いいえ。画像の読み込み・変換・圧縮はブラウザ内で行います。
+              画像データをJakuのサーバーへ送信する機能はありません。
+            </p>
+          </div>
+        </details>
+
+        <details class="image-faq-item">
+          <summary>GIFアニメーションも維持されますか？</summary>
+          <div class="image-faq-answer">
+            <p>
+              現在はGIFの最初のフレームを静止画として処理します。
+              アニメーションは維持されません。
+            </p>
+          </div>
+        </details>
+
+        <details class="image-faq-item">
+          <summary>写真の撮影情報などは残りますか？</summary>
+          <div class="image-faq-answer">
+            <p>
+              Canvasで画像を書き出す際、元画像のEXIFなどのメタデータは
+              引き継がれません。撮影日時や位置情報などを維持する用途には
+              向いていません。
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    import "../../../../scripts/playground/image-compressor.js";
+  </script>
+</BaseLayout>

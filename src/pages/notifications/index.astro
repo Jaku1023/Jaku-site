@@ -1,0 +1,104 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/notifications.css";
+---
+
+<BaseLayout
+  title="通知"
+  description="Jakuからのお知らせを確認できます。"
+>
+  <main class="notifications-page">
+    <header class="notifications-header">
+      <div>
+        <p class="notifications-eyebrow">JAKU / NOTIFICATIONS</p>
+        <h1>通知</h1>
+        <p class="notifications-description">
+          Jakuの更新情報やお知らせを確認できます。
+        </p>
+      </div>
+
+      <button
+        type="button"
+        id="mark-all-read"
+        class="mark-all-read"
+        disabled
+      >
+        すべて既読にする
+      </button>
+    </header>
+
+    <section
+      id="notifications-loading"
+      class="notifications-message"
+      aria-live="polite"
+    >
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <p>通知を読み込んでいます...</p>
+    </section>
+
+    <section
+      id="notifications-login-required"
+      class="notifications-message"
+      hidden
+    >
+      <h2>ログインが必要です</h2>
+      <p>通知を確認するにはログインしてください。</p>
+      <a href="/login/" class="notifications-action">ログインする</a>
+    </section>
+
+    <section
+      id="notifications-error"
+      class="notifications-message"
+      hidden
+      aria-live="polite"
+    >
+      <h2>通知を読み込めませんでした</h2>
+      <p>時間をおいて、もう一度お試しください。</p>
+      <button type="button" id="notifications-retry" class="notifications-action">
+        再読み込み
+      </button>
+    </section>
+
+    <section id="notifications-content" hidden>
+      <div class="notifications-summary">
+        <p id="notifications-total">0件のお知らせ</p>
+        <p id="notifications-unread">未読 0件</p>
+      </div>
+
+      <div
+        id="notifications-list"
+        class="notifications-list"
+        aria-live="polite"
+      ></div>
+    </section>
+
+    <section
+      id="notifications-empty"
+      class="notifications-message"
+      hidden
+    >
+      <div class="notifications-empty-icon" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="32"
+          height="32"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+          <path d="M10 21h4"></path>
+        </svg>
+      </div>
+      <h2>新しい通知はありません</h2>
+      <p>Jakuからのお知らせが届くと、ここに表示されます。</p>
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  import "../../scripts/notifications-page.js";
+</script>

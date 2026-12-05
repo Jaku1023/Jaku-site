@@ -29,7 +29,7 @@ import "../styles/sidebar.css";
           <a href="/blogs">日常ブログ</a>
           <a href="/farce">茶番</a>
           <a href="/characters">キャラクター</a>
-          <a href="/links">リンク</a>
+          <a href="/playground">プレイグラウンド</a>
           <a href="/about">Jakuについて</a>
         </nav>
          <SiteSearch client:load />
@@ -78,6 +78,37 @@ import "../styles/sidebar.css";
               </div>
             </div>
 
+               <a
+                href="/notifications/"
+                id="header-notifications"
+                class="header-notifications"
+                aria-label="通知"
+                title="通知"
+                hidden
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                  <path d="M10 21h4"></path>
+                </svg>
+
+                <span
+                  id="header-notification-count"
+                  class="header-notification-count"
+                  aria-live="polite"
+                  hidden
+                >0</span>
+              </a>
             <a
               href="/search/"
               class="header-search"
@@ -222,8 +253,8 @@ import "../styles/sidebar.css";
       <span>キャラクター</span>
     </a>
 
-    <a href="/links/">
-      <span>リンク</span>
+    <a href="/playground/">
+      <span>プレイグラウンド</span>
     </a>
 
     <a href="/about/">
@@ -274,6 +305,7 @@ import "../styles/sidebar.css";
         <a href="/blogs/">日常ブログ</a>
         <a href="/farce/">茶番</a>
         <a href="/characters/">キャラクター</a>
+        <a href="/playground/">プレイグラウンド</a>
       </nav>
     </div>
 
@@ -377,11 +409,12 @@ import "../styles/sidebar.css";
   </div>
 </footer>
 <script is:inline src="/google-analytics.js"></script>
-　　<script>
-      import "../scripts/theme.js";
-      import "../scripts/smooth-scroll.js";
-      import "../scripts/header-auth.js";
-      import "../scripts/sidebar.js";
-　　</script>
+      <script>
+        import "../scripts/theme.js";
+        import "../scripts/smooth-scroll.js";
+        import "../scripts/header-auth.js";
+        import "../scripts/sidebar.js";
+        import "../scripts/notifications.js";
+      </script>
   </body>
 </html>

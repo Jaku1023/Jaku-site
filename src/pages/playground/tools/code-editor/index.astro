@@ -1,0 +1,295 @@
+
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import "../../../../styles/playground/code-editor.css";
+---
+
+<BaseLayout
+  title="Jaku Code Editor"
+  description="複数のファイル・プログラミング言語に対応したブラウザコードエディタ。"
+>
+  <main class="code-editor-page">
+    <header class="code-editor-header">
+      <a href="/playground/tools/" class="code-editor-back">
+        ← Toolsに戻る
+      </a>
+
+      <div>
+        <p class="code-editor-eyebrow">DEVELOPMENT TOOL</p>
+        <h1>Jaku Code Editor</h1>
+        <p class="code-editor-description">
+          ブラウザ上でWebサイトを編集・プレビューできる開発環境。
+        </p>
+      </div>
+    </header>
+
+    <section class="code-editor-workspace">
+
+      <!-- Toolbar -->
+      <div class="code-editor-toolbar">
+        <div class="code-editor-toolbar-left">
+          <span class="workspace-project-name">
+            <span class="project-indicator"></span>
+            My Project
+          </span>
+        </div>
+
+        <div class="code-editor-toolbar-right">
+          <button type="button" id="code-format">
+            整形
+          </button>
+
+          <button type="button" id="code-download">
+            ダウンロード
+          </button>
+
+          <button type="button" id="project-download">
+            ZIP出力
+          </button>
+        </div>
+      </div>
+
+      <!-- Workspace -->
+      <div class="code-editor-main">
+
+        <!-- File Explorer -->
+        <aside class="code-editor-files">
+          <div class="code-editor-panel-heading">
+            <span>EXPLORER</span>
+
+            <div class="file-actions">
+              <button
+                type="button"
+                id="file-add"
+                title="ファイルを追加"
+                aria-label="ファイルを追加"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <div class="file-project-heading">
+            <span>⌄</span>
+            <span>MY PROJECT</span>
+          </div>
+
+          <div
+            id="file-list"
+            class="code-editor-file-list"
+            role="list"
+          >
+            <div class="file-list-placeholder">
+              ファイルを読み込んでいます...
+            </div>
+          </div>
+        </aside>
+
+        <!-- Editor -->
+        <section class="code-editor-panel">
+          <div class="code-editor-panel-heading">
+            <div class="editor-tab" id="active-file-name">
+              index.html
+            </div>
+
+            <span id="code-status">準備中...</span>
+          </div>
+
+          <div id="monaco-container"></div>
+        </section>
+
+        <!-- Preview -->
+        <section
+          class="code-editor-preview-panel"
+          id="preview-panel"
+        >
+          <div class="code-editor-panel-heading">
+            <span>PREVIEW</span>
+
+            <button type="button" id="preview-refresh">
+              更新
+            </button>
+          </div>
+
+          <div id="code-preview" class="code-preview-content">
+            <div class="code-preview-placeholder">
+              <span>PREVIEW</span>
+              <p>HTMLファイルを編集すると、ここに表示されます。</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Bottom -->
+      <div class="code-editor-bottom">
+        <div id="code-message" role="status">
+          Code Editorを読み込んでいます...
+        </div>
+
+        <div class="code-editor-bottom-actions">
+          <button type="button" id="code-copy">
+            コピー
+          </button>
+
+          <button type="button" id="code-reset">
+            リセット
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="code-editor-information">
+      <h2>このエディターについて</h2>
+
+      <p>
+        Monaco Editorを使用したブラウザコードエディタです。
+        HTML・CSS・JavaScriptなどの複数ファイルを連携させて編集できます。
+        編集内容はブラウザ内に保存されます。
+      </p>
+    </section>
+
+    <section class="code-editor-faq">
+      <div class="code-editor-faq-heading">
+        <p class="code-editor-eyebrow">SUPPORT</p>
+        <h2>よくある質問</h2>
+        <p>Jaku Code Editorについて、よくある質問をまとめています。</p>
+      </div>
+
+      <div class="code-editor-faq-list">
+
+        <details class="code-editor-faq-item">
+          <summary>Jaku Code Editorとは何ですか？</summary>
+          <div class="code-editor-faq-answer">
+            <p>
+              ブラウザ上でプログラミングコードを編集できるWebエディタです。
+              Monaco Editorを採用しており、HTML・CSS・JavaScriptなどを
+              色分け表示しながら編集できます。
+            </p>
+          </div>
+        </details>
+
+        <details class="code-editor-faq-item">
+          <summary>どのプログラミング言語に対応していますか？</summary>
+          <div class="code-editor-faq-answer">
+            <p>
+              HTML、CSS、JavaScript、JSON、Markdown、XML、SQL、
+              TypeScript、Pythonなどに対応しています。
+              ただし、言語によって利用できる機能は異なります。
+            </p>
+          </div>
+        </details>
+
+        <details class="code-editor-faq-item">
+          <summary>編集したコードを実行できますか？</summary>
+          <div class="code-editor-faq-answer">
+            <p>
+              HTML・CSS・JavaScriptは、プレビュー画面で動作を確認できます。
+              その他の言語は、基本的に編集や整形などが中心です。
+            </p>
+          </div>
+        </details>
+
+        <details class="code-editor-faq-item">
+          <summary>HTML・CSS・JavaScriptは連携できますか？</summary>
+          <div class="code-editor-faq-answer">
+            <p>
+              はい。index.html、style.css、script.jsなどのファイルを作成し、
+              HTMLからCSSやJavaScriptを読み込むことで、
+              複数ファイルを組み合わせたプレビューができます。
+            </p>
+          </div>
+        </details>
+
+
+<details class="code-editor-faq-item">
+  <summary>JavaScriptやTypeScriptを実行できますか？</summary>
+  <div class="code-editor-faq-answer">
+    <p>
+      JavaScriptはHTMLファイルからscript.jsを読み込むことで、
+      ブラウザのプレビュー上で実行できます。
+      ただし、JavaScript単体の実行環境や、
+      TypeScriptのコンパイル・実行機能には対応していません。
+    </p>
+    <p>
+      TypeScriptはコードの編集や色分け表示などに対応していますが、
+      実行することはできません。
+    </p>
+  </div>
+</details>
+
+
+        <details class="code-editor-faq-item">
+          <summary>編集したコードは自動保存されますか？</summary>
+          <div class="code-editor-faq-answer">
+            <p>
+              はい。編集内容はブラウザのLocalStorageに自動保存されます。
+              ただし、ブラウザのデータを削除すると保存内容も失われる可能性があるため、
+              定期的にZIP形式でバックアップすることをおすすめします。
+            </p>
+          </div>
+        </details>
+
+        <details class="code-editor-faq-item">
+          <summary>別のパソコンやスマートフォンでも編集できますか？</summary>
+          <div class="code-editor-faq-answer">
+            <p>
+              エディタ自体は別の端末からも利用できます。
+              ただし、保存データはブラウザごとに管理されているため、
+              自動的に共有・同期されるわけではありません。
+            </p>
+          </div>
+        </details>
+
+        <details class="code-editor-faq-item">
+          <summary>作成したプロジェクトをダウンロードできますか？</summary>
+          <div class="code-editor-faq-answer">
+            <p>
+              はい。現在編集中のファイルを個別にダウンロードできるほか、
+              ZIP出力からプロジェクト内のファイルをまとめて保存できます。
+            </p>
+          </div>
+        </details>
+
+        <details class="code-editor-faq-item">
+          <summary>編集したコードがJakuのサーバーに保存されますか？</summary>
+          <div class="code-editor-faq-answer">
+            <p>
+              現在、編集内容をJakuのサーバーにアップロードする機能はありません。
+              ブラウザ内のLocalStorageに保存されます。
+              プレビューも制限付きの環境で表示し、外部通信を制限しています。
+            </p>
+          </div>
+        </details>
+
+        <details class="code-editor-faq-item">
+          <summary>外部ライブラリやAPIを利用できますか？</summary>
+          <div class="code-editor-faq-answer">
+            <p>
+              現在のプレビュー環境では外部通信を制限しています。
+              そのため、外部CDNからのライブラリ読み込みやAPI通信を
+              必要とするコードは、正常に動作しない場合があります。
+            </p>
+          </div>
+        </details>
+
+        <details class="code-editor-faq-item">
+          <summary>Pythonなどのコードを実行できますか？</summary>
+          <div class="code-editor-faq-answer">
+            <p>
+              現時点ではPythonなどの実行環境は搭載していません。
+              コードの編集や色分け表示などに対応しています。
+            </p>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    import "../../../../scripts/playground/code-editor.js";
+  </script>
+</BaseLayout>

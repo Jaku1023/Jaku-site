@@ -1,0 +1,205 @@
+
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import "../../../../styles/playground/study.css";
+---
+
+<BaseLayout
+  title="Study Manager"
+  description="学習項目や学習時間、進捗状況を管理できる学習管理ツールです。"
+>
+  <main class="study-page">
+    <section class="study-hero">
+      <p class="study-eyebrow">JAKU / PLAYGROUND / TOOLS</p>
+      <h1>Study Manager.</h1>
+      <p>
+        学習を記録して、目標に向かって少しずつ進んでいこう。
+      </p>
+    </section>
+
+    <section class="study-dashboard">
+      <div class="study-dashboard-heading">
+        <div>
+          <p class="study-label">OVERVIEW</p>
+          <h2>Dashboard</h2>
+        </div>
+        <span id="study-today"></span>
+      </div>
+
+      <div class="study-stats">
+        <article class="study-stat-card">
+          <span>学習項目</span>
+          <strong id="stat-total">0</strong>
+          <small>登録した項目</small>
+        </article>
+
+        <article class="study-stat-card">
+          <span>完了項目</span>
+          <strong id="stat-completed">0</strong>
+          <small>完了した項目</small>
+        </article>
+
+        <article class="study-stat-card">
+          <span>全体の達成率</span>
+          <strong id="stat-progress">0%</strong>
+          <small>すべての学習項目</small>
+        </article>
+
+        <article class="study-stat-card">
+          <span>累計学習時間</span>
+          <strong id="stat-time">0h</strong>
+          <small>記録した学習時間</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="study-section">
+      <div class="study-section-heading">
+        <div>
+          <p class="study-label">LEARNING</p>
+          <h2>学習項目</h2>
+        </div>
+        <button type="button" id="study-add-toggle">
+          ＋ 項目を追加
+        </button>
+      </div>
+
+      <form id="study-form" hidden>
+        <h3 id="study-form-title">新しい学習項目</h3>
+
+        <input type="hidden" id="study-edit-id" />
+
+        <label for="study-name">学習項目名</label>
+        <input
+          id="study-name"
+          type="text"
+          maxlength="80"
+          placeholder="例：数学の問題集"
+          required
+        />
+
+        <label for="study-subject">教科・カテゴリー</label>
+        <select id="study-subject" required>
+          <option value="">選択してください</option>
+          <option value="国語">国語</option>
+          <option value="数学">数学</option>
+          <option value="英語">英語</option>
+          <option value="理科">理科</option>
+          <option value="社会">社会</option>
+          <option value="その他">その他</option>
+        </select>
+
+        <label for="study-goal">目標</label>
+        <input
+          id="study-goal"
+          type="text"
+          maxlength="150"
+          placeholder="例：問題集を最後まで解く"
+          required
+        />
+
+        <label for="study-progress">進捗率（%）</label>
+        <input
+          id="study-progress"
+          type="number"
+          min="0"
+          max="100"
+          value="0"
+          required
+        />
+
+        <label for="study-due-date">期日</label>
+        <input id="study-due-date" type="date" />
+
+        <label for="study-priority">優先度</label>
+        <select id="study-priority">
+          <option value="low">低</option>
+          <option value="normal" selected>普通</option>
+          <option value="high">高</option>
+        </select>
+
+        <label for="study-memo">メモ</label>
+        <textarea
+          id="study-memo"
+          maxlength="1000"
+          rows="3"
+          placeholder="学習内容や補足など"
+        ></textarea>
+
+        <div class="study-form-actions">
+          <button type="submit" id="study-save">保存する</button>
+          <button type="button" id="study-cancel">キャンセル</button>
+        </div>
+      </form>
+
+      <div id="study-list" class="study-list">
+        <p class="study-empty">まだ学習項目がありません。</p>
+      </div>
+    </section>
+
+    <section class="study-section">
+      <div class="study-section-heading">
+        <div>
+          <p class="study-label">TIME TRACKING</p>
+          <h2>学習時間</h2>
+        </div>
+      </div>
+
+      <div class="study-timer">
+        <p id="timer-display">00:00:00</p>
+        <label for="timer-subject">学習する項目</label>
+        <select id="timer-subject">
+          <option value="">学習項目を選択してください</option>
+        </select>
+
+        <div class="study-timer-actions">
+          <button type="button" id="timer-start">開始</button>
+          <button type="button" id="timer-stop" disabled>終了</button>
+          <button type="button" id="timer-reset">リセット</button>
+        </div>
+        <p id="timer-status" aria-live="polite">待機中</p>
+      </div>
+
+      <div id="study-history" class="study-history">
+        <p class="study-empty">学習記録はまだありません。</p>
+      </div>
+    </section>
+
+    <section class="study-section">
+      <div class="study-section-heading">
+        <div>
+          <p class="study-label">CALENDAR</p>
+          <h2>学習カレンダー</h2>
+        </div>
+      </div>
+
+      <div id="study-calendar" class="study-calendar"></div>
+    </section>
+
+    <section class="study-section">
+      <div class="study-section-heading">
+        <div>
+          <p class="study-label">ANALYTICS</p>
+          <h2>学習分析</h2>
+        </div>
+      </div>
+
+      <div class="study-analytics">
+        <div class="study-chart-card">
+          <h3>教科別の学習進捗</h3>
+          <div id="subject-progress-chart"></div>
+        </div>
+
+        <div class="study-chart-card">
+          <h3>最近の学習時間</h3>
+          <div id="study-time-chart"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  import "../../../../scripts/playground/study.js";
+</script>
+

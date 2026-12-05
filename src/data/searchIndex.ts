@@ -10,13 +10,41 @@ export type SearchItem = {
   keywords?: string;
 };
 
+// Markdownを検索用のプレーンテキストに変換
+function stripMarkdown(content: string | string[]): string {
+  const text = Array.isArray(content) ? content.join(" ") : (content ?? "");
+
+  return (
+    text
+      // 画像・リンクは表示文字列だけ残す
+      .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      // 見出し・引用・リストなどの記号を除去
+      .replace(/^\s{0,3}#{1,6}\s+/gm, "")
+      .replace(/^\s{0,3}>\s?/gm, "")
+      .replace(/^\s*[-*+]\s+/gm, "")
+      .replace(/^\s*\d+\.\s+/gm, "")
+      // 太字・斜体・取り消し線・インラインコード
+      .replace(/(\*\*|__)(.*?)\1/g, "$2")
+      .replace(/(\*|_)(.*?)\1/g, "$2")
+      .replace(/~~(.*?)~~/g, "$1")
+      .replace(/`{1,3}([^`]+)`{1,3}/g, "$1")
+      // HTMLタグを除去
+      .replace(/<[^>]*>/g, " ")
+      // 余分な空白・改行を整理
+      .replace(/\s+/g, " ")
+      .trim()
+  );
+}
+
 const blogItems: SearchItem[] = blogPosts.map((post) => ({
   title: post.title,
   description: post.description,
   category: "ブログ",
   url: `/blog/${post.slug}`,
-  keywords: post.content.join(" "),
+  keywords: stripMarkdown(post.content),
 }));
+
 const farceItems: SearchItem[] = farceEpisodes.map((episode) => ({
   title: episode.title,
   description: episode.description,

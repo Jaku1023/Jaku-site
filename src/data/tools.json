@@ -1,0 +1,74 @@
+[
+  {
+    "id": "study",
+    "name": "Study Manager",
+    "description": "やることや目標、進み具合をまとめて管理できるツール。",
+    "category": "LEARNING",
+    "icon": "▤",
+    "href": "/playground/tools/study/",
+    "status": "available"
+  },
+  {
+    "id": "memo",
+    "name": "Memo",
+    "description": "メモを書いて自動保存や検索ができるツール（マークダウン記法にも対応）。",
+    "category": "PRODUCTIVITY",
+    "icon": "✎",
+    "href": "/playground/tools/memo/",
+    "status": "available"
+  },
+  {
+    "id": "password",
+    "name": "Password Generator",
+    "description": "文字数や記号などを選んで、安全なパスワードを作れるツール。",
+    "category": "SECURITY",
+    "icon": "⌑",
+    "href": "/playground/tools/password/",
+    "status": "available"
+  },
+  {
+    "id": "code-editor",
+    "name": "Code Editor",
+    "description": "ブラウザ上でいろいろなプログラミング言語のコードを書けるエディタ。",
+    "category": "DEVELOPMENT",
+    "icon": "</>",
+    "href": "/playground/tools/code-editor/",
+    "status": "available"
+  },
+  {
+    "id": "color-picker",
+    "name": "Color Picker",
+    "description": "色の調整やカラーコードの変換、組み合わせ作りができるツール。",
+    "category": "DESIGN",
+    "icon": "◉",
+    "href": "/playground/tools/color-picker/",
+    "status": "available"
+  },
+  {
+    "id": "regex-tester",
+    "name": "Regex Tester",
+    "description": "検索パターンを試して、当てはまる場所を確認できるツール。",
+    "category": "DEVELOPMENT",
+    "icon": ".*",
+    "href": "/playground/tools/regex-tester/",
+    "status": "available"
+  },
+  {
+    "id": "image-compressor",
+    "name": "Image Compressor",
+    "description": "画像の容量を減らしたり、サイズや形式を変えたりできるツール。",
+    "category": "DESIGN",
+    "icon": "▧",
+    "href": "/playground/tools/image-compressor/",
+    "status": "available"
+  },
+  {
+    "id": "pdf-toolkit",
+    "name": "PDF Toolkit",
+    "description": "PDFの結合やページの入れ替え、画像からのPDF作成ができるツール。",
+    "category": "DOCUMENTS",
+    "icon": "◫",
+    "href": "/playground/tools/pdf-toolkit/",
+    "status": "available"
+  }
+]

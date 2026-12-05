@@ -1,8 +1,8 @@
-
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import LikeButton from "../../components/LikeButton.astro";
 import posts from "../../data/blogs.json";
+import { renderMarkdown } from "../../lib/markdown.js";
 
 export function getStaticPaths() {
   return posts.map((post) => ({
@@ -16,17 +16,25 @@ export function getStaticPaths() {
 }
 
 const { post } = Astro.props;
+
+// 既存の配列形式と、新しいMarkdown形式の両方に対応
+const content = Array.isArray(post.content)
+  ? post.content.join("\n\n")
+  : post.content ?? "";
+
+const renderedContent = renderMarkdown(content);
 ---
 
 <BaseLayout title={post.title}>
-  <article>
+  <article class="blog-article">
     <h1>{post.title}</h1>
 
-    <p>{post.date}</p>
+    <p class="blog-date">{post.date}</p>
 
-    {post.content.map((paragraph) => (
-      <p>{paragraph}</p>
-    ))}
+    <div
+      class="blog-content"
+      set:html={renderedContent}
+    />
 
     <LikeButton slug={`daily-${post.slug}`} />
 
@@ -35,3 +43,78 @@ const { post } = Astro.props;
     </p>
   </article>
 </BaseLayout>
+
+<style>
+  .blog-content {
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+  }
+
+  .blog-content :global(h1),
+  .blog-content :global(h2),
+  .blog-content :global(h3) {
+    line-height: 1.5;
+    margin-top: 2em;
+    margin-bottom: 0.8em;
+  }
+
+  .blog-content :global(h2) {
+    padding-bottom: 0.4em;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .blog-content :global(p) {
+    margin: 1em 0;
+  }
+
+  .blog-content :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.5em auto;
+    border-radius: 12px;
+  }
+
+  .blog-content :global(blockquote) {
+    margin: 1.5em 0;
+    padding: 0.8em 1em;
+    border-left: 3px solid var(--accent);
+    background: var(--border);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .blog-content :global(ul),
+  .blog-content :global(ol) {
+    padding-left: 1.5em;
+  }
+
+  .blog-content :global(pre) {
+    padding: 1em;
+    overflow-x: auto;
+    border-radius: 10px;
+    background: var(--border);
+  }
+
+  .blog-content :global(code) {
+    font-family: monospace;
+  }
+
+  .blog-content :global(:not(pre) > code) {
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    background: var(--border);
+  }
+
+  .blog-content :global(table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+
+  .blog-content :global(th),
+  .blog-content :global(td) {
+    padding: 0.6em 0.8em;
+    border: 1px solid var(--border);
+  }
+</style>

@@ -1,0 +1,645 @@
+/* ========================================
+   Color Picker - Base
+======================================== */
+
+.color-picker-page {
+  width: min(1100px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 45px 0 80px;
+  color: var(--text);
+}
+
+.color-picker-header {
+  margin-bottom: 30px;
+}
+
+.color-picker-back {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--text);
+  opacity: 0.65;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: opacity 0.2s;
+}
+
+.color-picker-back:hover {
+  opacity: 1;
+}
+
+.color-picker-eyebrow,
+.color-section-label {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+.color-picker-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: -0.045em;
+}
+
+.color-picker-description {
+  margin-top: 12px;
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+/* ========================================
+   Main Tool
+======================================== */
+
+.color-picker-tool {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--bg);
+}
+
+.color-picker-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.color-picker-topbar .color-section-label {
+  margin-bottom: 5px;
+}
+
+.color-picker-topbar strong {
+  font-size: 1.25rem;
+  letter-spacing: 0.035em;
+  font-family: Consolas, monospace;
+}
+
+/* ========================================
+   Buttons
+======================================== */
+
+.color-primary-button,
+.color-input-row button,
+.color-full-button,
+.color-copy-buttons button {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 15px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.color-primary-button {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.color-primary-button:hover {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+}
+
+.color-input-row button:hover,
+.color-full-button:hover,
+.color-copy-buttons button:hover {
+  background: var(--border);
+}
+
+.color-primary-button:active,
+.color-input-row button:active,
+.color-full-button:active,
+.color-copy-buttons button:active {
+  transform: scale(0.98);
+}
+
+.color-picker-page button:focus-visible,
+.color-picker-page input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   Main Grid
+======================================== */
+
+.color-picker-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 20px;
+  padding: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ========================================
+   Preview
+======================================== */
+
+.color-picker-preview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  min-width: 0;
+}
+
+.color-preview-swatch {
+  display: flex;
+  align-items: flex-end;
+  min-height: 295px;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 13px;
+  background: #3b82f6;
+  transition: background-color 0.15s;
+}
+
+.color-preview-label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.color-preview-label span {
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  opacity: 0.7;
+}
+
+.color-preview-label strong {
+  font-size: 1.25rem;
+  font-family: Consolas, monospace;
+  letter-spacing: 0.03em;
+}
+
+.color-native-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.color-native-picker label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+
+.color-native-picker p {
+  margin: 5px 0 0;
+  color: var(--text);
+  opacity: 0.55;
+  font-size: 0.74rem;
+}
+
+.color-native-picker input[type="color"] {
+  width: 58px;
+  height: 43px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.color-copy-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.color-copy-buttons button {
+  padding: 9px 5px;
+  font-size: 0.72rem;
+}
+
+/* ========================================
+   Controls
+======================================== */
+
+.color-picker-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.color-control-card {
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+}
+
+.color-control-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.color-control-heading h2 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.color-control-heading span {
+  color: var(--text);
+  opacity: 0.55;
+  font-size: 0.72rem;
+}
+
+.color-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.color-input-row input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Consolas, monospace;
+  font-size: 0.9rem;
+}
+
+.color-help {
+  margin: 7px 0 0;
+  color: var(--text);
+  opacity: 0.5;
+  font-size: 0.7rem;
+}
+
+.color-number-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 11px;
+}
+
+.color-number-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.color-number-grid label span {
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.color-number-grid input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 9px 5px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--text);
+  text-align: center;
+  font-size: 0.84rem;
+}
+
+.color-full-button {
+  width: 100%;
+}
+
+/* ========================================
+   Sections
+======================================== */
+
+.color-picker-section {
+  padding: 23px 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.color-section-heading {
+  margin-bottom: 17px;
+}
+
+.color-section-heading .color-section-label {
+  margin-bottom: 5px;
+}
+
+.color-section-heading h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  letter-spacing: -0.025em;
+}
+
+.color-section-heading > div > p:last-child {
+  margin: 7px 0 0;
+  color: var(--text);
+  opacity: 0.6;
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+
+/* ========================================
+   Adjustments
+======================================== */
+
+.color-adjustment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.color-range-control {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.color-range-control > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.color-range-control strong {
+  color: var(--accent);
+  font-family: Consolas, monospace;
+}
+
+.color-range-control input {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ========================================
+   Palette
+======================================== */
+
+.color-palette-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.color-palette-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+
+.color-palette-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.color-palette-swatch {
+  display: block;
+  width: 100%;
+  height: 70px;
+}
+
+.color-palette-name {
+  padding: 8px 8px 2px;
+  font-size: 0.69rem;
+  opacity: 0.65;
+}
+
+.color-palette-hex {
+  padding: 0 8px 9px;
+  overflow: hidden;
+  font-size: 0.69rem;
+  font-family: Consolas, monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ========================================
+   History
+======================================== */
+
+.color-history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.color-text-button {
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  opacity: 0.6;
+  font-size: 0.73rem;
+  cursor: pointer;
+}
+
+.color-text-button:hover {
+  background: var(--border);
+  opacity: 1;
+}
+
+.color-history-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.color-history-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px 6px 6px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.73rem;
+  font-family: Consolas, monospace;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.color-history-item:hover {
+  border-color: var(--accent);
+}
+
+.color-history-swatch {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+}
+
+.color-empty-message {
+  margin: 0;
+  color: var(--text);
+  opacity: 0.5;
+  font-size: 0.8rem;
+}
+
+/* ========================================
+   Status Message
+======================================== */
+
+.color-message {
+  min-height: 20px;
+  padding: 13px 22px;
+  color: var(--text);
+  opacity: 0.6;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Information
+======================================== */
+
+.color-picker-information {
+  margin-top: 35px;
+}
+
+.color-picker-information h2 {
+  font-size: 1.2rem;
+  letter-spacing: -0.025em;
+}
+
+.color-picker-information p {
+  max-width: 750px;
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.88rem;
+  line-height: 1.9;
+}
+
+/* ========================================
+   Responsive
+======================================== */
+
+@media (max-width: 850px) {
+  .color-picker-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .color-preview-swatch {
+    min-height: 230px;
+  }
+
+  .color-picker-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .color-control-card:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .color-palette-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .color-picker-page {
+    width: calc(100% - 24px);
+    padding-top: 28px;
+  }
+
+  .color-picker-header h1 {
+    font-size: 2rem;
+  }
+
+  .color-picker-description {
+    font-size: 0.83rem;
+  }
+
+  .color-picker-topbar {
+    padding: 16px;
+  }
+
+  .color-picker-grid {
+    gap: 17px;
+    padding: 14px;
+  }
+
+  .color-preview-swatch {
+    min-height: 200px;
+  }
+
+  .color-picker-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .color-control-card:first-child {
+    grid-column: auto;
+  }
+
+  .color-picker-section {
+    padding: 20px 15px;
+  }
+
+  .color-adjustment-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .color-palette-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .color-palette-swatch {
+    height: 60px;
+  }
+
+  .color-copy-buttons {
+    gap: 5px;
+  }
+
+  .color-copy-buttons button {
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .color-picker-page *,
+  .color-picker-page *::before,
+  .color-picker-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

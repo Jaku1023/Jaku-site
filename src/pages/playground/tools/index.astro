@@ -1,0 +1,109 @@
+
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import "../../../styles/playground/tools.css";
+import tools from "../../../data/tools.json";
+
+const availableTools = tools.filter(
+  (tool) => tool.status === "available"
+);
+
+const upcomingTools = tools.filter(
+  (tool) => tool.status === "coming-soon"
+);
+---
+
+<BaseLayout
+  title="Tools"
+  description="Jakuが制作した便利なWebツールを紹介するページです。"
+>
+  <main class="tools-page">
+    <section class="tools-hero">
+      <div class="tools-hero-content">
+        <p class="tools-eyebrow">JAKU / PLAYGROUND / TOOLS</p>
+
+        <h1>Tools.</h1>
+
+        <p class="tools-description">
+          日常や学習を、少し便利に。<br />
+          自分で制作したWebツールをまとめています。
+        </p>
+      </div>
+    </section>
+
+    <section class="tools-collection">
+      <div class="tools-heading">
+        <div>
+          <p class="tools-section-label">COLLECTION</p>
+          <h2>Explore Tools</h2>
+        </div>
+
+        <span class="tools-count">
+          {String(availableTools.length).padStart(2, "0")} TOOLS
+        </span>
+      </div>
+
+      <div class="tools-grid">
+        {availableTools.map((tool, index) => (
+          <a
+            href={tool.href}
+            class="tool-card"
+            key={tool.id}
+          >
+            <div class="tool-card-top">
+              <span class="tool-icon">{tool.icon}</span>
+
+              <span class="tool-number">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            </div>
+
+            <div class="tool-card-content">
+              <h3>{tool.name}</h3>
+              <p>{tool.description}</p>
+            </div>
+
+            <div class="tool-card-bottom">
+              <span>{tool.category}</span>
+              <span class="tool-arrow">↗</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    {upcomingTools.length > 0 && (
+      <section class="tools-upcoming">
+        <p class="tools-section-label">COMING SOON</p>
+
+        <div class="tools-grid">
+          {upcomingTools.map((tool) => (
+            <div class="tool-card tool-card-disabled" key={tool.id}>
+              <div class="tool-card-top">
+                <span class="tool-icon">{tool.icon}</span>
+                <span class="tool-status">COMING SOON</span>
+              </div>
+
+              <div class="tool-card-content">
+                <h3>{tool.name}</h3>
+                <p>{tool.description}</p>
+              </div>
+
+              <div class="tool-card-bottom">
+                <span>{tool.category}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="tools-footer-message">
+      <p>MADE WITH CURIOSITY.</p>
+      <h2>More tools, more possibilities.</h2>
+      <p>
+        新しいアイデアを、少しずつ形にしていきます。
+      </p>
+    </section>
+  </main>
+</BaseLayout>

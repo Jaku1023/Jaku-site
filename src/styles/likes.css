@@ -1,0 +1,93 @@
+.likes-page {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 36px 0 88px;
+  box-sizing: border-box;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--text);
+  opacity: 0.7;
+  text-decoration: none;
+  font-size: 14px;
+  transition: opacity 160ms ease;
+}
+
+.back-link:hover {
+  opacity: 1;
+}
+
+.status {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.8;
+  opacity: 0.75;
+}
+
+.blog-thumbnail {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.blog-no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.blog-card-content {
+  padding-top: 12px;
+}
+
+.blog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.blog-tags span {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.login-link {
+  display: inline-block;
+  width: fit-content;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  transition: opacity 160ms ease;
+}
+
+.login-link:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+  .likes-page {
+    padding-top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-link,
+  .login-link {
+    transition: none;
+  }
+}

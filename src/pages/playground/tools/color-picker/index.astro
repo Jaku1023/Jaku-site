@@ -1,0 +1,248 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import "../../../../styles/playground/color-picker.css";
+---
+
+<BaseLayout
+  title="Jaku Color Picker"
+  description="HEX・RGB・HSLの変換や配色パレットの生成ができるカラーピッカー。"
+>
+  <main class="color-picker-page">
+    <header class="color-picker-header">
+      <a href="/playground/tools/" class="color-picker-back">
+        ← Toolsに戻る
+      </a>
+
+      <p class="color-picker-eyebrow">DESIGN TOOL</p>
+      <h1>Color Picker</h1>
+      <p class="color-picker-description">
+        色を選んで、調整して、自由に組み合わせよう。
+      </p>
+    </header>
+
+    <section class="color-picker-tool">
+
+      <!-- Current Color -->
+      <div class="color-picker-topbar">
+        <div>
+          <p class="color-section-label">CURRENT COLOR</p>
+          <strong id="color-hex-heading">#3B82F6</strong>
+        </div>
+
+        <button type="button" id="random-color" class="color-primary-button">
+          ランダム生成
+        </button>
+      </div>
+
+      <div class="color-picker-grid">
+
+        <!-- Preview -->
+        <section class="color-picker-preview-card">
+          <div id="color-preview" class="color-preview-swatch">
+            <div class="color-preview-label">
+              <span>PREVIEW</span>
+              <strong id="color-preview-hex">#3B82F6</strong>
+            </div>
+          </div>
+
+          <div class="color-native-picker">
+            <div>
+              <label for="color-input">カラーピッカー</label>
+              <p>色を直接選択できます。</p>
+            </div>
+
+            <input
+              type="color"
+              id="color-input"
+              value="#3b82f6"
+              aria-label="色を選択"
+            />
+          </div>
+
+          <div class="color-copy-buttons">
+            <button type="button" id="copy-hex">HEXをコピー</button>
+            <button type="button" id="copy-rgb">RGBをコピー</button>
+            <button type="button" id="copy-hsl">HSLをコピー</button>
+          </div>
+        </section>
+
+        <!-- Color Controls -->
+        <div class="color-picker-controls">
+
+          <!-- HEX -->
+          <section class="color-control-card">
+            <div class="color-control-heading">
+              <h2>HEX</h2>
+              <span>16進数カラーコード</span>
+            </div>
+
+            <div class="color-input-row">
+              <input
+                type="text"
+                id="hex-input"
+                value="#3B82F6"
+                maxlength="7"
+                placeholder="#3B82F6"
+                autocomplete="off"
+                spellcheck="false"
+              />
+
+              <button type="button" id="apply-hex">
+                適用
+              </button>
+            </div>
+            <p class="color-help">例：#3B82F6</p>
+          </section>
+
+          <!-- RGB -->
+          <section class="color-control-card">
+            <div class="color-control-heading">
+              <h2>RGB</h2>
+              <span>赤・緑・青</span>
+            </div>
+
+            <div class="color-number-grid">
+              <label>
+                <span>R</span>
+                <input type="number" id="rgb-r" min="0" max="255" step="1" value="59" />
+              </label>
+
+              <label>
+                <span>G</span>
+                <input type="number" id="rgb-g" min="0" max="255" step="1" value="130" />
+              </label>
+
+              <label>
+                <span>B</span>
+                <input type="number" id="rgb-b" min="0" max="255" step="1" value="246" />
+              </label>
+            </div>
+
+            <button type="button" id="apply-rgb" class="color-full-button">
+              RGBを適用
+            </button>
+          </section>
+
+          <!-- HSL -->
+          <section class="color-control-card">
+            <div class="color-control-heading">
+              <h2>HSL</h2>
+              <span>色相・彩度・明度</span>
+            </div>
+
+            <div class="color-number-grid">
+              <label>
+                <span>H</span>
+                <input type="number" id="hsl-h" min="0" max="360" step="1" value="217" />
+              </label>
+
+              <label>
+                <span>S %</span>
+                <input type="number" id="hsl-s" min="0" max="100" step="1" value="91" />
+              </label>
+
+              <label>
+                <span>L %</span>
+                <input type="number" id="hsl-l" min="0" max="100" step="1" value="60" />
+              </label>
+            </div>
+
+            <button type="button" id="apply-hsl" class="color-full-button">
+              HSLを適用
+            </button>
+          </section>
+        </div>
+      </div>
+
+      <!-- Adjustments -->
+      <section class="color-picker-section">
+        <div class="color-section-heading">
+          <div>
+            <p class="color-section-label">ADJUSTMENTS</p>
+            <h2>色を調整</h2>
+          </div>
+        </div>
+
+        <div class="color-adjustment-grid">
+          <label class="color-range-control">
+            <span>
+              彩度
+              <strong id="saturation-value">91%</strong>
+            </span>
+            <input
+              type="range"
+              id="saturation-range"
+              min="0"
+              max="100"
+              value="91"
+            />
+          </label>
+
+          <label class="color-range-control">
+            <span>
+              明度
+              <strong id="lightness-value">60%</strong>
+            </span>
+            <input
+              type="range"
+              id="lightness-range"
+              min="0"
+              max="100"
+              value="60"
+            />
+          </label>
+        </div>
+      </section>
+
+      <!-- Palette -->
+      <section class="color-picker-section">
+        <div class="color-section-heading">
+          <div>
+            <p class="color-section-label">COLOR PALETTE</p>
+            <h2>配色パレット</h2>
+            <p>現在の色を基準に、相性のよい色を生成します。</p>
+          </div>
+        </div>
+
+        <div id="palette-list" class="color-palette-list"></div>
+      </section>
+
+      <!-- History -->
+      <section class="color-picker-section">
+        <div class="color-section-heading color-history-heading">
+          <div>
+            <p class="color-section-label">COLOR HISTORY</p>
+            <h2>最近使用した色</h2>
+          </div>
+
+          <button type="button" id="clear-history" class="color-text-button">
+            履歴を消去
+          </button>
+        </div>
+
+        <div id="history-list" class="color-history-list">
+          <p class="color-empty-message">
+            まだ色の履歴はありません。
+          </p>
+        </div>
+      </section>
+
+      <div id="color-message" class="color-message" role="status" aria-live="polite">
+        色を選択してください。
+      </div>
+    </section>
+
+    <section class="color-picker-information">
+      <h2>About this tool</h2>
+      <p>
+        HEX・RGB・HSLのカラーコードを相互に変換できるカラーピッカーです。
+        配色パレットの生成や色の調整、カラーコードのコピーにも対応しています。
+        色の変換や履歴の保存はブラウザ内で行われます。
+      </p>
+    </section>
+  </main>
+
+  <script>
+    import "../../../../scripts/playground/color-picker.js";
+  </script>
+</BaseLayout>

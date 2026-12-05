@@ -1,0 +1,268 @@
+
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import "../../../../styles/playground/pdf-toolkit.css";
+---
+
+<BaseLayout
+  title="Jaku PDF Toolkit"
+  description="PDFの結合・ページ抽出・並び替え・回転・画像からPDF作成ができるツール。"
+>
+  <main class="pdf-toolkit-page">
+    <header class="pdf-toolkit-header">
+      <a href="/playground/tools/" class="pdf-toolkit-back">
+        ← Toolsに戻る
+      </a>
+
+      <p class="pdf-toolkit-eyebrow">DOCUMENT TOOL</p>
+      <h1>PDF Toolkit</h1>
+      <p class="pdf-toolkit-description">
+        PDFの編集や変換を、ブラウザだけで簡単に。
+      </p>
+    </header>
+
+    <section class="pdf-toolkit-workspace">
+
+      <!-- PDF Merge -->
+      <section class="pdf-tool-section">
+        <div class="pdf-tool-heading">
+          <div>
+            <p class="pdf-section-label">01 / MERGE</p>
+            <h2>PDFを結合</h2>
+            <p>複数のPDFを1つのファイルにまとめます。</p>
+          </div>
+          <span class="pdf-tool-icon">＋</span>
+        </div>
+
+        <label for="pdf-merge-files" class="pdf-file-picker">
+          <span>＋</span>
+          <strong>PDFファイルを追加</strong>
+          <small>複数選択できます / 1ファイル最大50MB</small>
+        </label>
+
+        <input
+          type="file"
+          id="pdf-merge-files"
+          accept="application/pdf,.pdf"
+          multiple
+          hidden
+        />
+
+        <div id="pdf-merge-list" class="pdf-file-list">
+          <p class="pdf-empty">結合するPDFを追加してください。</p>
+        </div>
+
+        <div class="pdf-tool-actions">
+          <button type="button" id="pdf-merge-button" class="pdf-primary-button" disabled>
+            PDFを結合して保存
+          </button>
+          <button type="button" id="pdf-merge-clear" disabled>
+            リストをクリア
+          </button>
+        </div>
+      </section>
+
+      <!-- PDF Edit -->
+      <section class="pdf-tool-section">
+        <div class="pdf-tool-heading">
+          <div>
+            <p class="pdf-section-label">02 / ORGANIZE</p>
+            <h2>ページを編集</h2>
+            <p>ページの抽出・並び替え・回転ができます。</p>
+          </div>
+          <span class="pdf-tool-icon">↕</span>
+        </div>
+
+        <label for="pdf-edit-file" class="pdf-file-picker">
+          <span>↑</span>
+          <strong>編集するPDFを選択</strong>
+          <small>1ファイル最大50MB</small>
+        </label>
+
+        <input
+          type="file"
+          id="pdf-edit-file"
+          accept="application/pdf,.pdf"
+          hidden
+        />
+
+        <div id="pdf-edit-info" class="pdf-edit-info" hidden>
+          <strong id="pdf-edit-filename"></strong>
+          <span id="pdf-edit-page-count"></span>
+        </div>
+
+        <div id="pdf-page-controls" class="pdf-page-controls" hidden>
+          <button type="button" id="pdf-select-all">すべて選択</button>
+          <button type="button" id="pdf-select-none">すべて解除</button>
+        </div>
+
+        <div id="pdf-page-list" class="pdf-page-list">
+          <p class="pdf-empty">PDFを選択するとページ一覧が表示されます。</p>
+        </div>
+
+        <div class="pdf-tool-actions pdf-edit-actions">
+          <button type="button" id="pdf-extract-button" class="pdf-primary-button" disabled>
+            選択ページを抽出
+          </button>
+          <button type="button" id="pdf-organize-button" disabled>
+            並び替え・回転を反映
+          </button>
+        </div>
+
+        <p class="pdf-small-note">
+          上下ボタンで順番を変更できます。回転は90度ずつ変更できます。
+          元のPDFは変更されません。
+        </p>
+      </section>
+
+      <!-- Images to PDF -->
+      <section class="pdf-tool-section">
+        <div class="pdf-tool-heading">
+          <div>
+            <p class="pdf-section-label">03 / IMAGE TO PDF</p>
+            <h2>画像からPDFを作成</h2>
+            <p>複数の画像を1つのPDFにまとめます。</p>
+          </div>
+          <span class="pdf-tool-icon">▧</span>
+        </div>
+
+        <label for="pdf-image-files" class="pdf-file-picker">
+          <span>＋</span>
+          <strong>画像ファイルを追加</strong>
+          <small>JPEG・PNG・WebP・GIF / 1ファイル最大20MB</small>
+        </label>
+
+        <input
+          type="file"
+          id="pdf-image-files"
+          accept="image/jpeg,image/png,image/webp,image/gif"
+          multiple
+          hidden
+        />
+
+        <div id="pdf-image-list" class="pdf-file-list">
+          <p class="pdf-empty">PDFに変換する画像を追加してください。</p>
+        </div>
+
+        <div class="pdf-tool-actions">
+          <button type="button" id="pdf-image-create" class="pdf-primary-button" disabled>
+            画像からPDFを作成
+          </button>
+          <button type="button" id="pdf-image-clear" disabled>
+            リストをクリア
+          </button>
+        </div>
+      </section>
+
+      <!-- Status -->
+      <div id="pdf-tool-message" class="pdf-tool-message" role="status" aria-live="polite">
+        PDF Toolkitを準備しました。
+      </div>
+    </section>
+
+    <section class="pdf-toolkit-information">
+      <h2>About this tool</h2>
+      <p>
+        PDFの結合・ページ抽出・並び替え・回転や、
+        画像からPDFへの変換ができるブラウザ完結型ツールです。
+        PDFの処理はpdf-libを使用してブラウザ内で行います。
+      </p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="pdf-toolkit-faq">
+      <div class="pdf-faq-heading">
+        <p class="pdf-toolkit-eyebrow">SUPPORT</p>
+        <h2>よくある質問</h2>
+        <p>PDF Toolkitについて、よくある質問をまとめています。</p>
+      </div>
+
+      <div class="pdf-faq-list">
+        <details class="pdf-faq-item">
+          <summary>PDFの結合はできますか？</summary>
+          <div class="pdf-faq-answer">
+            <p>
+              はい。複数のPDFを追加し、上下ボタンで順番を調整してから
+              1つのPDFに結合できます。
+            </p>
+          </div>
+        </details>
+
+        <details class="pdf-faq-item">
+          <summary>必要なページだけ取り出せますか？</summary>
+          <div class="pdf-faq-answer">
+            <p>
+              ページ一覧から必要なページを選択して、
+              選択したページだけを新しいPDFとして保存できます。
+            </p>
+          </div>
+        </details>
+
+        <details class="pdf-faq-item">
+          <summary>ページの順番や向きも変更できますか？</summary>
+          <div class="pdf-faq-answer">
+            <p>
+              上下ボタンでページの順番を変更し、
+              回転ボタンでページの向きを90度ずつ変更できます。
+            </p>
+          </div>
+        </details>
+
+        <details class="pdf-faq-item">
+          <summary>画像からPDFを作成できますか？</summary>
+          <div class="pdf-faq-answer">
+            <p>
+              JPEG・PNG・WebP・GIFの画像を読み込み、
+              画像1枚につきPDF1ページを作成できます。
+              GIFは最初のフレームのみ使用します。
+            </p>
+          </div>
+        </details>
+
+        <details class="pdf-faq-item">
+          <summary>ファイルはサーバーに送信されますか？</summary>
+          <div class="pdf-faq-answer">
+            <p>
+              PDFや画像の処理はブラウザ内で行います。
+              このツールからJakuのサーバーへファイルをアップロードする機能はありません。
+            </p>
+          </div>
+        </details>
+
+        <details class="pdf-faq-item">
+          <summary>パスワード付きPDFも編集できますか？</summary>
+          <div class="pdf-faq-answer">
+            <p>
+              現在は暗号化されたPDFの読み込みに対応していません。
+              パスワード付きPDFはエラーになる場合があります。
+            </p>
+          </div>
+        </details>
+
+        <details class="pdf-faq-item">
+          <summary>PDFの内容や文字を直接編集できますか？</summary>
+          <div class="pdf-faq-answer">
+            <p>
+              現在はページ構成の編集や結合などに対応しています。
+              PDF内の文章や画像を直接書き換える機能はありません。
+            </p>
+          </div>
+        </details>
+
+        <details class="pdf-faq-item">
+          <summary>元のPDFファイルは変更されますか？</summary>
+          <div class="pdf-faq-answer">
+            <p>
+              いいえ。編集結果は別のPDFとして出力されるため、
+              選択した元ファイルは変更されません。
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    import "../../../../scripts/playground/pdf-toolkit.js";
+  </script>
+</BaseLayout>

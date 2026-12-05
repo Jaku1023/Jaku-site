@@ -181,5 +181,14 @@
       "今後のブログや創作コンテンツを追加するための土台を作成"
     ],
     "note": "ここから少しずつページや機能を増やしていきます！"
+  },
+  {
+    "id": "regex-tester",
+    "name": "Regex Tester",
+    "description": "正規表現をテストして、一致箇所やキャプチャグループを確認できる開発者向けツール。",
+    "category": "DEVELOPMENT",
+    "icon": ".*",
+    "href": "/playground/tools/regex-tester/",
+    "status": "available"
   }
 ]

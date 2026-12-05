@@ -1,0 +1,263 @@
+
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import "../../../../styles/playground/regex-tester.css";
+---
+
+<BaseLayout
+  title="Jaku Regex Tester"
+  description="正規表現をテストして、一致する文字列やキャプチャグループを確認できるツール。"
+>
+  <main class="regex-page">
+    <header class="regex-header">
+      <a href="/playground/tools/" class="regex-back">
+        ← Toolsに戻る
+      </a>
+
+      <p class="regex-eyebrow">DEVELOPMENT TOOL</p>
+      <h1>Regex Tester</h1>
+      <p class="regex-description">
+        正規表現を書いて、文字列のどこに一致するか確認しよう。
+      </p>
+    </header>
+
+    <section class="regex-workspace">
+
+      <!-- Pattern -->
+      <div class="regex-section">
+        <div class="regex-section-heading">
+          <div>
+            <p class="regex-section-label">REGULAR EXPRESSION</p>
+            <h2>正規表現</h2>
+          </div>
+
+          <select id="regex-preset" aria-label="正規表現のサンプル">
+            <option value="">サンプルを選択</option>
+            <option value="numbers">数字</option>
+            <option value="email">メールアドレス形式</option>
+            <option value="url">URL形式</option>
+            <option value="postcode">郵便番号</option>
+            <option value="whitespace">空白文字</option>
+          </select>
+        </div>
+
+        <div class="regex-pattern-row">
+          <span class="regex-delimiter">/</span>
+          <input
+            type="text"
+            id="regex-pattern"
+            value="\d+"
+            placeholder="正規表現を入力"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="正規表現"
+          />
+          <span class="regex-delimiter">/</span>
+        </div>
+
+        <div class="regex-flags">
+          <span class="regex-flags-title">FLAGS</span>
+
+          <label class="regex-flag">
+            <input type="checkbox" id="regex-flag-g" checked />
+            <span>g</span>
+            <small>全件検索</small>
+          </label>
+
+          <label class="regex-flag">
+            <input type="checkbox" id="regex-flag-i" />
+            <span>i</span>
+            <small>大文字小文字を無視</small>
+          </label>
+
+          <label class="regex-flag">
+            <input type="checkbox" id="regex-flag-m" />
+            <span>m</span>
+            <small>複数行</small>
+          </label>
+
+          <label class="regex-flag">
+            <input type="checkbox" id="regex-flag-s" />
+            <span>s</span>
+            <small>改行も一致</small>
+          </label>
+
+          <label class="regex-flag">
+            <input type="checkbox" id="regex-flag-u" />
+            <span>u</span>
+            <small>Unicode</small>
+          </label>
+
+          <label class="regex-flag">
+            <input type="checkbox" id="regex-flag-y" />
+            <span>y</span>
+            <small>位置固定</small>
+          </label>
+        </div>
+      </div>
+
+      <!-- Test Text -->
+      <div class="regex-section">
+        <div class="regex-section-heading">
+          <div>
+            <p class="regex-section-label">TEST STRING</p>
+            <h2>テストする文字列</h2>
+          </div>
+
+          <span id="regex-text-count" class="regex-character-count">
+            0文字
+          </span>
+        </div>
+
+        <textarea
+          id="regex-test-text"
+          rows="7"
+          maxlength="100000"
+          spellcheck="false"
+          placeholder="ここにテストする文章を入力してください。"
+        >Jaku Playground 2026
+電話番号: 090-1234-5678
+郵便番号: 123-4567</textarea>
+      </div>
+
+      <!-- Actions -->
+      <div class="regex-actions">
+        <button type="button" id="regex-run" class="regex-run-button">
+          テストする
+        </button>
+
+        <button type="button" id="regex-copy-pattern">
+          正規表現をコピー
+        </button>
+
+        <button type="button" id="regex-clear">
+          クリア
+        </button>
+      </div>
+
+      <!-- Status -->
+      <div class="regex-status" aria-live="polite">
+        <span id="regex-status-indicator"></span>
+        <span id="regex-status-text">準備完了</span>
+      </div>
+
+      <!-- Results -->
+      <section class="regex-results">
+        <div class="regex-results-heading">
+          <div>
+            <p class="regex-section-label">RESULTS</p>
+            <h2>テスト結果</h2>
+          </div>
+
+          <strong id="regex-match-count">0件一致</strong>
+        </div>
+
+        <div class="regex-result-card">
+          <div class="regex-result-card-heading">
+            <span>TEXT HIGHLIGHT</span>
+            <span>一致箇所</span>
+          </div>
+
+          <pre id="regex-match-preview" class="regex-match-preview">テスト結果がここに表示されます。</pre>
+        </div>
+
+        <div class="regex-match-list-heading">
+          <h3>一致した項目</h3>
+          <span id="regex-result-summary">0件</span>
+        </div>
+
+        <div id="regex-match-list" class="regex-match-list">
+          <p class="regex-empty-message">
+            まだテスト結果がありません。
+          </p>
+        </div>
+      </section>
+    </section>
+
+    <section class="regex-information">
+      <h2>About this tool</h2>
+      <p>
+        JavaScriptの正規表現を使って、入力した文字列との一致を確認できるツールです。
+        マッチ箇所や開始位置、キャプチャグループを確認できます。
+        正規表現の実行はブラウザ内で行われます。
+      </p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="regex-faq">
+      <div class="regex-faq-heading">
+        <p class="regex-eyebrow">SUPPORT</p>
+        <h2>Frequently Asked Questions</h2>
+        <p>正規表現のテストについて、よくある質問をまとめています。</p>
+      </div>
+
+      <div class="regex-faq-list">
+        <details class="regex-faq-item">
+          <summary>正規表現とは何ですか？</summary>
+          <div class="regex-faq-answer">
+            <p>
+              文字列のパターンを表現するための記法です。
+              特定の文字や数字、文字列の規則を検索・判定するときに使われます。
+            </p>
+          </div>
+        </details>
+
+        <details class="regex-faq-item">
+          <summary>gやiなどのフラグは何ですか？</summary>
+          <div class="regex-faq-answer">
+            <p>
+              正規表現の検索方法を変更するオプションです。
+              例えばgは複数の一致を検索し、iは大文字と小文字を区別せずに検索します。
+              画面から必要なフラグを選択できます。
+            </p>
+          </div>
+        </details>
+
+        <details class="regex-faq-item">
+          <summary>キャプチャグループとは何ですか？</summary>
+          <div class="regex-faq-answer">
+            <p>
+              正規表現の丸括弧で囲んだ部分を取り出す機能です。
+              例えば (\\d{4})-(\\d{2}) なら、年と月を別々に取得できます。
+            </p>
+          </div>
+        </details>
+
+        <details class="regex-faq-item">
+          <summary>すべての一致箇所を確認できますか？</summary>
+          <div class="regex-faq-answer">
+            <p>
+              gフラグを有効にすると、文字列内の複数の一致箇所を確認できます。
+              なお、表示件数は処理負荷を抑えるため最大500件です。
+            </p>
+          </div>
+        </details>
+
+        <details class="regex-faq-item">
+          <summary>入力した文章はサーバーに送信されますか？</summary>
+          <div class="regex-faq-answer">
+            <p>
+              いいえ。正規表現のテストはブラウザ内のWeb Workerで処理します。
+              入力した文章をこのツールのサーバーへ送信する仕組みはありません。
+            </p>
+          </div>
+        </details>
+
+        <details class="regex-faq-item">
+          <summary>正規表現の実行が途中で止まることはありますか？</summary>
+          <div class="regex-faq-answer">
+            <p>
+              処理が長時間かかる場合は、ブラウザの負荷を抑えるために
+              一定時間で実行を中止します。
+              また、一度のテストで表示する一致件数にも上限があります。
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    import "../../../../scripts/playground/regex-tester.js";
+  </script>
+</BaseLayout>

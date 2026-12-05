@@ -1,0 +1,645 @@
+/* ========================================
+   Code Editor - Base
+======================================== */
+
+.code-editor-page {
+  width: min(1500px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 45px 0 80px;
+  color: var(--text);
+}
+
+.code-editor-header {
+  margin-bottom: 30px;
+}
+
+.code-editor-back {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--text);
+  opacity: 0.65;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: opacity 0.2s;
+}
+
+.code-editor-back:hover {
+  opacity: 1;
+}
+
+.code-editor-eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.code-editor-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: -0.04em;
+}
+
+.code-editor-description {
+  margin-top: 12px;
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* ========================================
+   Workspace
+======================================== */
+
+.code-editor-workspace {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+}
+
+/* ========================================
+   Toolbar
+======================================== */
+
+.code-editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.code-editor-toolbar-left,
+.code-editor-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.workspace-project-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.project-indicator {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.code-editor-toolbar button,
+.code-editor-bottom button,
+.code-editor-panel-heading button {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 12px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.code-editor-toolbar button:hover,
+.code-editor-bottom button:hover,
+.code-editor-panel-heading button:hover {
+  background: var(--border);
+}
+
+/* ========================================
+   Main Layout
+======================================== */
+
+.code-editor-main {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1.2fr) minmax(0, 1fr);
+  min-height: 560px;
+}
+
+/* ========================================
+   Shared Panel
+======================================== */
+
+.code-editor-files,
+.code-editor-panel,
+.code-editor-preview-panel {
+  min-width: 0;
+  background: var(--bg);
+}
+
+.code-editor-files,
+.code-editor-panel {
+  border-right: 1px solid var(--border);
+}
+
+.code-editor-panel,
+.code-editor-preview-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.code-editor-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 43px;
+  padding: 0 13px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+#code-status {
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  opacity: 0.55;
+}
+
+/* ========================================
+   File Explorer
+======================================== */
+
+.file-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.file-actions button {
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.file-actions button:hover {
+  background: var(--border);
+}
+
+.file-project-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 14px 12px 9px;
+  color: var(--text);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  opacity: 0.65;
+}
+
+.code-editor-file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 7px 12px;
+}
+
+.file-list-placeholder {
+  padding: 12px 7px;
+  color: var(--text);
+  font-size: 0.75rem;
+  opacity: 0.5;
+}
+
+.editor-file-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.editor-file-item:hover {
+  background: var(--border);
+}
+
+.editor-file-item.active {
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.editor-file-icon {
+  width: 17px;
+  text-align: center;
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+.editor-file-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ========================================
+   Editor
+======================================== */
+
+.editor-tab {
+  overflow: hidden;
+  max-width: 65%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+}
+
+#monaco-container {
+  width: 100%;
+  height: 516px;
+  min-height: 350px;
+}
+
+/* ========================================
+   Preview
+======================================== */
+
+.code-editor-preview-panel {
+  min-width: 0;
+}
+
+.code-preview-content {
+  flex: 1;
+  min-height: 350px;
+  overflow: auto;
+  background: #ffffff;
+  color: #222222;
+}
+
+.code-preview-content iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 516px;
+  border: 0;
+  background: #ffffff;
+}
+
+.code-preview-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 350px;
+  padding: 25px;
+  color: #777;
+  text-align: center;
+}
+
+.code-preview-placeholder span {
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  opacity: 0.6;
+}
+
+.code-preview-placeholder p {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+/* ========================================
+   Bottom
+======================================== */
+
+.code-editor-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 11px 15px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+#code-message {
+  min-width: 0;
+  color: var(--text);
+  font-size: 0.75rem;
+  opacity: 0.65;
+  overflow-wrap: anywhere;
+}
+
+.code-editor-bottom-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 7px;
+}
+
+/* ========================================
+   Information
+======================================== */
+
+.code-editor-information {
+  margin-top: 35px;
+}
+
+.code-editor-information h2 {
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+.code-editor-information p {
+  max-width: 750px;
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+
+/* ========================================
+   Dark Mode
+======================================== */
+
+:root.dark .code-editor-workspace {
+  background: var(--bg);
+}
+
+:root.dark .code-preview-content {
+  background: #ffffff;
+  color: #222222;
+}
+
+/* ========================================
+   Responsive
+======================================== */
+
+@media (max-width: 1100px) {
+  .code-editor-main {
+    grid-template-columns: 160px minmax(0, 1fr);
+  }
+
+  .code-editor-preview-panel {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border);
+  }
+
+  .code-preview-content iframe {
+    min-height: 420px;
+  }
+
+  .code-editor-files {
+    grid-row: 1;
+  }
+
+  .code-editor-panel {
+    grid-row: 1;
+    border-right: 0;
+  }
+}
+
+@media (max-width: 650px) {
+  .code-editor-page {
+    width: calc(100% - 24px);
+    padding-top: 28px;
+  }
+
+  .code-editor-header {
+    margin-bottom: 22px;
+  }
+
+  .code-editor-header h1 {
+    font-size: 2rem;
+  }
+
+  .code-editor-description {
+    font-size: 0.83rem;
+  }
+
+  .code-editor-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 12px;
+  }
+
+  .code-editor-toolbar-right {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .code-editor-toolbar button {
+    flex: 1;
+  }
+
+  .code-editor-main {
+    grid-template-columns: 105px minmax(0, 1fr);
+    min-height: 450px;
+  }
+
+  .code-editor-files {
+    grid-column: 1;
+  }
+
+  .code-editor-panel {
+    grid-column: 2;
+  }
+
+  .code-editor-panel-heading {
+    padding: 0 8px;
+  }
+
+  #monaco-container {
+    height: 420px;
+    min-height: 300px;
+  }
+
+  .editor-file-item {
+    gap: 5px;
+    padding: 8px 5px;
+    font-size: 0.68rem;
+  }
+
+  .editor-file-icon {
+    width: 13px;
+    font-size: 0.65rem;
+  }
+
+  .file-project-heading {
+    padding-left: 7px;
+    font-size: 0.58rem;
+  }
+
+  .code-editor-preview-panel {
+    grid-column: 1 / -1;
+  }
+
+  .code-preview-content iframe {
+    min-height: 350px;
+  }
+
+  .code-editor-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .code-editor-bottom-actions {
+    width: 100%;
+  }
+
+  .code-editor-bottom-actions button {
+    flex: 1;
+  }
+}
+
+/* ========================================
+   FAQ
+======================================== */
+
+.code-editor-faq {
+  margin-top: 55px;
+}
+
+.code-editor-faq-heading {
+  margin-bottom: 24px;
+}
+
+.code-editor-faq-heading h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  letter-spacing: -0.035em;
+}
+
+.code-editor-faq-heading > p:last-child {
+  margin-top: 10px;
+  color: var(--text);
+  opacity: 0.6;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.code-editor-faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.code-editor-faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.code-editor-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 21px 5px;
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.6;
+  cursor: pointer;
+  list-style: none;
+}
+
+.code-editor-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.code-editor-faq-item summary::after {
+  content: "+";
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 1.3rem;
+  font-weight: 400;
+  transition: transform 0.2s;
+}
+
+.code-editor-faq-item[open] summary::after {
+  content: "−";
+}
+
+.code-editor-faq-item summary:hover {
+  color: var(--accent);
+}
+
+.code-editor-faq-item summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.code-editor-faq-answer {
+  padding: 0 35px 20px 5px;
+  animation: faq-appear 0.2s ease;
+}
+
+.code-editor-faq-answer p {
+  margin: 0;
+  color: var(--text);
+  opacity: 0.68;
+  font-size: 0.85rem;
+  line-height: 1.9;
+}
+
+@keyframes faq-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 650px) {
+  .code-editor-faq {
+    margin-top: 42px;
+  }
+
+  .code-editor-faq-item summary {
+    padding: 17px 3px;
+    font-size: 0.84rem;
+  }
+
+  .code-editor-faq-answer {
+    padding: 0 20px 17px 3px;
+  }
+
+  .code-editor-faq-answer p {
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-editor-faq-answer {
+    animation: none;
+  }
+
+  .code-editor-faq-item summary::after {
+    transition: none;
+  }
+}

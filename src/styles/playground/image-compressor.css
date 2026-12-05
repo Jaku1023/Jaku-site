@@ -1,0 +1,705 @@
+/* ========================================
+   Image Compressor - Base
+======================================== */
+
+.image-compressor-page {
+  width: min(1150px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 45px 0 80px;
+  color: var(--text);
+}
+
+.image-compressor-page [hidden] {
+  display: none !important;
+}
+
+.image-compressor-header {
+  margin-bottom: 30px;
+}
+
+.image-compressor-back {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.image-compressor-back:hover {
+  opacity: 1;
+}
+
+.image-compressor-eyebrow,
+.image-section-label {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+.image-compressor-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: -0.045em;
+}
+
+.image-compressor-description {
+  margin-top: 12px;
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+/* ========================================
+   Workspace
+======================================== */
+
+.image-compressor-workspace {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: var(--bg);
+}
+
+/* ========================================
+   Upload
+======================================== */
+
+.image-upload-section {
+  padding: 22px;
+}
+
+#image-file {
+  display: none;
+}
+
+.image-upload-dropzone {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 25px;
+  border: 1.5px dashed var(--border);
+  border-radius: 13px;
+  background: var(--bg);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.image-upload-dropzone:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+
+.image-upload-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  color: var(--accent);
+  font-size: 1.6rem;
+}
+
+.image-upload-dropzone strong {
+  font-size: 0.95rem;
+}
+
+.image-upload-dropzone > span:not(.image-upload-icon) {
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.8rem;
+}
+
+.image-upload-dropzone small {
+  color: var(--text);
+  opacity: 0.45;
+  font-size: 0.7rem;
+}
+
+#image-file:focus-visible + .image-upload-dropzone {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   Editor Topbar
+======================================== */
+
+.image-editor-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.image-editor-topbar .image-section-label {
+  margin-bottom: 5px;
+}
+
+.image-editor-topbar strong {
+  display: block;
+  max-width: 500px;
+  overflow: hidden;
+  font-size: 0.88rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.image-editor-topbar button,
+.image-compressor-actions button {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s,
+    opacity 0.2s;
+}
+
+.image-editor-topbar button:hover,
+.image-compressor-actions button:hover:not(:disabled) {
+  background: var(--border);
+}
+
+.image-compressor-actions button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.image-compressor-actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   Settings
+======================================== */
+
+.image-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  padding: 20px;
+}
+
+.image-settings-card {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.image-card-heading {
+  margin-bottom: 16px;
+}
+
+.image-card-heading .image-section-label {
+  margin-bottom: 5px;
+}
+
+.image-card-heading h2 {
+  margin: 0;
+  font-size: 0.97rem;
+}
+
+.image-settings-card select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.image-setting-help {
+  margin: 9px 0 0;
+  color: var(--text);
+  opacity: 0.55;
+  font-size: 0.7rem;
+  line-height: 1.7;
+}
+
+.image-range-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+}
+
+.image-range-heading strong {
+  color: var(--accent);
+  font-family: Consolas, monospace;
+}
+
+#image-quality {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ========================================
+   Dimensions
+======================================== */
+
+.image-dimension-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+}
+
+.image-dimension-row label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.image-dimension-row label span {
+  color: var(--text);
+  opacity: 0.6;
+  font-size: 0.71rem;
+}
+
+.image-dimension-row input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 7px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.84rem;
+  text-align: center;
+}
+
+.image-dimension-x {
+  padding-bottom: 10px;
+  color: var(--text);
+  opacity: 0.5;
+}
+
+.image-ratio-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  color: var(--text);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.image-ratio-control input {
+  accent-color: var(--accent);
+}
+
+/* ========================================
+   Actions
+======================================== */
+
+.image-compressor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 15px 20px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.image-compressor-actions .image-primary-button {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.image-compressor-actions .image-primary-button:hover {
+  filter: brightness(0.92);
+}
+
+.image-compressor-actions button:focus-visible,
+.image-editor-topbar button:focus-visible,
+.image-compressor-page input:focus-visible,
+.image-compressor-page select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   Message
+======================================== */
+
+.image-message {
+  min-height: 20px;
+  padding: 12px 20px;
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Results
+======================================== */
+
+.image-results {
+  padding: 22px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.image-results-heading {
+  margin-bottom: 17px;
+}
+
+.image-results-heading .image-section-label {
+  margin-bottom: 5px;
+}
+
+.image-results-heading h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.image-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.image-comparison-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+}
+
+.image-comparison-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.image-comparison-heading strong {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.image-comparison-heading span {
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.75rem;
+  font-family: Consolas, monospace;
+}
+
+.image-comparison-preview {
+  display: grid;
+  min-height: 230px;
+  padding: 12px;
+  place-items: center;
+  background-color: #f0f0f0;
+  background-image:
+    linear-gradient(45deg, #dedede 25%, transparent 25%),
+    linear-gradient(-45deg, #dedede 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #dedede 75%),
+    linear-gradient(-45deg, transparent 75%, #dedede 75%);
+  background-size: 20px 20px;
+  background-position:
+    0 0,
+    0 10px,
+    10px -10px,
+    -10px 0;
+}
+
+.image-comparison-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+}
+
+.image-comparison-info {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.72rem;
+}
+
+/* ========================================
+   Summary
+======================================== */
+
+.image-compression-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.image-compression-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.image-compression-summary span {
+  color: var(--text);
+  opacity: 0.55;
+  font-size: 0.69rem;
+}
+
+.image-compression-summary strong {
+  font-size: 0.91rem;
+  font-family: Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Information
+======================================== */
+
+.image-compressor-information {
+  margin-top: 35px;
+}
+
+.image-compressor-information h2 {
+  font-size: 1.2rem;
+}
+
+.image-compressor-information p {
+  max-width: 760px;
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.88rem;
+  line-height: 1.9;
+}
+
+/* ========================================
+   FAQ
+======================================== */
+
+.image-compressor-faq {
+  margin-top: 48px;
+}
+
+.image-faq-heading {
+  margin-bottom: 22px;
+}
+
+.image-faq-heading h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  letter-spacing: -0.035em;
+}
+
+.image-faq-heading > p:last-child {
+  margin-top: 9px;
+  color: var(--text);
+  opacity: 0.6;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.image-faq-list {
+  border-top: 1px solid var(--border);
+}
+
+.image-faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.image-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 5px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.6;
+  cursor: pointer;
+  list-style: none;
+}
+
+.image-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.image-faq-item summary::after {
+  content: "+";
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+.image-faq-item[open] summary::after {
+  content: "−";
+}
+
+.image-faq-item summary:hover {
+  color: var(--accent);
+}
+
+.image-faq-item summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.image-faq-answer {
+  padding: 0 35px 19px 5px;
+}
+
+.image-faq-answer p {
+  margin: 0;
+  color: var(--text);
+  opacity: 0.68;
+  font-size: 0.84rem;
+  line-height: 1.9;
+}
+
+/* ========================================
+   Responsive
+======================================== */
+
+@media (max-width: 800px) {
+  .image-settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .image-compression-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .image-compressor-page {
+    width: calc(100% - 24px);
+    padding-top: 28px;
+  }
+
+  .image-compressor-header h1 {
+    font-size: 2rem;
+  }
+
+  .image-compressor-description {
+    font-size: 0.83rem;
+  }
+
+  .image-upload-section {
+    padding: 13px;
+  }
+
+  .image-upload-dropzone {
+    min-height: 190px;
+  }
+
+  .image-editor-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  .image-editor-topbar strong {
+    max-width: calc(100vw - 60px);
+  }
+
+  .image-settings-grid {
+    gap: 10px;
+    padding: 13px;
+  }
+
+  .image-settings-card {
+    padding: 14px;
+  }
+
+  .image-compressor-actions {
+    padding: 12px;
+    gap: 7px;
+  }
+
+  .image-compressor-actions button {
+    flex: 1;
+    padding: 10px 7px;
+    font-size: 0.71rem;
+  }
+
+  .image-results {
+    padding: 18px 12px;
+  }
+
+  .image-comparison-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .image-comparison-preview {
+    min-height: 190px;
+  }
+
+  .image-comparison-preview img {
+    max-height: 260px;
+  }
+
+  .image-compression-summary {
+    gap: 7px;
+  }
+
+  .image-compression-summary > div {
+    padding: 10px;
+  }
+
+  .image-compression-summary strong {
+    font-size: 0.8rem;
+  }
+
+  .image-faq-item summary {
+    padding: 17px 3px;
+    font-size: 0.83rem;
+  }
+
+  .image-faq-answer {
+    padding: 0 20px 16px 3px;
+  }
+
+  .image-faq-answer p {
+    font-size: 0.79rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-compressor-page *,
+  .image-compressor-page *::before,
+  .image-compressor-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

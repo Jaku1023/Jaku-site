@@ -1,0 +1,300 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import "../../../../styles/playground/memo.css";
+---
+
+<BaseLayout
+  title="Memo"
+  description="Markdown対応のメモ管理ツール。メモの作成、整理、自動保存、ダウンロードができます。"
+>
+  <main class="memo-page">
+    <header class="memo-header">
+      <div>
+        <p class="memo-eyebrow">JAKU / PLAYGROUND / TOOLS</p>
+        <h1>Memo<span>.</span></h1>
+        <p class="memo-description">
+          アイデアも、記録も、思いついたことを自由に。
+        </p>
+      </div>
+      <div class="memo-header-actions">
+        <span id="memo-save-status" aria-live="polite">準備中</span>
+        <button type="button" class="memo-button memo-primary" id="memo-new">
+          ＋ 新しいメモ
+        </button>
+      </div>
+    </header>
+
+    <section class="memo-workspace">
+      <aside class="memo-sidebar">
+        <div class="memo-sidebar-top">
+          <h2>My Notes</h2>
+          <span id="memo-count">0件</span>
+        </div>
+
+        <label class="memo-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="memo-search" type="search" placeholder="メモを検索..." />
+        </label>
+
+        <div class="memo-sidebar-controls">
+          <label for="memo-filter">カテゴリー</label>
+          <select id="memo-filter">
+            <option value="all">すべて</option>
+            <option value="general">一般</option>
+            <option value="idea">アイデア</option>
+            <option value="work">作業</option>
+            <option value="study">学習</option>
+            <option value="private">プライベート</option>
+          </select>
+
+          <label for="memo-sort">並び替え</label>
+          <select id="memo-sort">
+            <option value="updated">最終更新順</option>
+            <option value="created">作成日時順</option>
+            <option value="title">タイトル順</option>
+          </select>
+        </div>
+
+        <div class="memo-list-heading">
+          <span>NOTES</span>
+          <span id="memo-visible-count">0</span>
+        </div>
+
+        <div id="memo-list" class="memo-list">
+          <p class="memo-empty-small">メモはまだありません。</p>
+        </div>
+
+        <div class="memo-sidebar-bottom">
+          <button type="button" id="memo-export-all">JSONでバックアップ</button>
+          <button type="button" id="memo-import-trigger">バックアップを読み込む</button>
+          <input id="memo-import-file" type="file" accept=".json,application/json" hidden />
+        </div>
+      </aside>
+
+      <section class="memo-editor">
+        <div id="memo-welcome" class="memo-welcome">
+          <div class="memo-welcome-icon">✎</div>
+          <p class="memo-eyebrow">YOUR PERSONAL SPACE</p>
+          <h2>思いついたことを、<br />ここに書き留めよう。</h2>
+          <p>新しいメモを作成するか、左側からメモを選択してください。</p>
+          <button type="button" class="memo-button memo-primary" id="memo-welcome-new">
+            メモを作成する
+          </button>
+        </div>
+
+        <div id="memo-editor-content" hidden>
+          <div class="memo-editor-top">
+            <div class="memo-editor-meta">
+              <span id="memo-updated-label">未保存</span>
+              <span id="memo-word-count">0文字</span>
+            </div>
+            <div class="memo-editor-actions">
+              <button type="button" id="memo-pin" title="ピン留め">☆</button>
+              <button type="button" id="memo-duplicate" title="複製">複製</button>
+              <button type="button" id="memo-download" title="ダウンロード">↓ 保存</button>
+              <button type="button" id="memo-delete" title="削除">削除</button>
+            </div>
+          </div>
+
+          <input
+            id="memo-title"
+            class="memo-title-input"
+            type="text"
+            maxlength="120"
+            placeholder="メモのタイトル"
+          />
+
+          <div class="memo-fields">
+            <label>
+              カテゴリー
+              <select id="memo-category">
+                <option value="general">一般</option>
+                <option value="idea">アイデア</option>
+                <option value="work">作業</option>
+                <option value="study">学習</option>
+                <option value="private">プライベート</option>
+              </select>
+            </label>
+            <label>
+              タグ
+              <input id="memo-tags" type="text" maxlength="200" placeholder="例：Web制作, アイデア" />
+            </label>
+          </div>
+
+        <div class="memo-toolbar">
+        <div class="memo-view-switch">
+            <button type="button" data-view="edit" class="active">編集</button>
+            <button type="button" data-view="split">分割</button>
+            <button type="button" data-view="preview">プレビュー</button>
+        </div>
+
+        <div class="memo-toolbar-right">
+            <button type="button" id="memo-help-open" class="memo-help-button">
+            ? 書き方ガイド
+            </button>
+            <span>MARKDOWN</span>
+        </div>
+        </div>
+
+          <div class="memo-panels" id="memo-panels">
+            <textarea
+              id="memo-content"
+              spellcheck="false"
+              placeholder="# 今日のメモ&#10;&#10;ここに自由に書いてみましょう。&#10;&#10;**太字** や *斜体* も使えます。"
+            ></textarea>
+            <article id="memo-preview" class="memo-preview" aria-label="Markdownプレビュー">
+              <p class="memo-preview-placeholder">プレビューがここに表示されます。</p>
+            </article>
+          </div>
+
+          <div class="memo-editor-footer">
+            <span>Jaku Memo</span>
+            <span>このブラウザに自動保存されます</span>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <div class="memo-download-dialog" id="memo-download-dialog" hidden>
+      <div class="memo-dialog-backdrop" data-close-dialog></div>
+      <section class="memo-dialog" role="dialog" aria-modal="true" aria-labelledby="memo-dialog-title">
+        <button type="button" class="memo-dialog-close" data-close-dialog aria-label="閉じる">×</button>
+        <p class="memo-eyebrow">EXPORT NOTE</p>
+        <h2 id="memo-dialog-title">メモをダウンロード</h2>
+        <p>保存するファイル形式を選択してください。</p>
+        <div class="memo-download-options">
+          <button type="button" data-format="md">
+            <strong>.md</strong>
+            <span>Markdown形式</span>
+          </button>
+          <button type="button" data-format="txt">
+            <strong>.txt</strong>
+            <span>テキスト形式</span>
+          </button>
+          <button type="button" data-format="json">
+            <strong>.json</strong>
+            <span>このメモのデータ <b> ※一番おすすめ</b></span>
+          </button>
+        </div>
+      </section>
+    </div>
+    <div class="memo-help-dialog" id="memo-help-dialog" hidden>
+  <div class="memo-dialog-backdrop" data-close-help></div>
+
+  <section
+    class="memo-dialog memo-help-content"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="memo-help-title"
+  >
+    <button
+      type="button"
+      class="memo-dialog-close"
+      data-close-help
+      aria-label="閉じる"
+    >×</button>
+
+    <p class="memo-eyebrow">MARKDOWN GUIDE</p>
+    <h2 id="memo-help-title">Markdownの書き方</h2>
+    <p class="memo-help-description">
+      特定の記号を使うことで、文章を見やすく装飾できます。
+      例をコピーして、そのままメモに貼り付けることもできます。
+    </p>
+
+        <div class="memo-help-list">
+
+        <article class="memo-help-item">
+            <div>
+            <h3>見出し</h3>
+            <p>行の先頭に # を付けると見出しになります。# の数で大きさが変わります。</p>
+            <code># 大見出し</code>
+            <code>## 中見出し</code>
+            <code>### 小見出し</code>
+            </div>
+            <button type="button" data-copy="# 見出し">コピー</button>
+        </article>
+
+        <article class="memo-help-item">
+            <div>
+            <h3>太字・斜体・取り消し線</h3>
+            <p>文字を記号で囲むことで装飾できます。</p>
+            <code>**太字**</code>
+            <code>*斜体*</code>
+            <code>~~取り消し線~~</code>
+            </div>
+            <button type="button" data-copy="**太字**&#10;*斜体*&#10;~~取り消し線~~">コピー</button>
+        </article>
+
+        <article class="memo-help-item">
+            <div>
+            <h3>箇条書き</h3>
+            <p>行の先頭に - または * を付けます。</p>
+            <code>- 項目1</code>
+            <code>- 項目2</code>
+            <code>- 項目3</code>
+            </div>
+            <button type="button" data-copy="- 項目1&#10;- 項目2&#10;- 項目3">コピー</button>
+        </article>
+
+        <article class="memo-help-item">
+            <div>
+            <h3>番号付きリスト</h3>
+            <p>数字とピリオドを使って順番を付けられます。</p>
+            <code>1. 最初の項目</code>
+            <code>2. 次の項目</code>
+            <code>3. 最後の項目</code>
+            </div>
+            <button type="button" data-copy="1. 最初の項目&#10;2. 次の項目&#10;3. 最後の項目">コピー</button>
+        </article>
+
+        <article class="memo-help-item">
+            <div>
+            <h3>引用</h3>
+            <p>行の先頭に &gt; を付けると引用になります。</p>
+            <code>&gt; ここに引用文を入力</code>
+            </div>
+            <button type="button" data-copy="> ここに引用文を入力">コピー</button>
+        </article>
+
+        <article class="memo-help-item">
+            <div>
+            <h3>インラインコード</h3>
+            <p>バッククォート1つで囲むと、文章中にコードを表示できます。</p>
+            <code>`console.log("Hello");`</code>
+            </div>
+            <button type="button" data-copy={'`console.log("Hello");`'}>コピー</button>
+        </article>
+
+        <article class="memo-help-item">
+            <div>
+            <h3>コードブロック</h3>
+            <p>バッククォート3つで囲むと、複数行のコードを表示できます。</p>
+            <code>```js</code>
+            <code>console.log("Hello");</code>
+            <code>```</code>
+            </div>
+            <button type="button" data-copy={'```js\nconsole.log("Hello");\n```'}>コピー</button>
+        </article>
+
+        <article class="memo-help-item">
+            <div>
+            <h3>リンク</h3>
+            <p>角括弧に表示名、丸括弧にURLを入力します。</p>
+            <code>[Google](https://www.google.com)</code>
+            </div>
+            <button type="button" data-copy="[Google](https://www.google.com)">コピー</button>
+        </article>
+
+        </div>
+
+        <p class="memo-help-note">
+        ※ コピーした記法は、メモの編集欄に貼り付けて使用してください。
+        </p>
+    </section>
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  import "../../../../scripts/playground/memo.js";
+</script>
