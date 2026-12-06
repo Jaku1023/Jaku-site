@@ -10,312 +10,482 @@ import "../../styles/settings.css";
   <main class="settings-page">
     <header class="settings-heading">
       <a href="/" class="back-link">← ホームに戻る</a>
-      <p class="eyebrow">ACCOUNT</p>
+      <p class="eyebrow">JAKU ACCOUNT</p>
       <h1>アカウント設定</h1>
       <p class="settings-description">
-        プロフィールやアカウントの情報を管理できます。
+        アカウントやサイトの利用設定を管理できます。
       </p>
     </header>
 
-    <section class="settings-card" aria-labelledby="profile-title">
-      <div class="card-heading">
-        <div>
-          <h2 id="profile-title">プロフィール</h2>
-          <p>ほかの場所で表示するユーザー名を設定します。</p>
+    <div class="settings-layout">
+      <!-- 左側のナビゲーション -->
+      <aside class="settings-sidebar" aria-label="設定メニュー">
+        <p class="sidebar-label">アカウント</p>
+
+        <nav class="settings-nav">
+          <button
+            class="settings-nav-item is-active"
+            type="button"
+            data-settings-target="general"
+            aria-controls="panel-general"
+            aria-selected="true"
+          >
+            <span class="nav-icon" aria-hidden="true">⚙</span>
+            <span>一般</span>
+          </button>
+
+          <button
+            class="settings-nav-item"
+            type="button"
+            data-settings-target="security"
+            aria-controls="panel-security"
+            aria-selected="false"
+          >
+            <span class="nav-icon" aria-hidden="true">♢</span>
+            <span>セキュリティ</span>
+          </button>
+
+          <div class="sidebar-divider"></div>
+          <p class="sidebar-label">機能</p>
+
+          <button
+            class="settings-nav-item"
+            type="button"
+            data-settings-target="account"
+            aria-controls="panel-account"
+            aria-selected="false"
+          >
+            <span class="nav-icon" aria-hidden="true">♡</span>
+            <span>アカウント機能</span>
+          </button>
+
+          <button
+            class="settings-nav-item"
+            type="button"
+            data-settings-target="notifications"
+            aria-controls="panel-notifications"
+            aria-selected="false"
+          >
+            <span class="nav-icon" aria-hidden="true">♧</span>
+            <span>通知</span>
+          </button>
+
+          <button
+            class="settings-nav-item"
+            type="button"
+            data-settings-target="games"
+            aria-controls="panel-games"
+            aria-selected="false"
+          >
+            <span class="nav-icon" aria-hidden="true">◇</span>
+            <span>ゲーム</span>
+          </button>
+
+          <div class="sidebar-divider"></div>
+          <p class="sidebar-label">その他</p>
+
+          <button
+            class="settings-nav-item settings-nav-danger"
+            type="button"
+            data-settings-target="danger"
+            aria-controls="panel-danger"
+            aria-selected="false"
+          >
+            <span class="nav-icon" aria-hidden="true">!</span>
+            <span>危険な操作</span>
+          </button>
+        </nav>
+      </aside>
+
+      <!-- 右側の設定コンテンツ -->
+      <div class="settings-content">
+
+        <!-- 読み込み・ログアウト状態 -->
+        <div id="settings-loading" class="notice">
+          アカウント情報を読み込んでいます...
         </div>
-      </div>
 
-      <div id="settings-loading" class="notice">
-        アカウント情報を読み込んでいます...
-      </div>
+        <div id="settings-logged-out" class="notice" hidden>
+          <p>設定を利用するにはログインしてください。</p>
+          <a class="primary-button" href="/login/">ログインする</a>
+        </div>
 
-      <div id="settings-logged-out" class="notice" hidden>
-        <p>設定を利用するにはログインしてください。</p>
-        <a class="primary-button" href="/login">ログインする</a>
-      </div>
-
-      <form id="profile-form" hidden>
-       <div class="profile-preview">
-  <img
-    id="profile-avatar"
-    class="profile-avatar"
-    src="/characters/Jaku.svg"
-    alt="プロフィール画像"
-  />
-
-        <div class="profile-identity">
-          <strong id="profile-preview-name">ユーザー</strong>
-          <span>アカウント情報</span>
-
-          <div class="avatar-actions">
-            <button
-              id="change-avatar-button"
-              type="button"
-              class="avatar-button"
-            >
-              画像を変更
-            </button>
-
-            <button
-              id="reset-avatar-button"
-              type="button"
-              class="avatar-button"
-            >
-              初期画像に戻す
-            </button>
+        <!-- 一般 -->
+        <section
+          id="panel-general"
+          class="settings-panel"
+          data-settings-panel="general"
+        >
+          <div class="panel-heading">
+            <h2>一般</h2>
+            <p>プロフィールやアカウントの基本情報を管理します。</p>
           </div>
 
-          <input
-            id="avatar-file-input"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            hidden
-          />
+          <section class="settings-section" aria-labelledby="profile-title">
+            <div class="section-heading">
+              <h3 id="profile-title">プロフィール</h3>
+              <p>ほかの場所で表示するユーザー名や自己紹介を設定します。</p>
+            </div>
 
-          <small class="avatar-help">
-            JPEG・PNG・WebP形式、5MB以内
-          </small>
-        </div>
-      </div>
+            <form id="profile-form" hidden>
+              <div class="profile-preview">
+                <img
+                  id="profile-avatar"
+                  class="profile-avatar"
+                  src="/characters/Jaku.svg"
+                  alt="プロフィール画像"
+                />
 
-        <div class="form-field">
-          <label for="username">ユーザー名</label>
-          <input
-            id="username"
-            name="username"
-            type="text"
-            maxlength="24"
-            minlength="1"
-            placeholder="ユーザー名を入力"
-            autocomplete="nickname"
-            required
-          />
-          <p class="field-help">
-            1〜24文字で設定できます。ここで変更するのは表示名です。
-          </p>
-        </div>
-                <div class="form-field">
-          <label for="bio">自己紹介</label>
+                <div class="profile-identity">
+                  <strong id="profile-preview-name">ユーザー</strong>
+                  <span>アカウント情報</span>
 
-          <textarea
-            id="bio"
-            name="bio"
-            maxlength="300"
-            rows="4"
-            placeholder="あなたについて自由に紹介してください"
-          ></textarea>
+                  <div class="avatar-actions">
+                    <button
+                      id="change-avatar-button"
+                      type="button"
+                      class="secondary-button avatar-button"
+                    >
+                      画像を変更
+                    </button>
 
-          <p class="field-help">
-            300文字以内で入力できます。
-          </p>
-        </div>
-        <div class="form-field">
-          <label for="email">メールアドレス</label>
-          <input id="email" type="email" readonly disabled />
-            <p class="field-help">
-              現在、このアカウントに登録されているメールアドレスです。
-            </p>
-        </div>
+                    <button
+                      id="reset-avatar-button"
+                      type="button"
+                      class="secondary-button avatar-button"
+                    >
+                      初期画像に戻す
+                    </button>
+                  </div>
 
-        <div id="settings-message" class="settings-message" role="status" aria-live="polite" hidden></div>
+                  <input
+                    id="avatar-file-input"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                  />
 
-        <div class="form-actions">
-          <button id="save-profile" class="primary-button" type="submit">
-            変更を保存
-          </button>
-        </div>
-      </form>
-    </section>
-        <section id="security-card" class="settings-card security-card" hidden>
-      <div class="card-heading">
-        <h2>ログイン・セキュリティ</h2>
-        <p>パスワードやメールアドレスを管理できます。</p>
-      </div>
+                  <small class="avatar-help">
+                    JPEG・PNG・WebP形式、5MB以内
+                  </small>
+                </div>
+              </div>
 
-      <form id="password-form">
-        <h3>パスワード設定・変更</h3>
+              <div class="form-field">
+                <label for="username">ユーザー名</label>
+                <input
+                  id="username"
+                  name="username"
+                  type="text"
+                  maxlength="24"
+                  minlength="1"
+                  placeholder="ユーザー名を入力"
+                  autocomplete="nickname"
+                  required
+                />
+                <p class="field-help">
+                  1〜24文字で設定できます。ここで変更するのは表示名です。
+                </p>
+              </div>
 
-        <div class="form-field">
-          <label for="new-account-password">新しいパスワード</label>
-          <input
-            id="new-account-password"
-            type="password"
-            minlength="8"
-            autocomplete="new-password"
-            placeholder="8文字以上"
-            required
-          />
-          <p class="field-help">8文字以上で設定してください。</p>
-        </div>
+              <div class="form-field">
+                <label for="bio">自己紹介</label>
+                <textarea
+                  id="bio"
+                  name="bio"
+                  maxlength="300"
+                  rows="4"
+                  placeholder="あなたについて自由に紹介してください"
+                ></textarea>
+                <p class="field-help">
+                  300文字以内で入力できます。
+                </p>
+              </div>
 
-        <div class="form-field">
-          <label for="confirm-account-password">パスワード（確認）</label>
-          <input
-            id="confirm-account-password"
-            type="password"
-            minlength="8"
-            autocomplete="new-password"
-            placeholder="もう一度入力"
-            required
-          />
-        </div>
+              <div class="form-field">
+                <label for="email">メールアドレス</label>
+                <input id="email" type="email" readonly disabled />
+                <p class="field-help">
+                  現在、このアカウントに登録されているメールアドレスです。
+                </p>
+              </div>
 
-        <button id="save-password" class="primary-button" type="submit">
-          パスワードを設定・変更
-        </button>
-      </form>
+              <div
+                id="settings-message"
+                class="settings-message"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
 
-      <div class="security-divider"></div>
+              <div class="form-actions">
+                <button id="save-profile" class="primary-button" type="submit">
+                  変更を保存
+                </button>
+              </div>
+            </form>
+          </section>
+        </section>
 
-      <form id="email-form">
-        <h3>メールアドレス変更</h3>
-
-        <div class="form-field">
-          <label for="new-account-email">新しいメールアドレス</label>
-          <input
-            id="new-account-email"
-            type="email"
-            autocomplete="email"
-            placeholder="new@example.com"
-            required
-          />
-          <p class="field-help">
-            変更を確定するための確認メールを送信します。
-          </p>
-        </div>
-
-        <button id="save-email" class="primary-button" type="submit">
-          確認メールを送信
-        </button>
-      </form>
-
-      <div
-        id="security-message"
-        class="settings-message"
-        role="status"
-        aria-live="polite"
-        hidden
-      ></div>
-    </section>
-        <section class="settings-card account-links-card">
-      <div class="card-heading">
-        <h2>アカウント機能</h2>
-        <p>ログイン中に利用できる機能を確認できます。</p>
-      </div>
-
-      <a class="account-feature-link" href="/likes/">
-        <span>
-          <strong>いいねした記事</strong>
-          <span class="feature-description">
-            気に入ったブログ記事を一覧で確認できます。
-          </span>
-        </span>
-        <span aria-hidden="true">→</span>
-      </a>
-            <a
-        id="public-profile-link"
-        class="account-feature-link"
-        href="#"
-        hidden
-      >
-        <span>
-          <strong>自分の公開プロフィール</strong>
-          <span class="feature-description">
-            ほかの人から見える自分のプロフィールを確認できます。
-          </span>
-        </span>
-        <span aria-hidden="true">→</span>
-      </a>
-              <button
-          id="profile-copy-button"
-          class="account-feature-link profile-copy-button"
-          type="button"
+        <!-- セキュリティ -->
+        <section
+          id="panel-security"
+          class="settings-panel"
+          data-settings-panel="security"
           hidden
         >
-          <span>
-            <strong>プロフィールURLをコピー</strong>
-            <span class="feature-description">
-              自分のプロフィールをほかの人に共有できます。
-            </span>
-          </span>
-          <span aria-hidden="true">↗</span>
-        </button>
-        <a class="account-feature-link" href="/notifications/">
-          <span>
-            <strong>通知</strong>
-            <span class="feature-description">
-              サイトの更新情報や新機能のお知らせを確認できます。
-            </span>
-          </span>
-          <span aria-hidden="true">→</span>
-        </a>
-
-        <div class="account-upcoming">
-          <div class="account-upcoming-heading">
-            <strong>今後追加予定</strong>
-            <span>COMING SOON</span>
+          <div class="panel-heading">
+            <h2>セキュリティ</h2>
+            <p>ログイン情報やアカウントの安全性を管理します。</p>
           </div>
 
-          <div class="account-upcoming-item">
-            <div>
-              <strong>ゲームのランキング登録</strong>
+          <section
+            id="security-card"
+            class="settings-section"
+            hidden
+          >
+            <form id="password-form">
+              <div class="section-heading">
+                <h3>パスワード設定・変更</h3>
+                <p>新しいパスワードを設定できます。</p>
+              </div>
+
+              <div class="form-field">
+                <label for="new-account-password">新しいパスワード</label>
+                <input
+                  id="new-account-password"
+                  type="password"
+                  minlength="8"
+                  autocomplete="new-password"
+                  placeholder="8文字以上"
+                  required
+                />
+                <p class="field-help">8文字以上で設定してください。</p>
+              </div>
+
+              <div class="form-field">
+                <label for="confirm-account-password">パスワード（確認）</label>
+                <input
+                  id="confirm-account-password"
+                  type="password"
+                  minlength="8"
+                  autocomplete="new-password"
+                  placeholder="もう一度入力"
+                  required
+                />
+              </div>
+
+              <button id="save-password" class="primary-button" type="submit">
+                パスワードを設定・変更
+              </button>
+            </form>
+
+            <div class="section-divider"></div>
+
+            <form id="email-form">
+              <div class="section-heading">
+                <h3>メールアドレス変更</h3>
+                <p>アカウントに登録するメールアドレスを変更します。</p>
+              </div>
+
+              <div class="form-field">
+                <label for="new-account-email">新しいメールアドレス</label>
+                <input
+                  id="new-account-email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="new@example.com"
+                  required
+                />
+                <p class="field-help">
+                  変更を確定するための確認メールを送信します。
+                </p>
+              </div>
+
+              <button id="save-email" class="primary-button" type="submit">
+                確認メールを送信
+              </button>
+            </form>
+
+            <div
+              id="security-message"
+              class="settings-message"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
+          </section>
+        </section>
+
+        <!-- アカウント機能 -->
+        <section
+          id="panel-account"
+          class="settings-panel"
+          data-settings-panel="account"
+          hidden
+        >
+          <div class="panel-heading">
+            <h2>アカウント機能</h2>
+            <p>ログイン中に利用できる機能を確認できます。</p>
+          </div>
+
+          <section class="settings-section">
+            <a class="account-feature-link" href="/likes/">
+              <span>
+                <strong>いいねした記事</strong>
+                <span class="feature-description">
+                  気に入ったブログ記事を一覧で確認できます。
+                </span>
+              </span>
+              <span class="feature-arrow" aria-hidden="true">→</span>
+            </a>
+
+            <a
+              id="public-profile-link"
+              class="account-feature-link"
+              href="#"
+              hidden
+            >
+              <span>
+                <strong>自分の公開プロフィール</strong>
+                <span class="feature-description">
+                  ほかの人から見える自分のプロフィールを確認できます。
+                </span>
+              </span>
+              <span class="feature-arrow" aria-hidden="true">→</span>
+            </a>
+
+            <button
+              id="profile-copy-button"
+              class="account-feature-link profile-copy-button"
+              type="button"
+              hidden
+            >
+              <span>
+                <strong>プロフィールURLをコピー</strong>
+                <span class="feature-description">
+                  自分のプロフィールをほかの人に共有できます。
+                </span>
+              </span>
+              <span class="feature-arrow" aria-hidden="true">↗</span>
+            </button>
+          </section>
+        </section>
+
+        <!-- 通知 -->
+        <section
+          id="panel-notifications"
+          class="settings-panel"
+          data-settings-panel="notifications"
+          hidden
+        >
+          <div class="panel-heading">
+            <h2>通知</h2>
+            <p>Jakuのサイトの更新情報やお知らせを確認できます。</p>
+          </div>
+
+          <section class="settings-section">
+            <a class="account-feature-link" href="/notifications/">
+              <span>
+                <strong>通知一覧を開く</strong>
+                <span class="feature-description">
+                  ブログやツールなどの更新情報を確認できます。
+                </span>
+              </span>
+              <span class="feature-arrow" aria-hidden="true">→</span>
+            </a>
+          </section>
+        </section>
+
+        <!-- ゲーム -->
+        <section
+          id="panel-games"
+          class="settings-panel"
+          data-settings-panel="games"
+          hidden
+        >
+          <div class="panel-heading">
+            <h2>ゲーム</h2>
+            <p>ゲームに関する機能を管理します。</p>
+          </div>
+
+          <section class="settings-section">
+            <div class="upcoming-item">
+              <div>
+                <strong>ゲームのランキング登録</strong>
+                <p>
+                  ゲームのスコアを登録して、ほかのユーザーとランキングを競える機能です。
+                </p>
+              </div>
+              <span class="upcoming-badge">COMING SOON</span>
+            </div>
+          </section>
+        </section>
+
+        <!-- 危険な操作 -->
+        <section
+          id="panel-danger"
+          class="settings-panel"
+          data-settings-panel="danger"
+          hidden
+        >
+          <div class="panel-heading">
+            <h2>危険な操作</h2>
+            <p>アカウントに関する取り消せない操作を行います。</p>
+          </div>
+
+          <section
+            id="account-delete-card"
+            class="settings-section danger-section"
+            hidden
+          >
+            <div class="section-heading">
+              <h3>アカウント削除</h3>
               <p>
-                ゲームのスコアを登録して、
-                ほかのユーザーとランキングを競える機能。
+                Jakuのサイトからアカウントを削除します。
+                この操作は取り消せません。
               </p>
             </div>
-            <span class="upcoming-badge">予定</span>
-          </div>
-        </div>
-    </section>
-    <!-- アカウント削除 -->
-<section
-  id="account-delete-card"
-  class="settings-card account-delete-card"
-  hidden
->
-  <div class="card-heading">
-    <h2>アカウント削除</h2>
-    <p>
-      Jakuのサイトからアカウントを削除します。
-      この操作は取り消せません。
-    </p>
-  </div>
 
-  <div class="delete-warning">
-    <strong>削除される情報・保持される情報</strong>
-    <ul>
-      <li>ログイン用アカウントは削除されます。</li>
-      <li>公開プロフィールは「退会したユーザー」に変更されます。</li>
-      <li>自己紹介は非表示になります。</li>
-      <li>過去のいいねデータは保持されます。</li>
-      <li>退会後、同じメールアドレスで新しくアカウントを作成することはできません</li>
-    </ul>
-  </div>
+            <div class="delete-warning">
+              <strong>削除される情報・保持される情報</strong>
+              <ul>
+                <li>ログイン用アカウントは削除されます。</li>
+                <li>公開プロフィールは「退会したユーザー」に変更されます。</li>
+                <li>自己紹介は非表示になります。</li>
+                <li>過去のいいねデータは保持されます。</li>
+                <li>退会後、同じメールアドレスで新しくアカウントを作成することはできません。</li>
+              </ul>
+            </div>
 
-  <p class="delete-description">
-    退会する場合は、下のボタンから手続きを進めてください。
-  </p>
+            <p class="delete-description">
+              退会する場合は、下のボタンから手続きを進めてください。
+            </p>
 
-  <div
-    id="delete-message"
-    class="settings-message"
-    role="status"
-    aria-live="polite"
-    hidden
-  ></div>
+            <div
+              id="delete-message"
+              class="settings-message"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
 
-  <button
-    id="delete-account-button"
-    class="delete-account-button"
-    type="button"
-  >
-    アカウントを削除する
-  </button>
-</section>
+            <button
+              id="delete-account-button"
+              class="delete-account-button"
+              type="button"
+            >
+              アカウントを削除する
+            </button>
+          </section>
+        </section>
+
+      </div>
+    </div>
   </main>
 
   <script>
     import "../../scripts/settings.js";
+    import "../../scripts/settings-navigation.js";
   </script>
 </BaseLayout>
