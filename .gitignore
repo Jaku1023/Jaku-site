@@ -92,7 +92,8 @@ dist
 
 # vuepress build output
 .vuepress/dist
-
+#vercel build output
+.vercel
 # vuepress v2.x temp directory
 .temp
 
