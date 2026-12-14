@@ -1,0 +1,149 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/account.css";
+---
+
+<BaseLayout
+  title="マイページ"
+  description="アカウント情報や利用できる機能を確認できます。"
+>
+  <main class="account-page">
+    <header class="account-heading">
+      <span class="account-eyebrow">JAKU / ACCOUNT</span>
+      <h1>マイページ</h1>
+    </header>
+
+    <div id="account-loading" class="account-message" role="status">
+      アカウント情報を確認しています...
+    </div>
+
+    <section id="account-logged-out" class="account-message" hidden>
+      <h2>ログインが必要です</h2>
+      <p>マイページを利用するにはログインしてください。</p>
+      <a class="account-button" href="/login/">ログインする</a>
+    </section>
+
+    <section id="account-content" hidden>
+      <!-- ユーザー情報 -->
+      <section class="account-profile-card">
+        <div class="account-user">
+          <div id="account-avatar" class="account-avatar">J</div>
+
+          <div class="account-user-info">
+            <span class="account-label">現在ログイン中</span>
+            <h2 id="account-username">ユーザー</h2>
+            <p id="account-email"></p>
+          </div>
+        </div>
+
+        <div class="account-profile-actions">
+          <a id="account-profile-link" href="/profile/">
+            公開プロフィールを見る
+          </a>
+
+          <button id="account-copy-profile" type="button">
+            プロフィールURLをコピー
+          </button>
+
+          <span id="account-copy-message" role="status"></span>
+        </div>
+      </section>
+
+      <!-- コンテンツ -->
+      <section class="account-section">
+        <div class="account-section-heading">
+          <h2>コンテンツ</h2>
+          <p>保存した記事や活動を確認できます。</p>
+        </div>
+
+        <div class="account-grid">
+          <a class="account-card" href="/likes/">
+            <span class="account-card-icon" aria-hidden="true">♥</span>
+            <span class="account-card-title">いいねした記事</span>
+            <span class="account-card-description">
+              気に入ったブログ記事を一覧で確認できます。
+            </span>
+            <span class="account-card-link">記事を確認する →</span>
+          </a>
+
+          <a class="account-card" href="/notifications/">
+            <span class="account-card-icon" aria-hidden="true">♧</span>
+            <span class="account-card-title">通知一覧</span>
+            <span class="account-card-description">
+              Jakuの更新情報を確認できます。
+            </span>
+            <span class="account-card-link">通知を確認する →</span>
+          </a>
+
+          <a
+            id="account-public-profile-card"
+            class="account-card"
+            href="/profile/"
+          >
+            <span class="account-card-icon" aria-hidden="true">◎</span>
+            <span class="account-card-title">公開プロフィール</span>
+            <span class="account-card-description">
+              ほかのユーザーから見えるプロフィールを確認できます。
+            </span>
+            <span class="account-card-link">プロフィールを見る →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 今後追加予定の機能 -->
+      <section class="account-section">
+        <div class="account-section-heading">
+          <h2>今後追加予定の機能</h2>
+          <p>今後のアップデートで利用できるようにする予定です。</p>
+        </div>
+
+        <div class="account-grid">
+
+          <article class="account-card account-card-disabled">
+            <span class="account-card-icon" aria-hidden="true">♛</span>
+            <span class="account-card-title">ゲーム記録</span>
+            <span class="account-card-description">
+              ゲームのスコアやランキングを確認できます。
+            </span>
+            <span class="account-coming-soon">COMING SOON</span>
+          </article>
+
+          <article class="account-card account-card-disabled">
+            <span class="account-card-icon" aria-hidden="true">★</span>
+            <span class="account-card-title">実績・バッジ</span>
+            <span class="account-card-description">
+              Jakuで達成した実績を確認できます。
+            </span>
+            <span class="account-coming-soon">COMING SOON</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- アカウント設定 -->
+      <section class="account-settings-link">
+        <div>
+          <h2>アカウント設定</h2>
+          <p>
+            プロフィールやメールアドレス、パスワードなどを管理できます。
+          </p>
+        </div>
+
+        <a href="/account/settings/">設定を開く →</a>
+      </section>
+    </section>
+
+    <div
+      id="account-error"
+      class="account-message account-error"
+      role="alert"
+      hidden
+    >
+      アカウント情報を取得できませんでした。ページを再読み込みしてください。
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  import "../../scripts/account.js";
+</script>

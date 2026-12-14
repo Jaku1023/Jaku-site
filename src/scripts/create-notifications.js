@@ -23,6 +23,13 @@ const targets = [
     href: (item) => `/blog/${item.slug}/`,
   },
   {
+    file: "src/data/news.json",
+    type: "site",
+    label: "お知らせ",
+    key: "title",
+    href: () => "/",
+  },
+  {
     file: "src/data/blogs.json",
     type: "blog",
     label: "日常ブログ",
