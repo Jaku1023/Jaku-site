@@ -139,7 +139,7 @@ function updateAccountLink(user) {
 
   // サイドバー側
   if (sidebarAccountLink) {
-    sidebarAccountLink.href = "/account/likes/";
+    sidebarAccountLink.href = "/account/";
   }
 
   if (sidebarAccountName) {
