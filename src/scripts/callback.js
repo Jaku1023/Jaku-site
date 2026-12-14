@@ -141,9 +141,6 @@ function showAuthError(error) {
 async function handleCallback() {
   try {
     const url = new URL(window.location.href);
-
-    const code = url.searchParams.get("code");
-
     const authError =
       url.searchParams.get("error_description") ||
       url.searchParams.get("error");
@@ -152,12 +149,7 @@ async function handleCallback() {
       throw new Error(authError);
     }
 
-    if (code) {
-      const { error } = await supabase.auth.exchangeCodeForSession(code);
-
-      if (error) throw error;
-    }
-
+    // createBrowserClientによる認証URLの処理完了を待つ
     const { data, error } = await supabase.auth.getSession();
 
     if (error) throw error;

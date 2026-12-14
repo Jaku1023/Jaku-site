@@ -1,0 +1,708 @@
+/* ========================================
+   Regex Tester - Base
+======================================== */
+
+.regex-page {
+  width: min(1050px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 45px 0 80px;
+  color: var(--text);
+}
+
+.regex-header {
+  margin-bottom: 30px;
+}
+
+.regex-back {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--text);
+  opacity: 0.65;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.regex-back:hover {
+  opacity: 1;
+}
+
+.regex-eyebrow,
+.regex-section-label {
+  margin: 0 0 7px;
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+.regex-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: -0.045em;
+}
+
+.regex-description {
+  margin-top: 12px;
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+/* ========================================
+   Workspace
+======================================== */
+
+.regex-workspace {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+}
+
+.regex-section {
+  padding: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.regex-section-heading,
+.regex-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 16px;
+}
+
+.regex-section-heading h2,
+.regex-results-heading h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: -0.025em;
+}
+
+.regex-section-heading select {
+  max-width: 190px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.76rem;
+}
+
+/* ========================================
+   Pattern Input
+======================================== */
+
+.regex-pattern-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+}
+
+.regex-delimiter {
+  color: var(--accent);
+  font-size: 1.15rem;
+  font-family: Consolas, monospace;
+  font-weight: 700;
+}
+
+.regex-pattern-row input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.95rem;
+}
+
+.regex-pattern-row:focus-within {
+  border-color: var(--accent);
+}
+
+.regex-pattern-row input::placeholder {
+  color: var(--text);
+  opacity: 0.35;
+}
+
+/* ========================================
+   Flags
+======================================== */
+
+.regex-flags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 17px;
+}
+
+.regex-flags-title {
+  margin-right: 4px;
+  color: var(--text);
+  opacity: 0.5;
+  font-size: 0.67rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.regex-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.regex-flag:has(input:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.regex-flag input {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.regex-flag span {
+  color: var(--accent);
+  font-family: Consolas, monospace;
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.regex-flag small {
+  color: var(--text);
+  opacity: 0.6;
+  font-size: 0.65rem;
+}
+
+/* ========================================
+   Test String
+======================================== */
+
+.regex-character-count {
+  color: var(--text);
+  opacity: 0.5;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+#regex-test-text {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 160px;
+  resize: vertical;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.85rem;
+  line-height: 1.8;
+  tab-size: 2;
+}
+
+#regex-test-text:focus {
+  border-color: var(--accent);
+}
+
+/* ========================================
+   Actions
+======================================== */
+
+.regex-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.regex-actions button {
+  padding: 10px 15px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.regex-actions button:hover:not(:disabled) {
+  background: var(--border);
+}
+
+.regex-actions button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.regex-actions button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.regex-actions .regex-run-button {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.regex-actions .regex-run-button:hover {
+  filter: brightness(0.92);
+}
+
+/* ========================================
+   Status
+======================================== */
+
+.regex-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 9px 22px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  opacity: 0.7;
+  font-size: 0.74rem;
+  line-height: 1.6;
+}
+
+#regex-status-indicator {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #999;
+}
+
+#regex-status-indicator.is-success {
+  background: #2eaf73;
+}
+
+#regex-status-indicator.is-error {
+  background: #e05252;
+}
+
+#regex-status-indicator.is-warning {
+  background: #d59b35;
+}
+
+/* ========================================
+   Results
+======================================== */
+
+.regex-results {
+  padding: 22px;
+}
+
+.regex-results-heading {
+  margin-bottom: 17px;
+}
+
+.regex-results-heading > strong {
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+
+.regex-result-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.regex-result-card-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  opacity: 0.55;
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.regex-match-preview {
+  min-height: 90px;
+  max-height: 350px;
+  overflow: auto;
+  margin: 0;
+  padding: 15px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.83rem;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.regex-highlight {
+  padding: 2px 1px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+  color: var(--text);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.regex-zero-match {
+  color: var(--accent);
+  font-weight: 900;
+}
+
+.regex-match-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 22px 0 12px;
+}
+
+.regex-match-list-heading h3 {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.regex-match-list-heading span {
+  color: var(--text);
+  opacity: 0.5;
+  font-size: 0.73rem;
+}
+
+/* ========================================
+   Match Items
+======================================== */
+
+.regex-match-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.regex-match-item {
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+}
+
+.regex-match-item-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.regex-match-number {
+  color: var(--accent);
+  font-size: 0.66rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.regex-match-position {
+  color: var(--text);
+  opacity: 0.5;
+  font-size: 0.68rem;
+}
+
+.regex-match-value {
+  display: block;
+  padding: 9px 10px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--text);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.82rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.regex-capture-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--border);
+}
+
+.regex-capture-heading {
+  margin-bottom: 2px;
+  color: var(--text);
+  opacity: 0.5;
+  font-size: 0.63rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.regex-capture-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+
+.regex-capture-name {
+  width: 100px;
+  flex-shrink: 0;
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.73rem;
+}
+
+.regex-capture-value {
+  min-width: 0;
+  color: var(--text);
+  font-size: 0.77rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.regex-empty-message {
+  padding: 18px 10px;
+  color: var(--text);
+  opacity: 0.5;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* ========================================
+   Information
+======================================== */
+
+.regex-information {
+  margin-top: 35px;
+}
+
+.regex-information h2 {
+  font-size: 1.2rem;
+  letter-spacing: -0.025em;
+}
+
+.regex-information p {
+  max-width: 750px;
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.88rem;
+  line-height: 1.9;
+}
+
+/* ========================================
+   FAQ
+======================================== */
+
+.regex-faq {
+  margin-top: 48px;
+}
+
+.regex-faq-heading {
+  margin-bottom: 22px;
+}
+
+.regex-faq-heading h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  letter-spacing: -0.035em;
+}
+
+.regex-faq-heading > p:last-child {
+  margin-top: 9px;
+  color: var(--text);
+  opacity: 0.6;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.regex-faq-list {
+  border-top: 1px solid var(--border);
+}
+
+.regex-faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.regex-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 5px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.6;
+  cursor: pointer;
+  list-style: none;
+}
+
+.regex-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.regex-faq-item summary::after {
+  content: "+";
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+.regex-faq-item[open] summary::after {
+  content: "−";
+}
+
+.regex-faq-item summary:hover {
+  color: var(--accent);
+}
+
+.regex-faq-item summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.regex-faq-answer {
+  padding: 0 35px 19px 5px;
+}
+
+.regex-faq-answer p {
+  margin: 0;
+  color: var(--text);
+  opacity: 0.68;
+  font-size: 0.84rem;
+  line-height: 1.9;
+}
+
+/* ========================================
+   Focus
+======================================== */
+
+.regex-page button:focus-visible,
+.regex-page input:focus-visible,
+.regex-page select:focus-visible,
+.regex-page textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   Responsive
+======================================== */
+
+@media (max-width: 650px) {
+  .regex-page {
+    width: calc(100% - 24px);
+    padding-top: 28px;
+  }
+
+  .regex-header h1 {
+    font-size: 2rem;
+  }
+
+  .regex-description {
+    font-size: 0.83rem;
+  }
+
+  .regex-section,
+  .regex-results {
+    padding: 17px 13px;
+  }
+
+  .regex-section-heading {
+    align-items: flex-start;
+  }
+
+  .regex-section-heading select {
+    max-width: 145px;
+    font-size: 0.7rem;
+  }
+
+  .regex-flags {
+    gap: 6px;
+  }
+
+  .regex-flag {
+    padding: 6px 7px;
+  }
+
+  .regex-flag small {
+    font-size: 0.6rem;
+  }
+
+  .regex-actions {
+    padding: 12px;
+    gap: 7px;
+  }
+
+  .regex-actions button {
+    flex: 1;
+    padding: 10px 7px;
+    font-size: 0.71rem;
+  }
+
+  .regex-status {
+    padding: 10px 13px;
+  }
+
+  .regex-match-item {
+    padding: 11px;
+  }
+
+  .regex-capture-name {
+    width: 85px;
+  }
+
+  .regex-faq-item summary {
+    padding: 17px 3px;
+    font-size: 0.83rem;
+  }
+
+  .regex-faq-answer {
+    padding: 0 20px 16px 3px;
+  }
+
+  .regex-faq-answer p {
+    font-size: 0.79rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .regex-page *,
+  .regex-page *::before,
+  .regex-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

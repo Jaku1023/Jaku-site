@@ -1,4 +1,3 @@
-
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import "../../styles/help.css";
@@ -42,6 +41,39 @@ const faqs = [
   question: "Googleログインとメールアドレスログインの違いは？",
   answer: "GoogleログインはGoogleアカウントを利用する方法です。メールアドレスログインは、メールに届く認証リンクを利用する方法です。どちらもJakuのサイトにログインするために利用できます。"
 },
+
+  {
+    category: "account",
+    question: "ログインすると何ができますか？",
+    answer: "Jakuにログインすると、茶番コンテンツの閲覧、プレイグラウンドの利用、ブログ記事へのいいね、通知の確認、マイページの利用などができます。"
+  },
+  {
+    category: "account",
+    question: "茶番を閲覧するにはログインが必要ですか？",
+    answer: "はい。茶番コンテンツはログインユーザー向けの機能です。ログインした状態で茶番ページにアクセスしてください。",
+    link: "/farce/",
+    linkText: "茶番を見る"
+  },
+  {
+    category: "account",
+    question: "プレイグラウンドを利用するにはログインが必要ですか？",
+    answer: "はい。プレイグラウンドはログインユーザー向けの機能です。ログインすると、各種ツールやゲームを利用できます。",
+    link: "/playground/",
+    linkText: "プレイグラウンドを開く"
+  },
+  {
+    category: "account",
+    question: "マイページでは何ができますか？",
+    answer: "マイページでは、アカウント情報の確認、いいねした記事の閲覧、通知一覧の確認、公開プロフィールへのアクセス、アカウント設定などができます。",
+    link: "/account/",
+    linkText: "マイページを開く"
+  },
+  {
+    category: "account",
+    question: "ログインしないと利用できない機能はありますか？",
+    answer: "はい。茶番とプレイグラウンドの閲覧にはログインが必要です。また、いいねや通知などのアカウント機能もログインして利用します。"
+  },
+
 
   {
     category: "account",

@@ -1,5 +1,9 @@
 import { supabase } from "../lib/supabase.js";
 
+// ========================================
+// DOM要素
+// ========================================
+
 const googleButton = document.querySelector("#google-login");
 const status = document.querySelector("#login-status");
 
@@ -23,6 +27,10 @@ const forgotPasswordButton = document.querySelector("#forgot-password");
 const accountInfo = document.querySelector("#account-info");
 const userEmail = document.querySelector("#user-email");
 const logoutButton = document.querySelector("#logout-button");
+
+const authLoading = document.querySelector("#auth-loading");
+const authLoadingMessage = document.querySelector("#auth-loading-message");
+
 // ========================================
 // Cloudflare Turnstile
 // ========================================
@@ -30,8 +38,8 @@ const logoutButton = document.querySelector("#logout-button");
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 
 const loginTurnstileContainer = document.querySelector("#login-turnstile");
-
 const signupTurnstileContainer = document.querySelector("#signup-turnstile");
+
 let turnstileApiPromise = null;
 
 let loginTurnstileWidgetId = null;
@@ -63,11 +71,13 @@ function loadTurnstileApi() {
       if (window.turnstile) {
         resolve();
       } else {
+        turnstileApiPromise = null;
         reject(new Error("Turnstile APIを読み込めませんでした。"));
       }
     };
 
     script.onerror = () => {
+      turnstileApiPromise = null;
       reject(new Error("Turnstile APIの読み込みに失敗しました。"));
     };
 
@@ -142,10 +152,8 @@ function resetTurnstile(mode) {
     }
   }
 }
-// ========================================
-// CAPTCHAトークン取得
-// ========================================
 
+// CAPTCHAトークン取得
 function getCaptchaToken(mode) {
   const token = mode === "login" ? loginCaptchaToken : signupCaptchaToken;
 
@@ -156,12 +164,110 @@ function getCaptchaToken(mode) {
 
   return token;
 }
+
+// ========================================
+// Google reCAPTCHA v3
+// ========================================
+
+const recaptchaSiteKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY;
+
+let recaptchaApiPromise = null;
+
+// reCAPTCHA APIを読み込む
+function loadRecaptchaApi() {
+  if (window.grecaptcha) {
+    return Promise.resolve();
+  }
+
+  if (recaptchaApiPromise) {
+    return recaptchaApiPromise;
+  }
+
+  if (!recaptchaSiteKey) {
+    return Promise.reject(
+      new Error("reCAPTCHAのサイトキーが設定されていません。"),
+    );
+  }
+
+  recaptchaApiPromise = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+
+    script.src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(recaptchaSiteKey)}`;
+
+    script.async = true;
+    script.defer = true;
+
+    script.onload = () => {
+      if (window.grecaptcha) {
+        resolve();
+      } else {
+        recaptchaApiPromise = null;
+        reject(new Error("reCAPTCHA APIを読み込めませんでした。"));
+      }
+    };
+
+    script.onerror = () => {
+      recaptchaApiPromise = null;
+      reject(new Error("reCAPTCHA APIの読み込みに失敗しました。"));
+    };
+
+    document.head.appendChild(script);
+  });
+
+  return recaptchaApiPromise;
+}
+
+// reCAPTCHAトークンを取得
+async function getRecaptchaToken(action) {
+  await loadRecaptchaApi();
+
+  return new Promise((resolve, reject) => {
+    window.grecaptcha.ready(async () => {
+      try {
+        const token = await window.grecaptcha.execute(recaptchaSiteKey, {
+          action,
+        });
+
+        if (!token) {
+          throw new Error("reCAPTCHAトークンを取得できませんでした。");
+        }
+
+        resolve(token);
+      } catch (error) {
+        reject(error);
+      }
+    });
+  });
+}
+
+// サーバー側でトークンを検証
+async function verifyRecaptcha(token) {
+  const response = await fetch("/api/recaptcha/verify", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ token }),
+  });
+
+  let result;
+
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("reCAPTCHA検証サーバーから正しい応答がありません。");
+  }
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "reCAPTCHAの認証に失敗しました。");
+  }
+
+  return result;
+}
+
 // ========================================
 // ローディング処理
 // ========================================
-
-const authLoading = document.querySelector("#auth-loading");
-const authLoadingMessage = document.querySelector("#auth-loading-message");
 
 function showAuthLoading(message = "処理しています...") {
   if (!authLoading) return;
@@ -184,7 +290,9 @@ function hideAuthLoading() {
 // ========================================
 
 function setStatus(text) {
-  if (status) status.textContent = text;
+  if (status) {
+    status.textContent = text;
+  }
 }
 
 function showLoggedOut() {
@@ -216,6 +324,7 @@ function setFormMode(mode) {
 
   renderTurnstile(container, mode).catch((error) => {
     console.error("[Turnstile]", error);
+
     setStatus(
       "セキュリティチェックを読み込めませんでした。ページを再読み込みしてください。",
     );
@@ -239,13 +348,25 @@ showLoginButton?.addEventListener("click", () => {
 // ========================================
 
 googleButton?.addEventListener("click", async () => {
+  if (googleButton.disabled) return;
+
   googleButton.disabled = true;
 
-  setStatus("Googleログインへ移動しています...");
+  setStatus("セキュリティチェックを実行しています...");
 
-  showAuthLoading("Googleアカウントを確認しています...");
+  showAuthLoading("セキュリティチェックを実行しています...");
 
   try {
+    // reCAPTCHA v3のトークンを取得
+    const recaptchaToken = await getRecaptchaToken("google_login");
+
+    // サーバー側でトークンを検証
+    await verifyRecaptcha(recaptchaToken);
+
+    setStatus("Googleログインへ移動しています...");
+
+    showAuthLoading("Googleアカウントを確認しています...");
+
     // ログイン前の移動先を取得
     const next = new URLSearchParams(window.location.search).get("next");
 
@@ -274,7 +395,9 @@ googleButton?.addEventListener("click", async () => {
 
     logAuthError("Google Login", error);
 
-    setStatus("Googleログインを開始できませんでした。");
+    setStatus(
+      "Googleログインを開始できませんでした。セキュリティチェックや通信環境をご確認ください。",
+    );
 
     googleButton.disabled = false;
   }
@@ -302,6 +425,7 @@ loginForm?.addEventListener("submit", async (event) => {
     const captchaToken = getCaptchaToken("login");
 
     if (!captchaToken) return;
+
     const { error } = await supabase.auth.signInWithPassword({
       email,
       password,
@@ -354,6 +478,7 @@ signupForm?.addEventListener("submit", async (event) => {
   setStatus("アカウントを登録しています...");
 
   showAuthLoading("アカウントを作成しています...");
+
   try {
     const captchaToken = getCaptchaToken("signup");
 
@@ -385,9 +510,7 @@ signupForm?.addEventListener("submit", async (event) => {
     );
   } finally {
     submitButton.disabled = false;
-
     resetTurnstile("signup");
-
     hideAuthLoading();
   }
 });
@@ -425,7 +548,6 @@ forgotPasswordButton?.addEventListener("click", async () => {
     setStatus("メールを送信できませんでした。入力内容を確認してください。");
   } finally {
     forgotPasswordButton.disabled = false;
-
     hideAuthLoading();
   }
 });
@@ -455,7 +577,6 @@ logoutButton?.addEventListener("click", async () => {
     setStatus("ログアウトに失敗しました。");
   } finally {
     logoutButton.disabled = false;
-
     hideAuthLoading();
   }
 });
@@ -474,7 +595,6 @@ async function checkLogin() {
       showLoggedIn(data.session.user);
     } else {
       showLoggedOut();
-
       setStatus("ログインしていません。");
     }
   } catch (error) {
