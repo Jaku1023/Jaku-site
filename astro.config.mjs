@@ -15,7 +15,7 @@ export default defineConfig({
   vite: {
     // SSRでclsxを外部依存にせず、サーバーバンドルに含める
     ssr: {
-      noExternal: ["clsx"],
+      noExternal: ["clsx", "@oslojs/encoding"],
     },
 
     build: {
