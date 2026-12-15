@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>マイプロフィール</title><link rel="icon" href="/characters/Jaku.svg"><meta name="description" content="Jakuのサイトのプロフィール"><meta name="google-site-verification" content="NWbNGyNv3Gs44SsLOsfA_FMj4IBu4SIdirn_51V7Rlc"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-QEGBZE58NB"></script><meta name="google-site-verification" content="r8FqZ5bPy6yVhT83X9NhJVZqlMnSFE1VXcnrIpL5M-w"><style>.profile-page {
+  width: min(760px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 56px 0 88px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 30px;
+  color: var(--text);
+  opacity: 0.7;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.back-link:hover {
+  opacity: 1;
+}
+
+.page-heading {
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.page-heading h1 {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 40px);
+  letter-spacing: -0.04em;
+}
+
+.page-heading > p:last-child {
+  margin-top: 12px;
+  color: var(--text);
+  opacity: 0.7;
+  line-height: 1.8;
+}
+
+.profile-card {
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--bg);
+  box-shadow: 0 12px 36px rgb(0 0 0 / 5%);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-avatar {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--bg);
+}
+
+.profile-identity {
+  min-width: 0;
+}
+
+.profile-identity h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 24px;
+}
+
+.profile-identity p {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  opacity: 0.65;
+}
+
+.profile-section {
+  padding: 24px 0;
+}
+
+.profile-section h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.empty-bio {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  opacity: 0.65;
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.primary-button {
+  border-color: transparent;
+  background: var(--accent);
+  color: white;
+}
+
+.secondary-button {
+  color: var(--text);
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+  opacity: 0.8;
+  transform: translateY(-1px);
+}
+
+.notice {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.notice[hidden],
+#profile-content[hidden],
+#profile-logged-out[hidden] {
+  display: none !important;
+}
+#profile-section[hidden] {
+  display: none !important;
+}
+@media (max-width: 600px) {
+  .profile-page {
+    padding-top: 36px;
+  }
+
+  .profile-card {
+    border-radius: 18px;
+  }
+
+  .profile-header {
+    gap: 14px;
+  }
+
+  .profile-avatar {
+    width: 68px;
+    height: 68px;
+  }
+
+  .profile-identity h2 {
+    font-size: 20px;
+  }
+
+  .profile-actions {
+    flex-direction: column;
+  }
+
+  .profile-actions a {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary-button,
+  .secondary-button {
+    transition: none;
+  }
+}
+</style><link rel="stylesheet" href="/_astro/BaseLayout.tog3k87m.css"></head><body><header><div class="header-inner"><h1><a href="/">Jakuのサイト</a></h1><nav id="site-nav" aria-label="メインメニュー"><a href="/">ホーム</a><a href="/blog">開発ブログ</a><a href="/blogs">日常ブログ</a><a href="/farce">茶番</a><a href="/characters">キャラクター</a><a href="/playground">プレイグラウンド</a><a href="/about">Jakuについて</a></nav><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="19zIM3" prefix="r1" component-url="/_astro/SiteSearch.Bc7TGFWW.js" component-export="default" renderer-url="/_astro/client.BlFhUUlP.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;SiteSearch&quot;,&quot;value&quot;:true}" await-children><div class="site-search"><form><label class="site-search-label" for="site-search-input">サイト内検索</label><input id="site-search-input" type="search" placeholder="記事・キャラクターを検索..." autoComplete="off" value=""/></form></div><!--astro:end--></astro-island><div class="header-actions"><div class="header-account-wrap" id="header-account-wrap"><a href="/login" id="header-account-link" class="header-account-link" aria-label="Googleログイン">ログイン</a><div class="header-account-menu" id="header-account-menu" role="menu" aria-label="アカウントメニュー" hidden><div class="header-account-menu-user"><span id="header-account-name">ユーザー</span><span class="header-account-menu-label">ログイン中</span></div><div class="header-account-menu-divider"></div><a href="/account/settings/" class="header-account-menu-item" role="menuitem" id="header-account-settings"><span>設定</span></a><button type="button" class="header-account-menu-item header-account-logout" id="header-account-logout" role="menuitem">ログアウト</button></div></div><a href="/notifications/" id="header-notifications" class="header-notifications" aria-label="通知" title="通知" hidden><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg><span id="header-notification-count" class="header-notification-count" aria-live="polite" hidden>0</span></a><a href="/search/" class="header-search" aria-label="サイト内検索" title="サイト内検索"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></a><button id="theme-toggle" type="button" aria-label="テーマを切り替える">🌙</button><button id="sidebar-open" class="sidebar-open-button" type="button" aria-label="メニューを開く" aria-controls="mobile-sidebar" aria-expanded="false"><span></span><span></span><span></span></button></div></div></header><!-- Sidebar Overlay --><div id="sidebar-overlay" class="sidebar-overlay" aria-hidden="true"></div><!-- Mobile Sidebar --><aside id="mobile-sidebar" class="mobile-sidebar" aria-label="モバイルメニュー" aria-hidden="true" inert><!-- Sidebar Header --><div class="sidebar-header sidebar-section"><a href="/" class="sidebar-logo">Jakuのサイト<span>.</span></a><button type="button" id="sidebar-close" class="sidebar-close" aria-label="メニューを閉じる"><span></span><span></span></button></div><!-- Account --><section class="sidebar-account sidebar-section"><a href="/login/" id="sidebar-account-link" class="sidebar-account-link"><img id="sidebar-account-avatar" src="/characters/Jaku.svg" alt=""><span class="sidebar-account-info"><strong id="sidebar-account-name">ログイン</strong><small id="sidebar-account-status">ログイン・新規登録</small></span><span class="sidebar-account-arrow">›</span></a><a href="/account/settings/" id="sidebar-account-settings" class="sidebar-account-settings" hidden>アカウント設定</a><button type="button" id="sidebar-account-logout" class="sidebar-account-logout" hidden>ログアウト</button></section><!-- Navigation --><nav class="sidebar-navigation sidebar-section" aria-label="モバイルナビゲーション"><p class="sidebar-heading">MENU</p><a href="/"><span>ホーム</span></a><a href="/blog/"><span>開発ブログ</span></a><a href="/blogs/"><span>日常ブログ</span></a><a href="/farce/"><span>茶番</span></a><a href="/characters/"><span>キャラクター</span></a><a href="/playground/"><span>プレイグラウンド</span></a><a href="/about/"><span>Jakuについて</span></a></nav><!-- Sidebar Footer --><div class="sidebar-footer sidebar-section"><a href="/search/" class="sidebar-search-link">サイト内検索</a><p>Code, Stories & Characters.</p></div></aside><main><main class="profile-page"><a href="/account/settings/" class="back-link">← アカウント設定に戻る</a><header class="page-heading"><p class="eyebrow">MY PROFILE</p><h1>マイプロフィール</h1><p>あなたのプロフィール情報を確認できます。</p></header><section class="profile-card"><div id="profile-loading" class="notice">プロフィールを読み込んでいます...</div><div id="profile-logged-out" class="notice" hidden><p>プロフィールを見るにはログインしてください。</p><a href="/login" class="primary-button">ログインする</a></div><div id="profile-content" hidden><div class="profile-header"><img id="profile-avatar" class="profile-avatar" src="/characters/Jaku.svg" alt="プロフィール画像"><div class="profile-identity"><h2 id="profile-name">ユーザー</h2><p id="profile-email"></p></div></div><div class="profile-section"><h3>自己紹介</h3><p id="profile-bio" class="empty-bio">自己紹介はまだ設定されていません。</p></div><div class="profile-actions"><a href="/account/settings/" class="primary-button">プロフィールを編集</a><a href="/likes/" class="secondary-button">いいねした記事を見る</a></div></div></section></main><script type="module" src="/_astro/profile.astro_astro_type_script_index_0_lang.BvGbcEzf.js"></script></main><footer class="site-footer"><div class="footer-inner"><!-- ブランド紹介 --><div class="footer-brand"><a href="/" class="footer-logo">Jakuのサイト<span>.</span></a><p class="footer-description">Jakuの興味・趣味・開発活動をまとめた個人サイト。</p><p class="footer-brand-note">Code, Stories & Characters.</p></div><!-- EXPLORE --><div class="footer-column"><h2>EXPLORE</h2><p class="footer-heading-description">サイトメニュー</p><nav aria-label="サイトメニュー"><a href="/">ホーム</a><a href="/blog/">開発ブログ</a><a href="/blogs/">日常ブログ</a><a href="/farce/">茶番</a><a href="/characters/">キャラクター</a><a href="/playground/">プレイグラウンド</a></nav></div><!-- ABOUT / ACCOUNT --><div class="footer-column"><h2>ABOUT</h2><p class="footer-heading-description">Jakuについて</p><nav aria-label="Jakuについて"><a href="/about/">Jakuについて</a><a href="/links/">リンク集</a></nav><h2 class="footer-subheading">ACCOUNT</h2><p class="footer-heading-description">アカウント関連</p><nav aria-label="アカウント"><a href="/login/">ログイン</a><a href="/account/settings/">アカウント設定</a><a href="/likes/">いいねした記事</a></nav></div><!-- SUPPORT --><div class="footer-column"><h2>SUPPORT</h2><p class="footer-heading-description">サポート・お問い合わせ</p><nav aria-label="サポート"><a href="/help/">ヘルプセンター</a><a href="/contact/">お問い合わせ</a><a href="/bug-report/">バグ報告</a></nav></div><!-- LEGAL / FOLLOW --><div class="footer-column"><h2>LEGAL</h2><nav aria-label="規約"><a href="/terms/">利用規約</a><a href="/privacy/">プライバシーポリシー</a></nav><h2 class="footer-subheading">FOLLOW ME</h2><p class="footer-heading-description">外部サービス</p><div class="footer-socials"><a class="footer-social-link" href="https://x.com/Jaku_1023" target="_blank" rel="noopener noreferrer" aria-label="X（旧Twitter）" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.24 6.93zM17.61 20.64h2.04L6.49 3.24H4.3z"></path></svg></a><a class="footer-social-link" href="https://www.youtube.com/@Jaku-1023" target="_blank" rel="noopener noreferrer" aria-label="YouTubeチャンネル" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"></path></svg></a><a class="footer-social-link" href="https://github.com/saijaku1" target="_blank" rel="noopener noreferrer" aria-label="GitHubプロフィール" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.16c-3.22.7-3.9-1.36-3.9-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.57-.29-5.27-1.29-5.27-5.73 0-1.27.45-2.3 1.19-3.12-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.16 1.19a10.97 10.97 0 0 1 5.75 0c2.19-1.5 3.15-1.19 3.15-1.19.63 1.6.24 2.78.12 3.07.74.82 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.29 5.72.42.36.78 1.06.78 2.14v3.2c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .8Z"></path></svg></a></div><p class="footer-social-description">X・YouTube・GitHubで活動中</p></div></div><!-- 最下部 --><div class="footer-bottom"><p>© 2026 Jakuのサイト. All rights reserved.</p><a href="#top" class="footer-top-link">トップページへ戻る ↑</a></div></footer><script src="/google-analytics.js"></script><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.CuF21b0C.js"></script></body></html>

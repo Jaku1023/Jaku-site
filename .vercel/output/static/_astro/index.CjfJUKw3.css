@@ -1,0 +1,635 @@
+/* ========================================
+   PDF Toolkit - Base
+======================================== */
+
+.pdf-toolkit-page {
+  width: min(1050px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 45px 0 80px;
+  color: var(--text);
+}
+
+.pdf-toolkit-header {
+  margin-bottom: 30px;
+}
+
+.pdf-toolkit-back {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.pdf-toolkit-back:hover {
+  opacity: 1;
+}
+
+.pdf-toolkit-eyebrow,
+.pdf-section-label {
+  margin: 0 0 7px;
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+.pdf-toolkit-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: -0.045em;
+}
+
+.pdf-toolkit-description {
+  margin-top: 12px;
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+/* ========================================
+   Workspace
+======================================== */
+
+.pdf-toolkit-workspace {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: var(--bg);
+}
+
+.pdf-tool-section {
+  padding: 23px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ========================================
+   Section Heading
+======================================== */
+
+.pdf-tool-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 19px;
+}
+
+.pdf-tool-heading .pdf-section-label {
+  margin-bottom: 5px;
+}
+
+.pdf-tool-heading h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  letter-spacing: -0.025em;
+}
+
+.pdf-tool-heading p:last-child {
+  margin: 7px 0 0;
+  color: var(--text);
+  opacity: 0.58;
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+
+.pdf-tool-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--accent);
+  font-size: 1.3rem;
+}
+
+/* ========================================
+   File Picker
+======================================== */
+
+.pdf-file-picker {
+  display: flex;
+  min-height: 115px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px;
+  border: 1.5px dashed var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.pdf-file-picker:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+
+.pdf-file-picker > span {
+  color: var(--accent);
+  font-size: 1.3rem;
+}
+
+.pdf-file-picker strong {
+  font-size: 0.85rem;
+}
+
+.pdf-file-picker small {
+  color: var(--text);
+  opacity: 0.5;
+  font-size: 0.7rem;
+}
+
+/* ========================================
+   File List
+======================================== */
+
+.pdf-file-list,
+.pdf-page-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.pdf-empty {
+  margin: 0;
+  padding: 15px 10px;
+  color: var(--text);
+  opacity: 0.5;
+  font-size: 0.77rem;
+  text-align: center;
+}
+
+.pdf-file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.pdf-file-information {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pdf-file-information strong {
+  overflow: hidden;
+  font-size: 0.79rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdf-file-information span {
+  color: var(--text);
+  opacity: 0.5;
+  font-size: 0.68rem;
+}
+
+.pdf-file-actions,
+.pdf-page-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+.pdf-file-actions button,
+.pdf-page-actions button {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pdf-file-actions button:hover:not(:disabled),
+.pdf-page-actions button:hover:not(:disabled) {
+  background: var(--border);
+}
+
+.pdf-file-actions button:last-child {
+  color: #d65a5a;
+}
+
+.pdf-file-actions button:disabled,
+.pdf-page-actions button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   Actions
+======================================== */
+
+.pdf-tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.pdf-tool-actions button {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.pdf-tool-actions button:hover:not(:disabled) {
+  background: var(--border);
+}
+
+.pdf-tool-actions button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.pdf-tool-actions button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pdf-tool-actions .pdf-primary-button {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.pdf-tool-actions .pdf-primary-button:hover:not(:disabled) {
+  filter: brightness(0.92);
+  background: var(--accent);
+}
+
+.pdf-small-note {
+  margin: 12px 0 0;
+  color: var(--text);
+  opacity: 0.55;
+  font-size: 0.7rem;
+  line-height: 1.7;
+}
+
+/* ========================================
+   PDF Edit
+======================================== */
+
+.pdf-edit-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 15px;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.pdf-edit-info strong {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdf-edit-info span {
+  flex-shrink: 0;
+  color: var(--text);
+  opacity: 0.55;
+  font-size: 0.7rem;
+}
+
+.pdf-page-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.pdf-page-controls button {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.pdf-page-controls button:hover:not(:disabled) {
+  background: var(--border);
+}
+
+.pdf-page-controls button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pdf-page-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  transition:
+    opacity 0.2s,
+    background 0.2s;
+}
+
+.pdf-page-row.is-unselected {
+  opacity: 0.48;
+}
+
+.pdf-page-selection {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.pdf-page-selection input {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+
+.pdf-page-rotation {
+  flex-shrink: 0;
+  color: var(--text);
+  opacity: 0.55;
+  font-family: Consolas, monospace;
+  font-size: 0.7rem;
+}
+
+/* ========================================
+   Message
+======================================== */
+
+.pdf-tool-message {
+  min-height: 21px;
+  padding: 13px 22px;
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.74rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Information
+======================================== */
+
+.pdf-toolkit-information {
+  margin-top: 35px;
+}
+
+.pdf-toolkit-information h2 {
+  font-size: 1.2rem;
+  letter-spacing: -0.025em;
+}
+
+.pdf-toolkit-information p {
+  max-width: 750px;
+  color: var(--text);
+  opacity: 0.65;
+  font-size: 0.88rem;
+  line-height: 1.9;
+}
+
+/* ========================================
+   FAQ
+======================================== */
+
+.pdf-toolkit-faq {
+  margin-top: 48px;
+}
+
+.pdf-faq-heading {
+  margin-bottom: 22px;
+}
+
+.pdf-faq-heading h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  letter-spacing: -0.035em;
+}
+
+.pdf-faq-heading > p:last-child {
+  margin-top: 9px;
+  color: var(--text);
+  opacity: 0.6;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.pdf-faq-list {
+  border-top: 1px solid var(--border);
+}
+
+.pdf-faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.pdf-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 5px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.6;
+  cursor: pointer;
+  list-style: none;
+}
+
+.pdf-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.pdf-faq-item summary::after {
+  content: "+";
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+.pdf-faq-item[open] summary::after {
+  content: "−";
+}
+
+.pdf-faq-item summary:hover {
+  color: var(--accent);
+}
+
+.pdf-faq-item summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.pdf-faq-answer {
+  padding: 0 35px 19px 5px;
+}
+
+.pdf-faq-answer p {
+  margin: 0;
+  color: var(--text);
+  opacity: 0.68;
+  font-size: 0.84rem;
+  line-height: 1.9;
+}
+
+/* ========================================
+   Focus
+======================================== */
+
+.pdf-toolkit-page button:focus-visible,
+.pdf-toolkit-page input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   Responsive
+======================================== */
+
+@media (max-width: 650px) {
+  .pdf-toolkit-page {
+    width: calc(100% - 24px);
+    padding-top: 28px;
+  }
+
+  .pdf-toolkit-header h1 {
+    font-size: 2rem;
+  }
+
+  .pdf-toolkit-description {
+    font-size: 0.83rem;
+  }
+
+  .pdf-tool-section {
+    padding: 17px 13px;
+  }
+
+  .pdf-tool-heading h2 {
+    font-size: 1rem;
+  }
+
+  .pdf-tool-heading p:last-child {
+    font-size: 0.72rem;
+  }
+
+  .pdf-file-picker {
+    min-height: 105px;
+  }
+
+  .pdf-file-row {
+    gap: 6px;
+    padding: 9px 8px;
+  }
+
+  .pdf-file-information strong {
+    font-size: 0.7rem;
+  }
+
+  .pdf-file-actions,
+  .pdf-page-actions {
+    gap: 3px;
+  }
+
+  .pdf-file-actions button,
+  .pdf-page-actions button {
+    width: 26px;
+    height: 27px;
+    font-size: 0.75rem;
+  }
+
+  .pdf-page-row {
+    gap: 5px;
+    padding: 8px 7px;
+  }
+
+  .pdf-page-selection {
+    gap: 6px;
+    font-size: 0.7rem;
+  }
+
+  .pdf-page-rotation {
+    font-size: 0.64rem;
+  }
+
+  .pdf-tool-actions {
+    gap: 7px;
+  }
+
+  .pdf-tool-actions button {
+    flex: 1;
+    padding: 10px 8px;
+    font-size: 0.69rem;
+  }
+
+  .pdf-edit-info {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pdf-faq-item summary {
+    padding: 17px 3px;
+    font-size: 0.83rem;
+  }
+
+  .pdf-faq-answer {
+    padding: 0 20px 16px 3px;
+  }
+
+  .pdf-faq-answer p {
+    font-size: 0.79rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdf-toolkit-page *,
+  .pdf-toolkit-page *::before,
+  .pdf-toolkit-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
