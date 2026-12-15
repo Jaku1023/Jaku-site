@@ -151,16 +151,7 @@ async function handleCallback() {
       throw new Error(authError);
     }
 
-    // Google OAuthの認証コードをセッションに交換
-    const code = url.searchParams.get("code");
-
-    if (code) {
-      const { error } = await supabase.auth.exchangeCodeForSession(code);
-
-      if (error) throw error;
-    }
-
-    // セッションを取得
+    // Supabaseの初期化・認証処理を待ってセッションを取得
     const { data, error } = await supabase.auth.getSession();
 
     if (error) throw error;
