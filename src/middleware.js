@@ -9,6 +9,9 @@ if (!supabaseUrl || !supabasePublishableKey) {
 }
 
 export const onRequest = defineMiddleware(async (context, next) => {
+  console.log("[MIDDLEWARE ENTRY]", {
+    pathname: new URL(context.request.url).pathname,
+  });
   const requestUrl = new URL(context.request.url);
 
   // Playground配下だけを保護
