@@ -8,7 +8,9 @@ export default defineConfig({
 
   output: "static",
 
-  adapter: vercel(),
+  adapter: vercel({
+    middlewareMode: "edge",
+  }),
 
   integrations: [sitemap(), react()],
 
