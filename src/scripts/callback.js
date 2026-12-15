@@ -138,9 +138,11 @@ function showAuthError(error) {
 }
 
 // 認証コールバック処理
+
 async function handleCallback() {
   try {
     const url = new URL(window.location.href);
+
     const authError =
       url.searchParams.get("error_description") ||
       url.searchParams.get("error");
@@ -149,7 +151,16 @@ async function handleCallback() {
       throw new Error(authError);
     }
 
-    // createBrowserClientによる認証URLの処理完了を待つ
+    // Google OAuthの認証コードをセッションに交換
+    const code = url.searchParams.get("code");
+
+    if (code) {
+      const { error } = await supabase.auth.exchangeCodeForSession(code);
+
+      if (error) throw error;
+    }
+
+    // セッションを取得
     const { data, error } = await supabase.auth.getSession();
 
     if (error) throw error;
@@ -158,20 +169,18 @@ async function handleCallback() {
       throw new Error("ログインセッションが見つかりません。");
     }
 
-    // パスワード再設定の場合
+    // パスワード再設定
     if (url.searchParams.get("type") === "recovery") {
       title.textContent = "新しいパスワードを設定";
-
       status.textContent = "新しく使用するパスワードを入力してください。";
-
       recoveryForm.hidden = false;
+      hideCallbackLoading();
       return;
     }
 
-    // 通常のGoogleログイン・メール確認
+    // 認証完了
     title.textContent = "認証が完了しました！";
     status.textContent = "認証が正常に完了しました。";
-
     link.hidden = false;
 
     window.setTimeout(() => {

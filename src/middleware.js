@@ -54,7 +54,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
   try {
     const { data, error } = await supabase.auth.getClaims();
 
-    if (!error) {
+    if (error) {
+      console.error("[MIDDLEWARE AUTH ERROR]", error);
+    } else {
       claims = data?.claims ?? null;
     }
   } catch (error) {

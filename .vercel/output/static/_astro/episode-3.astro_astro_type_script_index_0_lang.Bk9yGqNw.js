@@ -1,0 +1,1 @@
+import"./farce.I3kQta8D.js";
