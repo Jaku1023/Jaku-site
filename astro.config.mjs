@@ -6,7 +6,8 @@ import vercel from "@astrojs/vercel";
 export default defineConfig({
   site: "https://jaku.runs-at.dev",
 
-  output: "static",
+  // サーバー描画を基本とし、静的化したいページだけ prerender = true にする
+  output: "server",
 
   adapter: vercel({
     middlewareMode: "edge",
@@ -15,11 +16,9 @@ export default defineConfig({
   integrations: [sitemap(), react()],
 
   vite: {
-    // SSRでclsxを外部依存にせず、サーバーバンドルに含める
     ssr: {
       noExternal: ["clsx", "@oslojs/encoding"],
     },
-
     build: {
       cssMinify: false,
     },
