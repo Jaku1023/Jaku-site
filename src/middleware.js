@@ -8,7 +8,7 @@ if (!supabaseUrl || !supabasePublishableKey) {
   throw new Error("Supabaseの環境変数が設定されていません。");
 }
 
-const PROTECTED_PATHS = ["/playground", "/farce"];
+const PROTECTED_PATHS = ["/playground"];
 
 function isProtectedPath(pathname) {
   return PROTECTED_PATHS.some(
