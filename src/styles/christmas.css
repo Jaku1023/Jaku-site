@@ -1,0 +1,403 @@
+/* 装飾レイヤー */
+.christmas-decoration {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+/* ゴールドの光 */
+.christmas-decoration::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 8% 12%,
+      rgba(212, 175, 55, 0.09),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 92% 35%,
+      rgba(255, 196, 92, 0.07),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(212, 175, 55, 0.035),
+      transparent 45%
+    );
+}
+
+/* 雪 */
+#christmas-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.christmas-snowflake {
+  position: absolute;
+  top: -12px;
+  left: var(--snow-left);
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  opacity: var(--snow-opacity);
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.4));
+  animation: christmas-fall var(--snow-duration) linear var(--snow-delay)
+    infinite;
+}
+
+@keyframes christmas-fall {
+  0% {
+    transform: translate3d(0, -5vh, 0);
+  }
+
+  100% {
+    transform: translate3d(var(--snow-drift), 110vh, 0);
+  }
+}
+
+/* ヘッダーのゴールドライン */
+header {
+  border-bottom-color: rgba(212, 175, 55, 0.22);
+  box-shadow: 0 1px 12px rgba(212, 175, 55, 0.035);
+}
+
+/* カードの境界線 */
+.card {
+  border-color: color-mix(in srgb, var(--border) 82%, #d4af37 18%);
+}
+
+/* モバイルサイドバー */
+.mobile-sidebar {
+  border-left-color: rgba(212, 175, 55, 0.2);
+}
+
+/* フッター */
+.site-footer {
+  border-top-color: rgba(212, 175, 55, 0.2);
+}
+
+/* スマートフォン */
+@media (max-width: 768px) {
+  .christmas-snowflake:nth-child(n + 16) {
+    display: none;
+  }
+}
+
+/* 動きを減らす設定 */
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snowflake {
+    display: none;
+    animation: none;
+  }
+}
+/* コンテンツを装飾レイヤーより前に配置 */
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+/* ========================================
+   Christmas Header
+======================================== */
+
+header {
+  position: sticky;
+  overflow: visible;
+}
+
+/* 装飾全体 */
+.christmas-header-decoration {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 42px;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ヘッダーの内容を装飾より前面に */
+header .header-inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* ガーランド */
+.christmas-garland {
+  position: absolute;
+  top: -24px;
+  left: -2%;
+  width: 104%;
+  height: 48px;
+  border-bottom: 3px solid #315c42;
+  border-radius: 0 0 50% 50%;
+  box-shadow: 0 3px 5px rgba(20, 50, 30, 0.12);
+}
+
+.christmas-garland::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 10px 10px, #426d4d 0 3px, transparent 4px),
+    radial-gradient(ellipse at 30px 12px, #315c42 0 3px, transparent 4px);
+  background-size: 38px 18px;
+  opacity: 0.8;
+}
+
+/* イルミネーション */
+.christmas-lights span {
+  position: absolute;
+  top: 19px;
+  left: var(--light-position);
+  width: 7px;
+  height: 9px;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--light-color);
+  box-shadow:
+    0 0 5px var(--light-color),
+    0 0 11px var(--light-color);
+  animation: christmas-light-glow 2.5s ease-in-out infinite alternate;
+  animation-delay: var(--light-delay);
+}
+
+.christmas-lights span:nth-child(1) {
+  --light-position: 8%;
+  --light-color: #ffd36b;
+  --light-delay: 0s;
+}
+
+.christmas-lights span:nth-child(2) {
+  --light-position: 22%;
+  --light-color: #f28b82;
+  --light-delay: 0.5s;
+}
+
+.christmas-lights span:nth-child(3) {
+  --light-position: 37%;
+  --light-color: #a8d5a2;
+  --light-delay: 1s;
+}
+
+.christmas-lights span:nth-child(4) {
+  --light-position: 51%;
+  --light-color: #ffd36b;
+  --light-delay: 0.3s;
+}
+
+.christmas-lights span:nth-child(5) {
+  --light-position: 66%;
+  --light-color: #f28b82;
+  --light-delay: 1.2s;
+}
+
+.christmas-lights span:nth-child(6) {
+  --light-position: 81%;
+  --light-color: #a8d5a2;
+  --light-delay: 0.7s;
+}
+
+.christmas-lights span:nth-child(7) {
+  --light-position: 94%;
+  --light-color: #ffd36b;
+  --light-delay: 1.5s;
+}
+
+@keyframes christmas-light-glow {
+  from {
+    opacity: 0.55;
+    filter: brightness(0.9);
+  }
+
+  to {
+    opacity: 1;
+    filter: brightness(1.2);
+  }
+}
+
+/* 雪だるま */
+.christmas-snowman {
+  position: absolute;
+  top: 18px;
+  left: 7px;
+  width: 25px;
+  height: 37px;
+}
+
+.snowman-head {
+  position: absolute;
+  top: 0;
+  left: 5px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #f8fbff;
+  border: 1px solid #d7e2eb;
+  z-index: 2;
+}
+
+.snowman-head i {
+  position: absolute;
+  top: 5px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #35404a;
+}
+
+.snowman-head i:first-child {
+  left: 4px;
+}
+
+.snowman-head i:nth-child(2) {
+  right: 4px;
+}
+
+.snowman-head b {
+  position: absolute;
+  top: 7px;
+  left: 11px;
+  width: 5px;
+  height: 3px;
+  background: #ed9b45;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.snowman-body {
+  position: absolute;
+  bottom: 0;
+  left: 1px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f8fbff;
+  border: 1px solid #d7e2eb;
+}
+
+.snowman-scarf {
+  position: absolute;
+  top: 13px;
+  left: 4px;
+  width: 18px;
+  height: 4px;
+  border-radius: 3px;
+  background: #b94b4b;
+  z-index: 3;
+}
+
+/* スマホでは雪だるまを非表示 */
+@media (max-width: 768px) {
+  .christmas-snowman {
+    display: none;
+  }
+
+  .christmas-lights span {
+    width: 5px;
+    height: 7px;
+  }
+}
+
+/* 動きを減らす設定 */
+@media (prefers-reduced-motion: reduce) {
+  .christmas-lights span {
+    animation: none;
+  }
+}
+
+/* ヘッダーの設定ボタン */
+.christmas-control-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.07);
+  color: var(--text);
+  font-size: 17px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.christmas-control-button:hover {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: rgba(212, 175, 55, 0.5);
+  transform: translateY(-2px);
+}
+
+.christmas-control-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* 雪OFF */
+.christmas-snow-off #christmas-snow {
+  display: none;
+}
+
+/* 電飾OFF */
+.christmas-lights-off .christmas-lights span {
+  opacity: 0;
+  box-shadow: none;
+  animation: none;
+}
+
+/* カラフルな電飾 */
+.christmas-lights-colorful .christmas-lights span:nth-child(1) {
+  --light-color: #ff5252;
+}
+
+.christmas-lights-colorful .christmas-lights span:nth-child(2) {
+  --light-color: #42a5f5;
+}
+
+.christmas-lights-colorful .christmas-lights span:nth-child(3) {
+  --light-color: #ffee58;
+}
+
+.christmas-lights-colorful .christmas-lights span:nth-child(4) {
+  --light-color: #66bb6a;
+}
+
+.christmas-lights-colorful .christmas-lights span:nth-child(5) {
+  --light-color: #ab47bc;
+}
+
+.christmas-lights-colorful .christmas-lights span:nth-child(6) {
+  --light-color: #ff7043;
+}
+
+.christmas-lights-colorful .christmas-lights span:nth-child(7) {
+  --light-color: #42a5f5;
+}
+
+/* スマートフォン */
+@media (max-width: 768px) {
+  .christmas-control-button {
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+  }
+}
+
+/* 動きを減らす設定 */
+@media (prefers-reduced-motion: reduce) {
+  .christmas-control-button {
+    transition: none;
+  }
+
+  .christmas-control-button:hover {
+    transform: none;
+  }
+}
