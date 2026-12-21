@@ -8,7 +8,7 @@ if (!supabaseUrl || !supabasePublishableKey) {
   throw new Error("Supabaseの環境変数が設定されていません。");
 }
 
-// 認証が必要なパスを追加（不要な場合は "/playground" のみにしてください）
+// 認証が必要なパスを追加
 const PROTECTED_PATHS = ["/playground", "/farce"];
 
 function isProtectedPath(pathname) {
