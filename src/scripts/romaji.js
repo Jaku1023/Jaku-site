@@ -1,15 +1,25 @@
 /**
  * Jaku Typing - Romaji Engine
  *
- * 複数のローマ字入力方式に対応する判定エンジン
- * - 通常のローマ字入力
- * - x / l による小書き文字
- * - 拗音
- * - 促音
- * - 撥音
- * - 外来音
+ * 主要IMEの一般的なローマ字入力パターンに対応する変換・判定エンジン
+ *
+ * 対応:
+ * - 基本ローマ字入力
+ * - 複数のヘボン式・訓令式表記
+ * - 小書き文字 (x / l)
+ * - 拗音・外来音
+ * - 促音 (子音重複 / xtu / ltu)
+ * - 撥音 (n / nn / n')
+ * - ひらがな・カタカナ
  * - 入力途中の判定
+ *
+ * 注意:
+ * IMEの個別設定や独自カスタマイズまで完全再現するものではありません。
  */
+
+// ========================================
+// 1. 基本ローマ字テーブル
+// ========================================
 
 const ROMAJI_TABLE = {
   あ: ["a"],
@@ -18,16 +28,16 @@ const ROMAJI_TABLE = {
   え: ["e"],
   お: ["o"],
 
-  か: ["ka"],
+  か: ["ka", "ca"],
   き: ["ki"],
-  く: ["ku"],
+  く: ["ku", "cu", "qu"],
   け: ["ke"],
-  こ: ["ko"],
+  こ: ["ko", "co"],
 
   さ: ["sa"],
   し: ["shi", "si", "ci"],
   す: ["su"],
-  せ: ["se"],
+  せ: ["se", "ce"],
   そ: ["so"],
 
   た: ["ta"],
@@ -65,7 +75,8 @@ const ROMAJI_TABLE = {
   ろ: ["ro"],
 
   わ: ["wa"],
-  を: ["wo"],
+  を: ["wo", "o"],
+  ん: ["nn", "n'"],
 
   が: ["ga"],
   ぎ: ["gi"],
@@ -80,8 +91,8 @@ const ROMAJI_TABLE = {
   ぞ: ["zo"],
 
   だ: ["da"],
-  ぢ: ["di"],
-  づ: ["du"],
+  ぢ: ["di", "ji"],
+  づ: ["du", "zu"],
   で: ["de"],
   ど: ["do"],
 
@@ -97,22 +108,12 @@ const ROMAJI_TABLE = {
   ぺ: ["pe"],
   ぽ: ["po"],
 
-  ぁ: ["xa", "la"],
-  ぃ: ["xi", "li"],
-  ぅ: ["xu", "lu"],
-  ぇ: ["xe", "le"],
-  ぉ: ["xo", "lo"],
-
-  ゃ: ["xya", "lya"],
-  ゅ: ["xyu", "lyu"],
-  ょ: ["xyo", "lyo"],
-
-  ゎ: ["xwa", "lwa"],
-
   ゔ: ["vu"],
-  ゕ: ["xka", "lka"],
-  ゖ: ["xke", "lke"],
 };
+
+// ========================================
+// 2. 拗音・外来音テーブル
+// ========================================
 
 const COMBINED_TABLE = {
   きゃ: ["kya"],
@@ -151,6 +152,10 @@ const COMBINED_TABLE = {
   じゅ: ["ju", "jyu", "zyu"],
   じょ: ["jo", "jyo", "zyo"],
 
+  ぢゃ: ["dya"],
+  ぢゅ: ["dyu"],
+  ぢょ: ["dyo"],
+
   びゃ: ["bya"],
   びゅ: ["byu"],
   びょ: ["byo"],
@@ -159,50 +164,82 @@ const COMBINED_TABLE = {
   ぴゅ: ["pyu"],
   ぴょ: ["pyo"],
 
+  うぁ: ["wha"],
   うぃ: ["wi", "whi"],
   うぇ: ["we", "whe"],
   うぉ: ["who"],
 
-  ふぁ: ["fa", "fwa"],
-  ふぃ: ["fi", "fyi", "fwi"],
-  ふぇ: ["fe", "fye", "fwe"],
-  ふぉ: ["fo", "fwo"],
-
-  てぃ: ["thi", "texi", "teli"],
-  でぃ: ["dhi", "dexi", "deli"],
-
-  とぅ: ["twu", "tolu", "toxu"],
-  どぅ: ["dwu", "dolu", "doxu"],
-
-  しぇ: ["she", "sye"],
-  じぇ: ["je", "jye", "zye"],
-
-  ちぇ: ["che", "tye", "cye"],
-
-  つぁ: ["tsa"],
-  つぃ: ["tsi"],
-  つぇ: ["tse"],
-  つぉ: ["tso"],
-
-  くぁ: ["qa", "kwa"],
-  くぃ: ["qi", "kwi"],
-  くぇ: ["qe", "kwe"],
-  くぉ: ["qo", "kwo"],
+  くぁ: ["kwa", "qa"],
+  くぃ: ["kwi", "qi"],
+  くぇ: ["kwe", "qe"],
+  くぉ: ["kwo", "qo"],
 
   ぐぁ: ["gwa"],
   ぐぃ: ["gwi"],
   ぐぇ: ["gwe"],
   ぐぉ: ["gwo"],
 
+  すぃ: ["swi"],
+  ずぃ: ["zwi"],
+
+  つぁ: ["tsa"],
+  つぃ: ["tsi"],
+  つぇ: ["tse"],
+  つぉ: ["tso"],
+
+  てぃ: ["thi", "texi", "teli"],
+  てゅ: ["thu", "tyu"],
+  てゃ: ["tha"],
+  てぇ: ["the"],
+  てょ: ["tho"],
+
+  でぃ: ["dhi", "dexi", "deli"],
+  でゅ: ["dhu", "dyu"],
+  でゃ: ["dha"],
+  でぇ: ["dhe"],
+  でょ: ["dho"],
+
+  とぅ: ["twu", "tolu"],
+  どぅ: ["dwu", "dolu"],
+
+  ふぁ: ["fa", "fwa"],
+  ふぃ: ["fi", "fwi"],
+  ふぇ: ["fe", "fwe"],
+  ふぉ: ["fo", "fwo"],
+  ふゅ: ["fyu"],
+
+  う゛ぁ: ["va"],
+  う゛ぃ: ["vi"],
+  う゛ぇ: ["ve"],
+  う゛ぉ: ["vo"],
+
   ゔぁ: ["va"],
   ゔぃ: ["vi"],
   ゔぇ: ["ve"],
   ゔぉ: ["vo"],
-
-  ゔゃ: ["vya"],
   ゔゅ: ["vyu"],
-  ゔょ: ["vyo"],
+
+  いぇ: ["ye"],
+
+  きぇ: ["kye"],
+  ぎぇ: ["gye"],
+
+  しぇ: ["she", "sye"],
+  じぇ: ["je", "jye", "zye"],
+  ちぇ: ["che", "tye", "cye"],
+
+  にぇ: ["nye"],
+  ひぇ: ["hye"],
+  みぇ: ["mye"],
+  りぇ: ["rye"],
+
+  ぴぇ: ["pye"],
+  びぇ: ["bye"],
 };
+
+// ========================================
+// 3. 小書き文字
+// ========================================
 
 const SMALL_KANA = {
   ぁ: ["xa", "la"],
@@ -210,264 +247,377 @@ const SMALL_KANA = {
   ぅ: ["xu", "lu"],
   ぇ: ["xe", "le"],
   ぉ: ["xo", "lo"],
+
   ゃ: ["xya", "lya"],
   ゅ: ["xyu", "lyu"],
   ょ: ["xyo", "lyo"],
+
+  っ: ["xtu", "ltu", "xtsu", "ltsu"],
+
   ゎ: ["xwa", "lwa"],
+  ゕ: ["xka", "lka"],
+  ゖ: ["xke", "lke"],
+
+  ゛: ["x゛"],
+  ゜: ["x゜"],
 };
 
-const PUNCTUATION = {
-  "。": ["."],
-  "、": [","],
-  "！": ["!"],
-  "？": ["?"],
-  ー: ["-"],
+// ========================================
+// 4. 記号
+// ========================================
+
+const SYMBOL_TABLE = {
+  "。": [".", "。"],
+  "、": [",", "、"],
+  "！": ["!", "!"],
+  "？": ["?", "?"],
+  ー: ["-", "-"],
+  "・": ["/", "・"],
+  "「": ["[", "「"],
+  "」": ["]", "」"],
+  "（": ["(", "（"],
+  "）": [")", "）"],
+  "　": [" ", "　"],
+  " ": [" "],
 };
 
-const CONSONANTS = "bcdfghjklmpqrstvwxyz";
-const VOWELS = "aiueo";
+// ========================================
+// 5. 文字列の正規化
+// ========================================
 
-/**
- * 文字列を正規化する
- */
-function normalizeKana(text) {
-  return text
+export function normalizeKana(value) {
+  return String(value ?? "")
     .normalize("NFKC")
-    .replace(/[\u30a1-\u30f6]/g, (char) =>
+    .replace(/[ァ-ヶ]/g, (char) =>
       String.fromCharCode(char.charCodeAt(0) - 0x60),
-    )
-    .replace(/　/g, " ");
+    );
 }
 
-/**
- * 撥音「ん」の入力候補
- */
-function getNOptions(nextKana) {
-  const options = ["nn", "n'"];
+function unique(values) {
+  return [...new Set(values)];
+}
 
-  if (nextKana && !/[あいうえおやゆよなにぬねの]/.test(nextKana)) {
-    options.push("n");
+// ========================================
+// 6. 次の文字の候補を取得
+// ========================================
+
+function getKanaOptions(kana) {
+  return (
+    COMBINED_TABLE[kana] ??
+    ROMAJI_TABLE[kana] ??
+    SMALL_KANA[kana] ??
+    SYMBOL_TABLE[kana] ?? [kana]
+  );
+}
+
+// ========================================
+// 7. 文字列を入力単位に分割
+// ========================================
+
+function tokenizeKana(value) {
+  const kana = normalizeKana(value);
+  const tokens = [];
+
+  for (let i = 0; i < kana.length; i++) {
+    const current = kana[i];
+    const next = kana[i + 1];
+
+    // 拗音・外来音などの2文字セット
+    const combined = current + (next ?? "");
+
+    if (COMBINED_TABLE[combined]) {
+      tokens.push({
+        type: "normal",
+        kana: combined,
+        options: getKanaOptions(combined),
+      });
+
+      i++;
+      continue;
+    }
+
+    // 撥音
+    if (current === "ん") {
+      tokens.push({
+        type: "nasal",
+        kana: current,
+        nextKana: next ?? "",
+      });
+
+      continue;
+    }
+
+    // 促音
+    if (current === "っ") {
+      tokens.push({
+        type: "small-tsu",
+        kana: current,
+      });
+
+      continue;
+    }
+
+    tokens.push({
+      type: "normal",
+      kana: current,
+      options: getKanaOptions(current),
+    });
   }
 
-  return options;
+  return tokens;
 }
 
-/**
- * お題を複数のローマ字候補に変換する
- */
-function buildPatterns(kana) {
-  const chars = [...normalizeKana(kana)];
-  const results = new Set();
+// ========================================
+// 8. 撥音の入力候補
+// ========================================
 
-  function search(index, current) {
-    if (index >= chars.length) {
-      results.add(current);
-      return;
+function getNasalOptions(nextKana) {
+  const nextOptions = [];
+
+  if (nextKana) {
+    const combined = nextKana;
+
+    nextOptions.push(...getKanaOptions(combined));
+  }
+
+  const firstChars = nextOptions.map((item) => item[0]);
+
+  // 母音・y・nの前では n 単独を避ける
+  const ambiguous = firstChars.some((char) =>
+    ["a", "i", "u", "e", "o", "y", "n"].includes(char),
+  );
+
+  if (ambiguous) {
+    return ["nn", "n'"];
+  }
+
+  return ["n", "nn", "n'"];
+}
+
+// ========================================
+// 9. 促音の入力候補
+// ========================================
+
+function getSmallTsuOptions(nextToken) {
+  const options = ["xtu", "ltu", "xtsu", "ltsu"];
+
+  if (!nextToken) {
+    return options;
+  }
+
+  let nextOptions = [];
+
+  if (nextToken.type === "normal") {
+    nextOptions = nextToken.options;
+  } else if (nextToken.type === "nasal") {
+    nextOptions = ["nn", "n'"];
+  }
+
+  for (const option of nextOptions) {
+    const first = option[0];
+
+    // 子音の重複による促音
+    if (/^[bcdfghjklmpqrstvwxyz]$/i.test(first)) {
+      options.push(first);
+    }
+  }
+
+  return unique(options);
+}
+
+// ========================================
+// 10. トークンを入力候補に変換
+// ========================================
+
+function getTokenOptions(tokens, index) {
+  const token = tokens[index];
+
+  if (token.type === "nasal") {
+    return getNasalOptions(token.nextKana);
+  }
+
+  if (token.type === "small-tsu") {
+    return getSmallTsuOptions(tokens[index + 1]);
+  }
+
+  return token.options;
+}
+
+// ========================================
+// 11. 入力判定エンジン
+// ========================================
+
+export function createRomajiMatcher(value) {
+  const kana = normalizeKana(value);
+  const tokens = tokenizeKana(kana);
+
+  /**
+   * 入力文字列が正しい途中経過かを判定する。
+   *
+   * 全パターンを生成せず、
+   * トークンと入力位置を使って探索する。
+   */
+  function match(inputValue) {
+    const input = String(inputValue ?? "").toLowerCase();
+
+    if (!/^[a-z0-9'.,!?()[\] /・ー]*$/i.test(input)) {
+      return {
+        isValid: false,
+        isComplete: false,
+        progress: 0,
+      };
     }
 
-    const char = chars[index];
-    const next = chars[index + 1] ?? "";
-    const combined = char + next;
+    const memo = new Map();
 
-    // 空白
-    if (char === " ") {
-      search(index + 1, current + " ");
-      return;
-    }
+    function search(tokenIndex, inputIndex) {
+      const key = `${tokenIndex}:${inputIndex}`;
 
-    // 句読点
-    if (PUNCTUATION[char]) {
-      for (const option of PUNCTUATION[char]) {
-        search(index + 1, current + option);
+      if (memo.has(key)) {
+        return memo.get(key);
       }
-      return;
-    }
 
-    // 促音「っ」
-    if (char === "っ") {
-      // 次の文字が拗音の場合も考慮
-      const nextOptions = getKanaOptions(chars, index + 1);
+      // 全トークンを処理した
+      if (tokenIndex >= tokens.length) {
+        const result = {
+          valid: inputIndex === input.length,
+          complete: inputIndex === input.length,
+          progress: inputIndex,
+        };
 
-      for (const option of nextOptions) {
-        const first = option[0];
+        memo.set(key, result);
+        return result;
+      }
 
-        if (first && CONSONANTS.includes(first) && first !== "n") {
-          search(index + 1, current + first);
+      const options = getTokenOptions(tokens, tokenIndex);
+
+      let best = {
+        valid: false,
+        complete: false,
+        progress: inputIndex,
+      };
+
+      for (const option of options) {
+        const remaining = input.slice(inputIndex);
+
+        // 入力途中の候補か確認
+        if (option.startsWith(remaining)) {
+          const result = {
+            valid: true,
+            complete: false,
+            progress: input.length,
+          };
+
+          if (result.progress > best.progress) {
+            best = result;
+          }
+
+          if (remaining === option) {
+            const next = search(tokenIndex + 1, input.length);
+
+            if (next.valid) {
+              best = {
+                valid: true,
+                complete: next.complete,
+                progress: next.progress,
+              };
+            }
+          }
+
+          continue;
         }
-      }
 
-      // xtu / ltu / xtsu / ltsu
-      for (const option of ["xtu", "ltu", "xtsu", "ltsu"]) {
-        search(index + 1, current + option);
-      }
+        // 候補が入力文字列の先頭と一致する場合
+        if (remaining.startsWith(option)) {
+          const next = search(tokenIndex + 1, inputIndex + option.length);
 
-      return;
-    }
-
-    // 撥音「ん」
-    if (char === "ん") {
-      for (const option of getNOptions(next)) {
-        search(index + 1, current + option);
-      }
-      return;
-    }
-
-    // 拗音・外来音
-    if (COMBINED_TABLE[combined]) {
-      for (const option of COMBINED_TABLE[combined]) {
-        search(index + 2, current + option);
-      }
-
-      // 小書き文字を x / l で独立入力
-      if (SMALL_KANA[next]) {
-        const baseOptions = ROMAJI_TABLE[char] ?? [];
-
-        for (const base of baseOptions) {
-          for (const small of SMALL_KANA[next]) {
-            search(index + 2, current + base + small);
+          if (next.valid) {
+            best = {
+              valid: true,
+              complete: next.complete,
+              progress: next.progress,
+            };
           }
         }
       }
 
-      return;
+      memo.set(key, best);
+      return best;
     }
 
-    // 通常の文字
-    if (ROMAJI_TABLE[char]) {
-      for (const option of ROMAJI_TABLE[char]) {
-        search(index + 1, current + option);
-      }
-      return;
-    }
-
-    // 対応表にない文字はそのまま扱う
-    search(index + 1, current + char);
-  }
-
-  search(0, "");
-
-  return [...results];
-}
-
-/**
- * 次のかなの入力候補を取得
- */
-function getKanaOptions(chars, index) {
-  const char = chars[index];
-
-  if (!char) return [];
-
-  const next = chars[index + 1] ?? "";
-  const combined = char + next;
-
-  if (COMBINED_TABLE[combined]) {
-    return COMBINED_TABLE[combined];
-  }
-
-  return ROMAJI_TABLE[char] ?? [];
-}
-
-/**
- * ローマ字判定エンジンを作成
- *
- * @param {string} kana 判定対象のひらがな
- */
-export function createRomajiMatcher(kana) {
-  if (typeof kana !== "string" || !kana.length) {
-    throw new Error("お題には文字列を指定してください。");
-  }
-
-  const normalizedKana = normalizeKana(kana);
-  const patterns = buildPatterns(normalizedKana);
-
-  /**
-   * 入力を判定
-   */
-  function match(input) {
-    const normalizedInput = input.toLowerCase();
-
-    const validPatterns = patterns.filter((pattern) =>
-      pattern.startsWith(normalizedInput),
-    );
-
-    const completedPatterns = patterns.filter(
-      (pattern) => pattern === normalizedInput,
-    );
+    const result = search(0, 0);
 
     return {
-      input: normalizedInput,
-      isValid: validPatterns.length > 0,
-      isComplete: completedPatterns.length > 0,
-      remainingPatterns: validPatterns,
+      isValid: result.valid,
+      isComplete: result.complete,
+      progress: result.progress,
     };
   }
 
   return {
-    kana: normalizedKana,
-    patterns,
+    kana,
+    tokens,
     match,
   };
 }
 
-/**
- * 複数のお題を順番に判定するための補助関数
- */
-export function createTypingMatcher(kanaList) {
-  if (!Array.isArray(kanaList)) {
-    throw new Error("お題は配列で指定してください。");
-  }
+// ========================================
+// 12. 複数のお題をまとめて判定
+// ========================================
 
+export function createTypingMatcher(kanaList) {
   const matchers = kanaList.map((kana) => createRomajiMatcher(kana));
 
   let currentIndex = 0;
   let currentInput = "";
 
-  function getCurrent() {
-    return matchers[currentIndex] ?? null;
-  }
-
-  function input(character) {
-    const matcher = getCurrent();
-
-    if (!matcher) {
+  function input(char) {
+    if (currentIndex >= matchers.length) {
       return {
         isComplete: true,
         isValid: false,
-        currentIndex,
+        index: currentIndex,
       };
     }
 
-    const nextInput = currentInput + character;
-    const result = matcher.match(nextInput);
+    currentInput += String(char).toLowerCase();
+
+    const result = matchers[currentIndex].match(currentInput);
 
     if (!result.isValid) {
+      currentInput = currentInput.slice(0, -1);
+
       return {
         isValid: false,
         isComplete: false,
-        currentIndex,
+        index: currentIndex,
         input: currentInput,
       };
     }
 
-    currentInput = nextInput;
-
     if (result.isComplete) {
       currentIndex++;
       currentInput = "";
-
-      return {
-        isValid: true,
-        isComplete: true,
-        currentIndex,
-      };
     }
 
     return {
       isValid: true,
-      isComplete: false,
-      currentIndex,
+      isComplete: currentIndex >= matchers.length,
+      index: currentIndex,
       input: currentInput,
     };
+  }
+
+  function backspace() {
+    if (currentInput.length > 0) {
+      currentInput = currentInput.slice(0, -1);
+      return;
+    }
+
+    if (currentIndex > 0) {
+      currentIndex--;
+      currentInput = "";
+    }
   }
 
   function reset() {
@@ -477,10 +627,95 @@ export function createTypingMatcher(kanaList) {
 
   return {
     input,
+    backspace,
     reset,
-    getCurrent,
-    get currentIndex() {
+
+    get index() {
       return currentIndex;
     },
+
+    get currentInput() {
+      return currentInput;
+    },
+
+    get isComplete() {
+      return currentIndex >= matchers.length;
+    },
   };
+}
+
+// ========================================
+// 13. テスト用関数
+// ========================================
+
+export function testRomajiMatcher() {
+  const tests = [
+    ["あ", "a", true],
+    ["し", "shi", true],
+    ["し", "si", true],
+    ["し", "ci", true],
+
+    ["ち", "chi", true],
+    ["ち", "ti", true],
+
+    ["つ", "tsu", true],
+    ["つ", "tu", true],
+
+    ["ふ", "fu", true],
+    ["ふ", "hu", true],
+
+    ["じ", "ji", true],
+    ["じ", "zi", true],
+
+    ["う", "whu", true],
+
+    ["きゃ", "kya", true],
+    ["しゃ", "sha", true],
+    ["しゃ", "sya", true],
+
+    ["ちゃ", "cha", true],
+    ["ちゃ", "tya", true],
+    ["ちゃ", "cya", true],
+
+    ["ゃ", "xya", true],
+    ["ゃ", "lya", true],
+    ["ゅ", "xyu", true],
+    ["ゅ", "lyu", true],
+    ["ょ", "xyo", true],
+    ["ょ", "lyo", true],
+
+    ["っか", "kka", true],
+    ["っか", "xtuka", true],
+    ["っか", "ltuka", true],
+
+    ["んあ", "nna", true],
+    ["んあ", "n'a", true],
+
+    ["てぃ", "thi", true],
+    ["ふぁ", "fa", true],
+    ["ゔぁ", "va", true],
+
+    ["か", "ki", false],
+  ];
+
+  const results = tests.map(([kana, input, expected]) => {
+    const matcher = createRomajiMatcher(kana);
+    const actual = matcher.match(input).isComplete;
+
+    return {
+      kana,
+      input,
+      expected,
+      actual,
+      passed: actual === expected,
+    };
+  });
+
+  console.table(results);
+
+  const passed = results.filter((item) => item.passed).length;
+
+  console.log(`Romaji tests: ${passed}/${results.length} passed`);
+
+  return results;
 }

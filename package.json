@@ -3,12 +3,12 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.12.0"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist/client && node src/scripts/copy-pagefind.mjs",
-    "preview": "astro preview",
+    "preview": "cross-env PREVIEW=true npm run build && cross-env PREVIEW=true astro preview",
     "astro": "astro"
   },
   "dependencies": {
@@ -36,6 +36,8 @@
     "esbuild": true
   },
   "devDependencies": {
+    "@astrojs/node": "^11.2.2",
+    "cross-env": "^10.1.0",
     "pagefind": "^1.5.2"
   },
   "overrides": {

@@ -3,7 +3,6 @@ const { title = "Jakuのサイト", description = "Jakuの個人サイト" } = A
 import SiteSearch from "../components/SiteSearch";
 import "../styles/global.css";
 import "../styles/sidebar.css";
-import "../styles/christmas.css";
 ---
 
 <html lang="ja">
@@ -20,34 +19,7 @@ import "../styles/christmas.css";
   </head>
 
   <body>
-  <!-- Christmas Header Decoration -->
-   <div class="christmas-decoration" aria-hidden="true">
-  <div id="christmas-snow"></div>
-</div>
     <header>
-      <div class="christmas-header-decoration" aria-hidden="true">
-  <div class="christmas-garland"></div>
-
-  <div class="christmas-lights">
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-
-  <div class="christmas-snowman">
-    <span class="snowman-head">
-      <i></i>
-      <i></i>
-      <b></b>
-    </span>
-    <span class="snowman-body"></span>
-    <span class="snowman-scarf"></span>
-  </div>
-</div>
       <div class="header-inner">
         <h1><a href="/">Jakuのサイト</a></h1>
 
@@ -160,29 +132,6 @@ import "../styles/christmas.css";
               </svg>
             </a>
 
-            <!-- 雪のON/OFF -->
-            <button
-              id="christmas-snow-toggle"
-              class="christmas-control-button"
-              type="button"
-              aria-label="雪を停止する"
-              aria-pressed="true"
-              title="雪のON/OFF"
-            >
-              ❄
-            </button>
-
-            <!-- イルミネーション切り替え -->
-            <button
-              id="christmas-lights-toggle"
-              class="christmas-control-button"
-              type="button"
-              aria-label="イルミネーションをカラフルにする"
-              aria-pressed="true"
-              title="イルミネーション切り替え"
-            >
-              ✨
-            </button>
             <button
               id="theme-toggle"
               type="button"
@@ -467,7 +416,6 @@ import "../styles/christmas.css";
         import "../scripts/sidebar.js";
         import "../scripts/notifications.js";
         import "../scripts/playground-auth.js";
-        import "../scripts/christmas.js";
       </script>
   </body>
 </html>
